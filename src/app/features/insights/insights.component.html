@@ -1,0 +1,66 @@
+<!-- Insights Hero -->
+<section class="insights-hero">
+  <div class="section-shell">
+    <div class="hero-content">
+      <p class="eyebrow">Insights & Resources</p>
+      <h1>Stay Ahead with Expert IT Knowledge</h1>
+      <p class="lead">
+        Discover the latest trends, best practices, and expert insights in IT infrastructure, 
+        security, and technology solutions for small businesses and educational institutions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Insights Grid -->
+<section class="insights-grid-section">
+  <div class="section-shell">
+    <div class="insights-grid">
+      @for (insight of insights; track insight.id) {
+        <article class="insight-card glass-surface">
+          <div class="insight-image">
+            <img [src]="insight.image" [alt]="insight.title" />
+            <div class="insight-category">{{ insight.category }}</div>
+          </div>
+          <div class="insight-content">
+            <div class="insight-meta">
+              <span class="insight-date">{{ insight.date }}</span>
+              <span class="insight-read-time">{{ insight.readTime }}</span>
+            </div>
+            <h3>{{ insight.title }}</h3>
+            <p>{{ insight.description }}</p>
+            <a class="glass-button" [routerLink]="'/insights/' + insight.id">
+              <mat-icon>arrow_forward</mat-icon>
+              Read More
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="insights-cta">
+  <div class="section-shell">
+    <div class="cta-card glass-surface">
+      <div class="cta-content">
+        <h2>Need Personalized IT Guidance?</h2>
+        <p>
+          Our expert team is here to help you navigate the complex world of IT infrastructure. 
+          Get personalized recommendations and solutions tailored to your organization's needs.
+        </p>
+        <div class="cta-actions">
+          <a class="glass-button titanium" routerLink="/contact">
+            <mat-icon>schedule</mat-icon>
+            Schedule Consultation
+          </a>
+          <a class="glass-button" routerLink="/services">
+            <mat-icon>info</mat-icon>
+            Explore Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

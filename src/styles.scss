@@ -1,1 +1,325 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'sass:map';
+@use '@angular/material' as mat;
+@use './styles/theme/one_theme-colors.scss' as main;
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+$theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: main.$primary-palette,
+    tertiary: main.$tertiary-palette,
+  ),
+  typography: (
+    brand-family: 'Orbitron',
+    plain-family: 'Inter',
+  ),
+));
+
+@include mat.all-component-themes($theme);
+
+:root {
+  // Damia Technologies Color Palette
+  --secondary: #2d3142;
+  --primary: #bfc0c0;
+  --theme-primary: var(--mat-sys-primary);
+  --neutral: #fbfefb;
+  --tertiary: #ef8354;
+  --neutral-variant: #202020;
+  
+  // Extended palette for glass effects
+  --glass-bg: rgba(45, 49, 66, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --glass-backdrop: blur(20px);
+  
+  // Steel/Titanium hover effects
+  --steel-bg: linear-gradient(135deg, rgba(191, 192, 192, 0.1), rgba(45, 49, 66, 0.2));
+  --steel-border: rgba(191, 192, 192, 0.3);
+  --steel-shadow: 0 4px 20px rgba(191, 192, 192, 0.1);
+  --titanium-bg: linear-gradient(135deg, rgba(239, 131, 84, 0.1), rgba(45, 49, 66, 0.3));
+  --titanium-border: rgba(239, 131, 84, 0.4);
+  --titanium-shadow: 0 6px 25px rgba(239, 131, 84, 0.15);
+  
+  // Typography - Matching logo's geometric, metallic style
+  --font-heading: 'Orbitron', 'Exo 2', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Exo 2', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-logo: 'Orbitron', 'Exo 2', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  // Animations
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  color-scheme: light dark;
+}
+
+html,
+body {
+  color-scheme: light dark;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(191, 192, 192, 0.08), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(239, 131, 84, 0.06), transparent 50%),
+    radial-gradient(circle at 40% 60%, rgba(45, 49, 66, 0.1), transparent 50%),
+    linear-gradient(135deg, #0a0d14 0%, #1a1d2e 50%, #0f1219 100%);
+  background-attachment: fixed;
+  color: var(--neutral);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+main {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+// Layout Components
+.section-shell {
+  width: min(1240px, 92vw);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+// Glass Morphism Components
+.glass-surface {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+}
+
+// Titanium Button Effects - Matching Logo Aesthetic
+.glass-button {
+  @extend .glass-surface;
+  padding: 1rem 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+
+  // Titanium base styling
+  background: linear-gradient(145deg, 
+    rgba(200, 200, 200, 0.15) 0%,
+    rgba(150, 150, 150, 0.1) 50%,
+    rgba(100, 100, 100, 0.2) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+
+  // Brushed metal texture effect
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent, 
+      rgba(255, 255, 255, 0.1), 
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, 
+      var(--tertiary) 0%,
+      rgba(239, 131, 84, 0.9) 100%
+    );
+    border: none;
+    box-shadow: 
+      0 4px 15px rgba(239, 131, 84, 0.3),
+      0 2px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+    color: white;
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0) scale(1.01);
+    box-shadow: 
+      0 2px 8px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  &.titanium {
+    background: linear-gradient(145deg, 
+      rgba(180, 180, 200, 0.2) 0%,
+      rgba(140, 140, 160, 0.15) 50%,
+      rgba(100, 100, 120, 0.25) 100%
+    );
+    border-color: rgba(200, 200, 220, 0.3);
+    
+    &:hover {
+      background: linear-gradient(145deg, 
+        rgba(200, 200, 220, 0.25) 0%,
+        rgba(160, 160, 180, 0.2) 50%,
+        rgba(120, 120, 140, 0.3) 100%
+      );
+      border-color: rgba(220, 220, 240, 0.4);
+      box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+// Enhanced Bento Grid
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+// Typography Enhancements - Matching Logo's Geometric Style
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 0 0 1.5rem;
+  background: linear-gradient(135deg, var(--neutral) 0%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+// Enhanced Animations
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(191, 192, 192, 0.1); }
+  50% { box-shadow: 0 0 40px rgba(191, 192, 192, 0.2); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+// Light mode support
+@media (prefers-color-scheme: light) {
+  body {
+    background: 
+      radial-gradient(circle at 20% 20%, rgba(191, 192, 192, 0.15), transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(239, 131, 84, 0.1), transparent 50%),
+      radial-gradient(circle at 40% 60%, rgba(45, 49, 66, 0.05), transparent 50%),
+      linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+    color: #2d3142;
+  }
+  
+  .glass-surface {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(45, 49, 66, 0.1);
+    color: #2d3142;
+  }
+  
+  .glass-button {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(45, 49, 66, 0.2);
+    color: #2d3142;
+    
+    &:hover {
+      background: linear-gradient(135deg, 
+        rgba(120, 100, 200, 0.9) 0%,
+        rgba(100, 80, 180, 0.95) 100%
+      );
+      color: white;
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<!-- Services Hero -->
+<section class="services-hero">
+  <div class="section-shell">
+    <div class="hero-content">
+      <p class="eyebrow">Our Services</p>
+      <h1>Comprehensive IT Solutions for Your Organization</h1>
+      <p class="lead">
+        From smart installations to custom development, we provide end-to-end technology solutions 
+        that empower your organization to thrive in the digital age.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Services Grid -->
+<section class="services-grid-section">
+  <div class="section-shell">
+    <div class="services-grid">
+      @for (service of services; track service.id) {
+        <div class="service-container">
+          <div class="service-icon">
+            <mat-icon>{{ service.icon }}</mat-icon>
+          </div>
+          <div class="service-card">
+            <h3>{{ service.title }}</h3>
+            <p class="service-description">{{ service.description }}</p>
+            <ul class="service-features">
+              @for (feature of service.features; track feature) {
+                <li>{{ feature }}</li>
+              }
+            </ul>
+            <div class="service-actions">
+              <a class="glass-button" routerLink="/contact">
+                <mat-icon>phone</mat-icon>
+                Get Quote
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Process Section -->
+<section class="process-section">
+  <div class="section-shell">
+    <div class="section-heading">
+      <p class="eyebrow">Our Process</p>
+      <h2>How We Deliver Excellence</h2>
+      <p class="intro">
+        Our proven methodology ensures every project is delivered on time, within budget, and exceeds expectations.
+      </p>
+    </div>
+    <div class="process-steps">
+      @for (step of processSteps; track step.id) {
+        <div class="process-step glass-surface">
+          <div class="step-number">{{ step.id }}</div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="services-cta">
+  <div class="section-shell">
+    <div class="cta-card glass-surface">
+      <div class="cta-content">
+        <h2>Ready to Transform Your IT Infrastructure?</h2>
+        <p>
+          Let's discuss how Damia Technologies can help your organization achieve its technology goals 
+          with our comprehensive IT solutions.
+        </p>
+        <div class="cta-actions">
+          <a class="glass-button titanium" routerLink="/contact">
+            <mat-icon>schedule</mat-icon>
+            Schedule Consultation
+          </a>
+          <a class="glass-button" href="tel:+18880000000">
+            <mat-icon>phone</mat-icon>
+            Call Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

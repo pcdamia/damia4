@@ -1,0 +1,249 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <p class="eyebrow">Black-owned • Brooklyn-based • IT Excellence</p>
+        <h1>Empowering Small Businesses & Schools with Affordable, Professional IT Solutions</h1>
+        <p class="lead">
+          Damia Technologies exists to provide individualized solutions for small businesses and schools. 
+          We understand that every organization is unique, and we empower our clients to master their IT infrastructure.
+        </p>
+        <div class="hero-actions">
+          <a class="glass-button titanium" routerLink="/contact">
+            <mat-icon>schedule</mat-icon>
+            Get Free Consultation
+          </a>
+          <a class="glass-button" routerLink="/services">
+            <mat-icon>business</mat-icon>
+            Explore Services
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Client Satisfaction</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Support Available</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">E-Rate</span>
+            <span class="stat-label">Certified Partner</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-card glass-surface animate-float">
+          <h3>Our Mission</h3>
+          <p>Simplifying the chaos and earning a strong knowledge of the field and setup, akin to teaching a man to fish.</p>
+        </div>
+        <div class="floating-card glass-surface animate-float" style="animation-delay: 2s;">
+          <h3>Why We Started</h3>
+          <p>We noticed how many companies were taking advantage of schools, so we provide affordable, professional services that deliver real value.</p>
+        </div>
+        <div class="floating-card glass-surface animate-float" style="animation-delay: 4s;">
+          <h3>Our Approach</h3>
+          <p>We believe in empowering our clients with knowledge and tools, not just providing services. Education is at the heart of everything we do.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services Section -->
+<section class="services">
+  <div class="section-shell">
+    <div class="section-heading">
+      <p class="eyebrow">Our Services</p>
+      <h2>Comprehensive IT Solutions for Modern Organizations</h2>
+      <p class="intro">
+        From installations to development, we provide end-to-end technology solutions that empower your organization to thrive in the digital age.
+      </p>
+    </div>
+    <div class="services-grid bento-grid">
+      @for (service of services; track service.id) {
+        <div class="service-container" [attr.data-service]="service.id">
+          <div class="service-icon">
+            <mat-icon>{{ service.icon }}</mat-icon>
+          </div>
+          <article class="service-card">
+            <header>
+              <h3>{{ service.title }}</h3>
+              <p class="service-description">{{ service.description }}</p>
+            </header>
+            <ul class="service-features">
+              @for (feature of service.features; track feature) {
+                <li>{{ feature }}</li>
+              }
+            </ul>
+            <a class="glass-button" routerLink="/services">
+              <mat-icon>arrow_forward</mat-icon>
+              Learn More
+            </a>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Partners Section -->
+<section class="partners">
+  <div class="section-shell">
+    <div class="section-heading">
+      <p class="eyebrow">Trusted Partners</p>
+      <h2>Working with Industry Leaders</h2>
+      <p class="intro">
+        We're proud to partner with leading technology companies to deliver the best solutions for our clients.
+      </p>
+    </div>
+    <div class="partners-grid">
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/microsoft.png" alt="Damia Technologies partnered with Microsoft" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/google_cloud.png" alt="Damia Technologies partnered with Google" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/adobe_creative_cloud.png" alt="Damia Technologies partnered with Adobe" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/samsung.png" alt="Damia Technologies partnered with Samsung" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/lg.png" alt="Damia Technologies partnered with LG" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/hp.png" alt="Damia Technologies partnered with HP" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/dell.png" alt="Damia Technologies partnered with Dell" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/bitdefender.png" alt="Damia Technologies partnered with BitDefender" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/avepoint.png" alt="Damia Technologies partnered with AvePoint" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/atera.png" alt="Damia Technologies partnered with Atera" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/mosyle.png" alt="Damia Technologies partnered with Mosyle" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/cisco_logo.png" alt="Damia Technologies partnered with Cisco" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/usac.png" alt="Damia Technologies partnered with E-Rates" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/google_workspace.png" alt="Damia Technologies partnered with Google Workspace" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/partners/toshiba.png" alt="Damia Technologies partnered with Toshiba" />
+      </div>
+      <div class="partner-logo glass-surface">
+        <img src="assets/logos/damia_tech_head_logo.png" alt="Damia Technologies logo" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Specialties Section -->
+<section class="specialties">
+  <div class="section-shell">
+    <div class="section-heading">
+      <p class="eyebrow">Our Specialties</p>
+      <h2>Expertise Across the Full IT Spectrum</h2>
+      <p class="intro">
+        From cable runs to custom development, we bring deep expertise in every aspect of modern IT infrastructure and services.
+      </p>
+    </div>
+    <div class="specialties-grid">
+      @for (specialty of specialties; track specialty) {
+        <div class="specialty-item glass-surface">
+          <mat-icon>{{ specialty.icon }}</mat-icon>
+          <span>{{ specialty.name }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose">
+  <div class="section-shell">
+    <div class="why-choose-content">
+      <div class="why-choose-text">
+        <p class="eyebrow">Why Choose Damia</p>
+        <h2>Affordable Excellence, Not Cheap Solutions</h2>
+        <p class="lead">
+          We started because we noticed how many companies were taking advantage of schools. 
+          We provide affordable - NOT CHEAP - services for businesses that don't have a big budget.
+        </p>
+        <div class="benefits-list">
+          <div class="benefit-item">
+            <mat-icon>check_circle</mat-icon>
+            <div>
+              <h4>Individualized Solutions</h4>
+              <p>Every organization is unique, and we tailor our approach accordingly.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <mat-icon>check_circle</mat-icon>
+            <div>
+              <h4>Knowledge Transfer</h4>
+              <p>We teach you to fish, not just give you fish. Empowering your team with knowledge.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <mat-icon>check_circle</mat-icon>
+            <div>
+              <h4>E-Rate Certified</h4>
+              <p>Official E-Rate certification ensures you get the best funding opportunities.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-choose-visual">
+        <div class="visual-card glass-surface animate-glow">
+          <h3>Brooklyn-Based</h3>
+          <p>Local expertise with global standards</p>
+        </div>
+        <div class="visual-card glass-surface animate-glow" style="animation-delay: 1s;">
+          <h3>Black-Owned</h3>
+          <p>Supporting diversity in technology</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+  <div class="section-shell">
+    <div class="cta-card glass-surface">
+      <div class="cta-content">
+        <p class="eyebrow">Ready to Transform Your IT?</p>
+        <h2>Let's Build Something Amazing Together</h2>
+        <p>
+          Whether you're a small business looking to modernize or a school district needing reliable infrastructure, 
+          we're here to help you succeed with technology that works.
+        </p>
+        <div class="cta-actions">
+          <a class="glass-button titanium" routerLink="/contact">
+            <mat-icon>phone</mat-icon>
+            Get Free Consultation
+          </a>
+          <a class="glass-button" routerLink="/services">
+            <mat-icon>info</mat-icon>
+            View Our Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

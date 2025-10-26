@@ -1,0 +1,420 @@
+<div class="finance-container">
+  <div class="finance-navigation">
+    <button mat-button color="primary" (click)="goBackToAdmin()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Admin
+    </button>
+  </div>
+  
+  <div class="finance-header">
+    <h1>
+      <mat-icon>account_balance</mat-icon>
+      Finance Dashboard
+    </h1>
+    <p>Manage quotes, invoices, inventory, orders, and company needs</p>
+  </div>
+
+  <!-- Quotes Section -->
+  <mat-card class="finance-section">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>description</mat-icon>
+        Quotes
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <!-- Quotes List -->
+      <div class="items-list">
+        <div *ngFor="let quote of quotes()" class="item-row">
+          <div class="item-info">
+            <span class="item-name">{{quote.name}}</span>
+            <span class="item-client">{{quote.client}}</span>
+          </div>
+          <div class="item-meta">
+            <span class="item-amount">${{quote.amount | number:'1.2-2'}}</span>
+            <mat-chip [color]="getStatusColor(quote.status)">{{quote.status | titlecase}}</mat-chip>
+          </div>
+        </div>
+        <div *ngIf="quotes().length === 0" class="no-items">
+          <mat-icon>description</mat-icon>
+          <span>No quotes yet</span>
+        </div>
+      </div>
+
+      <!-- Quote Form -->
+      <form [formGroup]="quoteForm" (ngSubmit)="onSubmit('quote')" class="finance-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Quote Name</mat-label>
+            <input matInput formControlName="name" placeholder="Enter quote name" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Client</mat-label>
+            <input matInput formControlName="client" placeholder="Enter client name" required>
+          </mat-form-field>
+        </div>
+        
+        <!-- Items Section -->
+        <div class="items-section">
+          <div class="section-header">
+            <h4>Items</h4>
+            <button mat-button color="primary" type="button" (click)="addQuoteItem()">
+              <mat-icon>add</mat-icon>
+              Add Item
+            </button>
+          </div>
+          
+          <div class="items-list" formArrayName="items">
+            <div *ngFor="let item of getQuoteItems().controls; let i = index" [formGroupName]="i" class="item-form">
+              <div class="item-header">
+                <span class="item-number">Item {{i + 1}}</span>
+                <button mat-icon-button color="warn" type="button" (click)="removeQuoteItem(i)" *ngIf="getQuoteItems().length > 1">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+              
+              <div class="form-row">
+                <mat-form-field appearance="outline">
+                  <mat-label>Item Name</mat-label>
+                  <input matInput formControlName="itemName" placeholder="Enter item name" required>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Category</mat-label>
+                  <input matInput formControlName="category" placeholder="Enter category" required>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Amount</mat-label>
+                  <input matInput type="number" formControlName="amount" placeholder="0.00" step="0.01" required>
+                  <span matPrefix>$&nbsp;</span>
+                </mat-form-field>
+              </div>
+              
+              <div class="form-row">
+                <div class="checkbox-group">
+                  <mat-checkbox formControlName="oneTimePurchase">One-time Purchase</mat-checkbox>
+                  <mat-checkbox formControlName="recurringPurchase">Recurring Purchase</mat-checkbox>
+                </div>
+              </div>
+              
+              <div class="form-row" *ngIf="item.get('recurringPurchase')?.value">
+                <div class="radio-group">
+                  <label>Recurring Frequency:</label>
+                  <mat-radio-group formControlName="recurringFrequency">
+                    <mat-radio-button value="weekly">Weekly</mat-radio-button>
+                    <mat-radio-button value="monthly">Monthly</mat-radio-button>
+                    <mat-radio-button value="annually">Annually</mat-radio-button>
+                  </mat-radio-group>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <mat-form-field appearance="outline">
+                  <mat-label>Description</mat-label>
+                  <textarea matInput formControlName="description" placeholder="Enter description" rows="2"></textarea>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="quoteForm.invalid">
+            <mat-icon>add</mat-icon>
+            Add Quote
+          </button>
+          <button mat-button color="accent" (click)="showQuotesList()" matTooltip="Show All Quotes">
+            <mat-icon>list</mat-icon>
+            Show List
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Invoices Section -->
+  <mat-card class="finance-section">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>receipt</mat-icon>
+        Invoices
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <!-- Invoices List -->
+      <div class="items-list">
+        <div *ngFor="let invoice of invoices()" class="item-row">
+          <div class="item-info">
+            <span class="item-name">{{invoice.name}}</span>
+            <span class="item-client">{{invoice.client}}</span>
+          </div>
+          <div class="item-meta">
+            <span class="item-amount">${{invoice.amount | number:'1.2-2'}}</span>
+            <mat-chip [color]="getStatusColor(invoice.status)">{{invoice.status | titlecase}}</mat-chip>
+          </div>
+        </div>
+        <div *ngIf="invoices().length === 0" class="no-items">
+          <mat-icon>receipt</mat-icon>
+          <span>No invoices yet</span>
+        </div>
+      </div>
+
+      <!-- Invoice Form -->
+      <form [formGroup]="invoiceForm" (ngSubmit)="onSubmit('invoice')" class="finance-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Invoice Number</mat-label>
+            <input matInput formControlName="name" placeholder="Enter invoice number" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Client</mat-label>
+            <input matInput formControlName="client" placeholder="Enter client name" required>
+          </mat-form-field>
+        </div>
+        
+        <!-- Items Section -->
+        <div class="items-section">
+          <div class="section-header">
+            <h4>Items</h4>
+            <button mat-button color="primary" type="button" (click)="addInvoiceItem()">
+              <mat-icon>add</mat-icon>
+              Add Item
+            </button>
+          </div>
+          
+          <div class="items-list" formArrayName="items">
+            <div *ngFor="let item of getInvoiceItems().controls; let i = index" [formGroupName]="i" class="item-form">
+              <div class="item-header">
+                <span class="item-number">Item {{i + 1}}</span>
+                <button mat-icon-button color="warn" type="button" (click)="removeInvoiceItem(i)" *ngIf="getInvoiceItems().length > 1">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+              
+              <div class="form-row">
+                <mat-form-field appearance="outline">
+                  <mat-label>Item Name</mat-label>
+                  <input matInput formControlName="itemName" placeholder="Enter item name" required>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Category</mat-label>
+                  <input matInput formControlName="category" placeholder="Enter category" required>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>Amount</mat-label>
+                  <input matInput type="number" formControlName="amount" placeholder="0.00" step="0.01" required>
+                  <span matPrefix>$&nbsp;</span>
+                </mat-form-field>
+              </div>
+              
+              <div class="form-row">
+                <div class="checkbox-group">
+                  <mat-checkbox formControlName="oneTimePurchase">One-time Purchase</mat-checkbox>
+                  <mat-checkbox formControlName="recurringPurchase">Recurring Purchase</mat-checkbox>
+                </div>
+              </div>
+              
+              <div class="form-row" *ngIf="item.get('recurringPurchase')?.value">
+                <div class="radio-group">
+                  <label>Recurring Frequency:</label>
+                  <mat-radio-group formControlName="recurringFrequency">
+                    <mat-radio-button value="weekly">Weekly</mat-radio-button>
+                    <mat-radio-button value="monthly">Monthly</mat-radio-button>
+                    <mat-radio-button value="annually">Annually</mat-radio-button>
+                  </mat-radio-group>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <mat-form-field appearance="outline">
+                  <mat-label>Description</mat-label>
+                  <textarea matInput formControlName="description" placeholder="Enter description" rows="2"></textarea>
+                </mat-form-field>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="invoiceForm.invalid">
+            <mat-icon>add</mat-icon>
+            Add Invoice
+          </button>
+          <button mat-button color="accent" (click)="showInvoicesList()" matTooltip="Show All Invoices">
+            <mat-icon>list</mat-icon>
+            Show List
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Inventory Section -->
+  <mat-card class="finance-section">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>inventory</mat-icon>
+        Inventory
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <!-- Inventory List -->
+      <div class="items-list">
+        <div *ngFor="let item of inventory()" class="item-row">
+          <div class="item-info">
+            <span class="item-name">{{item.name}}</span>
+            <span class="item-client">{{item.description}}</span>
+          </div>
+          <div class="item-meta">
+            <span class="item-amount">${{item.amount | number:'1.2-2'}}</span>
+            <mat-chip [color]="getStatusColor(item.status)">{{item.status | titlecase}}</mat-chip>
+          </div>
+        </div>
+        <div *ngIf="inventory().length === 0" class="no-items">
+          <mat-icon>inventory</mat-icon>
+          <span>No inventory items yet</span>
+        </div>
+      </div>
+
+      <!-- Inventory Form -->
+      <form [formGroup]="inventoryForm" (ngSubmit)="onSubmit('inventory')" class="finance-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Item Name</mat-label>
+            <input matInput formControlName="name" placeholder="Enter item name" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <input matInput formControlName="description" placeholder="Enter description" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Price</mat-label>
+            <input matInput type="number" formControlName="amount" placeholder="0.00" step="0.01" required>
+            <span matPrefix>$&nbsp;</span>
+          </mat-form-field>
+        </div>
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="inventoryForm.invalid">
+            <mat-icon>add</mat-icon>
+            Add Item
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Orders Section -->
+  <mat-card class="finance-section">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>shopping_cart</mat-icon>
+        Orders
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <!-- Orders List -->
+      <div class="items-list">
+        <div *ngFor="let order of orders()" class="item-row">
+          <div class="item-info">
+            <span class="item-name">{{order.name}}</span>
+            <span class="item-client">{{order.client}}</span>
+          </div>
+          <div class="item-meta">
+            <span class="item-amount">${{order.amount | number:'1.2-2'}}</span>
+            <mat-chip [color]="getStatusColor(order.status)">{{order.status | titlecase}}</mat-chip>
+          </div>
+        </div>
+        <div *ngIf="orders().length === 0" class="no-items">
+          <mat-icon>shopping_cart</mat-icon>
+          <span>No orders yet</span>
+        </div>
+      </div>
+
+      <!-- Order Form -->
+      <form [formGroup]="orderForm" (ngSubmit)="onSubmit('order')" class="finance-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Order Number</mat-label>
+            <input matInput formControlName="name" placeholder="Enter order number" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Client</mat-label>
+            <input matInput formControlName="client" placeholder="Enter client name" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Total Amount</mat-label>
+            <input matInput type="number" formControlName="amount" placeholder="0.00" step="0.01" required>
+            <span matPrefix>$&nbsp;</span>
+          </mat-form-field>
+        </div>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" placeholder="Enter order description" rows="2"></textarea>
+          </mat-form-field>
+        </div>
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="orderForm.invalid">
+            <mat-icon>add</mat-icon>
+            Add Order
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Company Needs Section -->
+  <mat-card class="finance-section">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>business</mat-icon>
+        Company Needs
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <!-- Company Needs List -->
+      <div class="items-list">
+        <div *ngFor="let need of companyNeeds()" class="item-row">
+          <div class="item-info">
+            <span class="item-name">{{need.name}}</span>
+            <span class="item-client">{{need.description}}</span>
+          </div>
+          <div class="item-meta">
+            <span class="item-amount">${{need.amount | number:'1.2-2'}}</span>
+            <mat-chip [color]="getStatusColor(need.status)">{{need.status | titlecase}}</mat-chip>
+          </div>
+        </div>
+        <div *ngIf="companyNeeds().length === 0" class="no-items">
+          <mat-icon>business</mat-icon>
+          <span>No company needs yet</span>
+        </div>
+      </div>
+
+      <!-- Company Need Form -->
+      <form [formGroup]="companyNeedForm" (ngSubmit)="onSubmit('company_need')" class="finance-form">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Need Title</mat-label>
+            <input matInput formControlName="name" placeholder="Enter need title" required>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Estimated Cost</mat-label>
+            <input matInput type="number" formControlName="amount" placeholder="0.00" step="0.01" required>
+            <span matPrefix>$&nbsp;</span>
+          </mat-form-field>
+        </div>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" placeholder="Enter need description" rows="2"></textarea>
+          </mat-form-field>
+        </div>
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="companyNeedForm.invalid">
+            <mat-icon>add</mat-icon>
+            Add Need
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

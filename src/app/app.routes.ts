@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { AuthGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -21,12 +22,29 @@ export const routes: Routes = [
     path: 'insights/smart-office',
     loadComponent: () => import('./features/insights/smart-office/smart-office.component').then(m => m.SmartOfficeComponent)
   },
+      {
+        path: 'insights/network-security',
+        loadComponent: () => import('./features/insights/network-security/network-security.component').then(m => m.NetworkSecurityComponent)
+      },
+      {
+        path: 'faq',
+        loadComponent: () => import('./features/faq/faq.component').then(m => m.FaqComponent)
+      },
+      {
+        path: 'it-architecture',
+        loadComponent: () => import('./features/it-architecture/it-architecture.component').then(m => m.ItArchitectureComponent)
+      },
   {
-    path: 'insights/network-security',
-    loadComponent: () => import('./features/insights/network-security/network-security.component').then(m => m.NetworkSecurityComponent)
+    path: 'admin',
+    loadComponent: () => import('./features/admin/admin.component').then(m => m.AdminComponent)
   },
   {
-    path: '**',
-    redirectTo: ''
-  }
+    path: 'admin/finance',
+    loadComponent: () => import('./features/finance/finance.component').then(m => m.FinanceComponent),
+    canActivate: [AuthGuard]
+  },
+      {
+        path: '**',
+        redirectTo: ''
+      }
 ];

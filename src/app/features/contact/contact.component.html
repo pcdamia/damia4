@@ -119,10 +119,37 @@
           }
         </div>
 
+        <!-- Simple Verification -->
+        <div class="form-field verification-field">
+          <label>Security Verification *</label>
+          <div class="verification-container">
+            <div class="verification-question">
+              <span>What is 2 + 3?</span>
+            </div>
+            <input 
+              type="number" 
+              [(ngModel)]="verificationAnswer"
+              [ngModelOptions]="{standalone: true}"
+              placeholder="Enter your answer"
+              class="verification-input"
+              (input)="checkVerification()"
+            />
+            @if (verificationAnswer && !isVerificationCorrect()) {
+              <div class="verification-error">Incorrect answer. Please try again.</div>
+            }
+            @if (isVerificationCorrect()) {
+              <div class="verification-success">
+                <mat-icon>check_circle</mat-icon>
+                <span>Verification complete!</span>
+              </div>
+            }
+          </div>
+        </div>
+
         <button 
           class="glass-button titanium" 
           type="submit" 
-          [disabled]="isSubmitting()"
+          [disabled]="isSubmitting() || !recaptchaVerified"
           [class.loading]="isSubmitting()">
           @if (isSubmitting()) {
             <mat-icon>hourglass_empty</mat-icon>

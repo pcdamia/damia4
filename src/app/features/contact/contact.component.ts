@@ -1,6 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, Validators, FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -13,14 +13,17 @@ import { firebaseConfig } from '../../../environments/firebase.config';
 @Component({
   standalone: true,
   selector: 'app-contact',
-  imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, MatSnackBarModule],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatIconModule, MatSnackBarModule],
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.scss']
 })
-export class ContactComponent {
+export class ContactComponent implements OnInit, OnDestroy {
   isSubmitting = signal(false);
   submitSuccess = signal(false);
+  recaptchaVerified = signal(false);
+  verificationAnswer: number | null = null;
   private firestore: any;
+  private correctAnswer = 5; // 2 + 3 = 5
   readonly form: any;
 
   constructor(
@@ -38,6 +41,26 @@ export class ContactComponent {
     // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     this.firestore = getFirestore(app);
+  }
+
+  ngOnInit() {
+    // Simple verification - no external dependencies needed
+  }
+
+  ngOnDestroy() {
+    // Cleanup if needed
+  }
+
+  checkVerification() {
+    if (this.verificationAnswer === this.correctAnswer) {
+      this.recaptchaVerified.set(true);
+    } else {
+      this.recaptchaVerified.set(false);
+    }
+  }
+
+  isVerificationCorrect(): boolean {
+    return this.verificationAnswer === this.correctAnswer;
   }
 
   get name() {
@@ -70,20 +93,38 @@ export class ContactComponent {
       return;
     }
 
+    if (!this.recaptchaVerified()) {
+      this.snackBar.open('Please complete the security verification by answering the math question.', 'Close', {
+        duration: 3000,
+        panelClass: ['error-snackbar']
+      });
+      return;
+    }
+
     this.isSubmitting.set(true);
 
     try {
+      const formData = this.form.value;
+      
+      // Save contact form submission to Firestore
       const contactData = {
-        ...this.form.value,
-        timestamp: new Date(),
+        name: formData.name,
+        title: formData.title,
+        organisation: formData.organisation,
+        email: formData.email,
+        phone: formData.phone || null,
+        message: formData.message,
+        submittedAt: new Date(),
         status: 'new'
       };
 
+      // Save to contacts collection
       const contactsRef = collection(this.firestore, 'contacts');
       await addDoc(contactsRef, contactData);
 
       this.submitSuccess.set(true);
       this.form.reset();
+      this.recaptchaVerified.set(false);
       
       this.snackBar.open('Thank you! We\'ll get back to you within 24 hours.', 'Close', {
         duration: 5000,
@@ -99,4 +140,5 @@ export class ContactComponent {
       this.isSubmitting.set(false);
     }
   }
+
 }

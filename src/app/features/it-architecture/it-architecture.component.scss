@@ -1,0 +1,448 @@
+// IT Architecture Hero
+.architecture-hero {
+  padding: 8rem 0 4rem;
+  background: linear-gradient(135deg, rgba(45, 49, 66, 0.1), rgba(239, 131, 84, 0.05));
+
+  .hero-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+
+    .eyebrow {
+      color: var(--tertiary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1.5rem;
+    }
+
+    .lead {
+      font-size: 1.2rem;
+      color: rgba(251, 254, 251, 0.8);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+
+      @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  }
+}
+
+// What is IT Architecture
+.what-is-architecture {
+  padding: 6rem 0;
+  background: rgba(45, 49, 66, 0.05);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.content-text {
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--neutral);
+  }
+
+  .intro {
+    font-size: 1.2rem;
+    color: var(--tertiary);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  p {
+    color: rgba(251, 254, 251, 0.8);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .key-points {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+
+    .point {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(251, 254, 251, 0.9);
+
+      mat-icon {
+        color: var(--tertiary);
+        font-size: 1.2rem;
+      }
+    }
+  }
+}
+
+.content-visual {
+  display: flex;
+  justify-content: center;
+}
+
+.architecture-diagram {
+  padding: 2rem;
+  border-radius: 20px;
+  min-width: 300px;
+
+  .diagram-title {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--neutral);
+    margin-bottom: 2rem;
+  }
+
+  .diagram-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .layer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition-smooth);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateX(5px);
+      }
+
+      mat-icon {
+        color: var(--tertiary);
+        font-size: 1.5rem;
+      }
+
+      span {
+        color: var(--neutral);
+        font-weight: 500;
+      }
+
+      &.application mat-icon { color: #4caf50; }
+      &.data mat-icon { color: #2196f3; }
+      &.network mat-icon { color: #ff9800; }
+      &.security mat-icon { color: #f44336; }
+    }
+  }
+}
+
+// Architecture Services
+.architecture-services {
+  padding: 6rem 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+
+  h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--neutral);
+  }
+
+  p {
+    font-size: 1.2rem;
+    color: rgba(251, 254, 251, 0.8);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.service-card {
+  padding: 2rem;
+  border-radius: 20px;
+  transition: var(--transition-smooth);
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .service-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--tertiary), var(--primary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+
+    mat-icon {
+      font-size: 1.8rem;
+      color: var(--neutral);
+    }
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--neutral);
+  }
+
+  p {
+    color: rgba(251, 254, 251, 0.8);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: 0.5rem 0;
+      color: rgba(251, 254, 251, 0.7);
+      position: relative;
+      padding-left: 1.5rem;
+
+      &::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: var(--tertiary);
+        font-weight: bold;
+      }
+    }
+  }
+}
+
+// Architecture Process
+.architecture-process {
+  padding: 6rem 0;
+  background: rgba(45, 49, 66, 0.05);
+}
+
+.process-timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.process-step {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .step-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--tertiary), var(--primary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--neutral);
+    flex-shrink: 0;
+  }
+
+  .step-content {
+    flex: 1;
+    padding: 2rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .step-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(239, 131, 84, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      mat-icon {
+        color: var(--tertiary);
+        font-size: 1.5rem;
+      }
+    }
+
+    .step-text {
+      h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: var(--neutral);
+      }
+
+      p {
+        color: rgba(251, 254, 251, 0.8);
+        line-height: 1.6;
+        margin: 0;
+      }
+    }
+  }
+}
+
+// Architecture Benefits
+.architecture-benefits {
+  padding: 6rem 0;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.benefit-card {
+  padding: 2rem;
+  text-align: center;
+  border-radius: 16px;
+  transition: var(--transition-smooth);
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  .benefit-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--tertiary), var(--primary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+
+    mat-icon {
+      font-size: 2rem;
+      color: var(--neutral);
+    }
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--neutral);
+  }
+
+  p {
+    color: rgba(251, 254, 251, 0.8);
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+// CTA Section
+.architecture-cta {
+  padding: 6rem 0;
+  background: rgba(45, 49, 66, 0.1);
+}
+
+.cta-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem;
+  text-align: center;
+  border-radius: 20px;
+
+  .cta-text {
+    margin-bottom: 2rem;
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--neutral);
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: rgba(251, 254, 251, 0.8);
+      line-height: 1.6;
+    }
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .architecture-hero {
+    padding: 6rem 0 3rem;
+  }
+
+  .what-is-architecture,
+  .architecture-services,
+  .architecture-process,
+  .architecture-benefits,
+  .architecture-cta {
+    padding: 4rem 0;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}

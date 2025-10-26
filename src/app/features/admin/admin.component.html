@@ -1,0 +1,655 @@
+<div class="admin-container">
+  <!-- Authentication Section -->
+  <div *ngIf="!isAuthenticated()" class="auth-section">
+    <button 
+      mat-raised-button 
+      color="primary" 
+      (click)="signInWithGoogle()"
+      [disabled]="isLoading()">
+      <mat-icon>login</mat-icon>
+      Sign in with Google
+    </button>
+  </div>
+
+  <!-- Dashboard Cards Grid -->
+  <div *ngIf="isAuthenticated()" class="dashboard-grid" cdkDropList (cdkDropListDropped)="onCardDrop($event)">
+    
+    <!-- Signed In User Card -->
+    <mat-card class="dashboard-card user-card" cdkDrag>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>account_circle</mat-icon>
+          Signed In User
+        </mat-card-title>
+        <mat-card-subtitle>Current session</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="user-info">
+          <div class="user-avatar">
+            <mat-icon>person</mat-icon>
+          </div>
+          <div class="user-details">
+            <h4>{{user()?.displayName || 'User'}}</h4>
+            <p>{{user()?.email}}</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button mat-button color="primary" (click)="signOut()" matTooltip="Sign Out">
+            <mat-icon>logout</mat-icon>
+            <span class="button-text">Sign Out</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Analytics Card -->
+    <mat-card class="dashboard-card analytics-card" cdkDrag>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>analytics</mat-icon>
+          Analytics
+        </mat-card-title>
+        <mat-card-subtitle>Traffic & engagement</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="analytics-graph">
+          <div *ngIf="isAnalyticsLoading()" class="loading-analytics">
+            <mat-spinner diameter="30"></mat-spinner>
+            <p>Loading analytics...</p>
+          </div>
+          
+          <div *ngIf="!isAnalyticsLoading() && analyticsData()" class="graph-placeholder">
+            <mat-icon>bar_chart</mat-icon>
+            <p>Google Analytics Data</p>
+            <div class="graph-stats">
+              <div class="stat-item">
+                <span class="stat-value">{{analyticsData()?.pageViews | number}}</span>
+                <span class="stat-label">Page Views</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">{{analyticsData()?.sessions | number}}</span>
+                <span class="stat-label">Sessions</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value">{{analyticsData()?.users | number}}</span>
+                <span class="stat-label">Users</span>
+              </div>
+            </div>
+            <div class="additional-stats">
+              <div class="stat-row">
+                <span class="stat-label">Bounce Rate:</span>
+                <span class="stat-value">{{analyticsData()?.bounceRate | number:'1.1-1'}}%</span>
+              </div>
+              <div class="stat-row">
+                <span class="stat-label">Avg Session:</span>
+                <span class="stat-value">{{analyticsData()?.avgSessionDuration}}</span>
+              </div>
+            </div>
+          </div>
+          
+          <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="no-data">
+            <mat-icon>analytics</mat-icon>
+            <p>No analytics data available</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Error Logs Card -->
+    <mat-card class="dashboard-card error-logs-card" cdkDrag>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>bug_report</mat-icon>
+          Error Logs
+        </mat-card-title>
+        <mat-card-subtitle>System monitoring</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="error-list">
+          <div class="error-item" (click)="openErrorModal('Database Connection Failed', 'error', '2024-01-15 14:30:22')">
+            <mat-icon class="error-icon">error</mat-icon>
+            <div class="error-details">
+              <span class="error-title">Database Connection Failed</span>
+              <span class="error-time">2 hours ago</span>
+            </div>
+          </div>
+          <div class="error-item" (click)="openErrorModal('Email Service Timeout', 'warning', '2024-01-15 12:15:45')">
+            <mat-icon class="error-icon">warning</mat-icon>
+            <div class="error-details">
+              <span class="error-title">Email Service Timeout</span>
+              <span class="error-time">4 hours ago</span>
+            </div>
+          </div>
+          <div class="error-item" (click)="openErrorModal('API Rate Limit Exceeded', 'info', '2024-01-15 10:22:18')">
+            <mat-icon class="error-icon">info</mat-icon>
+            <div class="error-details">
+              <span class="error-title">API Rate Limit Exceeded</span>
+              <span class="error-time">6 hours ago</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Form Entries Card -->
+    <mat-card class="dashboard-card form-entries-card" cdkDrag>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>assignment</mat-icon>
+          Form Entries
+        </mat-card-title>
+        <mat-card-subtitle>{{dataSource.length}} submissions</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="entries-list">
+          <div *ngFor="let entry of dataSource.slice(0, 5)" class="entry-item">
+            <div class="entry-info">
+              <span class="entry-name">{{entry.name}}</span>
+              <span class="entry-org">{{entry.organisation}}</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-date">{{entry.submittedAt | date:'short'}}</span>
+              <mat-chip [color]="entry.status === 'new' ? 'primary' : entry.status === 'contacted' ? 'accent' : 'warn'" class="status-chip">
+                {{entry.status | titlecase}}
+              </mat-chip>
+            </div>
+          </div>
+          <div *ngIf="dataSource.length === 0" class="no-entries">
+            <mat-icon>inbox</mat-icon>
+            <span>No submissions yet</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button mat-button color="primary" (click)="viewFormEntries()" matTooltip="View All Submissions">
+            <mat-icon>visibility</mat-icon>
+            <span class="button-text">View All</span>
+          </button>
+          <button mat-button color="accent" (click)="exportToCSV()" matTooltip="Export to CSV">
+            <mat-icon>download</mat-icon>
+            <span class="button-text">Export CSV</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Contacts/Leads Card -->
+    <mat-card class="dashboard-card contacts-leads-card" cdkDrag>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>contacts</mat-icon>
+          Contacts & Leads
+        </mat-card-title>
+        <mat-card-subtitle>{{companiesDataSource.length}} companies</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="entries-list">
+          <div *ngFor="let company of companiesDataSource.slice(0, 5)" class="entry-item">
+            <div class="entry-info">
+              <span class="entry-name">{{company.contactPerson}}</span>
+              <span class="entry-org">{{company.name}}</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-date">{{company.addedAt | date:'short'}}</span>
+              <mat-chip [color]="company.status === 'active' ? 'primary' : 'warn'" class="status-chip">
+                {{company.status | titlecase}}
+              </mat-chip>
+            </div>
+          </div>
+          <div *ngIf="companiesDataSource.length === 0" class="no-entries">
+            <mat-icon>business</mat-icon>
+            <span>No companies yet</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button mat-button color="primary" (click)="viewContacts()" matTooltip="View Contact Messages">
+            <mat-icon>list</mat-icon>
+            <span class="button-text">View Contacts</span>
+          </button>
+          <button mat-button color="accent" (click)="viewLeads()" matTooltip="View Lead Follow-ups">
+            <mat-icon>trending_up</mat-icon>
+            <span class="button-text">View Leads</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Email Templates Card -->
+    <mat-card class="dashboard-card email-templates-card" cdkDrag>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>email</mat-icon>
+          Email Templates
+        </mat-card-title>
+        <mat-card-subtitle>Automation settings</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="entries-list">
+          <div *ngFor="let template of getEmailTemplates().slice(0, 5)" class="entry-item">
+            <div class="entry-info">
+              <span class="entry-name">{{template.name}}</span>
+              <span class="entry-org">{{template.type}}</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-date">{{template.lastModified | date:'short'}}</span>
+              <mat-chip [color]="template.active ? 'primary' : 'warn'" class="status-chip">
+                {{template.active ? 'Active' : 'Inactive'}}
+              </mat-chip>
+            </div>
+          </div>
+          <div *ngIf="getEmailTemplates().length === 0" class="no-entries">
+            <mat-icon>email</mat-icon>
+            <span>No templates yet</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button mat-button color="primary" (click)="manageTemplates()" matTooltip="Edit Email Templates">
+            <mat-icon>edit</mat-icon>
+            <span class="button-text">Edit Templates</span>
+          </button>
+          <button mat-button color="accent" (click)="testEmails()" matTooltip="Test Email Sending">
+            <mat-icon>send</mat-icon>
+            <span class="button-text">Test Emails</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Active Users Card -->
+    <mat-card class="dashboard-card active-users-card" cdkDrag>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>people</mat-icon>
+          Active Users
+        </mat-card-title>
+        <mat-card-subtitle>Real-time monitoring</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="entries-list">
+          <div *ngFor="let user of getActiveUsers().slice(0, 5)" class="entry-item">
+            <div class="entry-info">
+              <span class="entry-name">{{user.name}}</span>
+              <span class="entry-org">{{user.role}}</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-date">{{user.lastActive | date:'short'}}</span>
+              <mat-chip [color]="user.online ? 'primary' : 'warn'" class="status-chip">
+                {{user.online ? 'Online' : 'Offline'}}
+              </mat-chip>
+            </div>
+          </div>
+          <div *ngIf="getActiveUsers().length === 0" class="no-entries">
+            <mat-icon>people</mat-icon>
+            <span>No active users</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button mat-button color="primary" (click)="viewActiveUsers()" matTooltip="View Active Users">
+            <mat-icon>visibility</mat-icon>
+            <span class="button-text">View Users</span>
+          </button>
+          <button mat-button color="accent" (click)="viewAnalytics()" matTooltip="View Live Statistics">
+            <mat-icon>trending_up</mat-icon>
+            <span class="button-text">Live Stats</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Finance Card -->
+    <mat-card class="dashboard-card finance-card" cdkDrag>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>account_balance</mat-icon>
+          Finance
+        </mat-card-title>
+        <mat-card-subtitle>Financial management</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="finance-list">
+          <div class="finance-list-item" (click)="openFinancePage()">
+            <mat-icon>description</mat-icon>
+            <span>Quotes</span>
+          </div>
+          <div class="finance-list-item" (click)="openFinancePage()">
+            <mat-icon>receipt</mat-icon>
+            <span>Invoices</span>
+          </div>
+          <div class="finance-list-item" (click)="openFinancePage()">
+            <mat-icon>inventory</mat-icon>
+            <span>Inventory</span>
+          </div>
+          <div class="finance-list-item" (click)="openFinancePage()">
+            <mat-icon>shopping_cart</mat-icon>
+            <span>Orders</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button mat-button color="primary" (click)="openFinancePage()" matTooltip="View Finance Dashboard">
+            <mat-icon>account_balance</mat-icon>
+            <span class="button-text">Finances</span>
+          </button>
+          <button mat-button color="accent" (click)="openNewItemModal()" matTooltip="Add New Item">
+            <mat-icon>add</mat-icon>
+            <span class="button-text">New Item</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Settings Card -->
+    <mat-card class="dashboard-card admin-settings-card" cdkDrag>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>settings</mat-icon>
+          Settings
+        </mat-card-title>
+        <mat-card-subtitle>System configuration</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Configure business settings, contact info, and system preferences.</p>
+        <div class="card-actions">
+          <button mat-button color="primary" (click)="manageSettings()" matTooltip="Configure Settings">
+            <mat-icon>settings</mat-icon>
+            <span class="button-text">Configure</span>
+          </button>
+          <button mat-button color="accent" (click)="viewEnvironment()" matTooltip="View Environment">
+            <mat-icon>code</mat-icon>
+            <span class="button-text">Environment</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+
+  <!-- Tables Section -->
+  <div *ngIf="isAuthenticated()" class="tables-section">
+    <!-- Contact Submissions Table -->
+    <mat-card class="table-card">
+      <mat-card-header>
+        <mat-card-title>Contact Submissions ({{dataSource.length}})</mat-card-title>
+      </mat-card-header>
+      
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" class="submissions-table">
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let submission">{{submission.name}}</td>
+          </ng-container>
+
+          <!-- Title Column -->
+          <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef>Title</th>
+            <td mat-cell *matCellDef="let submission">{{submission.title}}</td>
+          </ng-container>
+
+          <!-- Organisation Column -->
+          <ng-container matColumnDef="organisation">
+            <th mat-header-cell *matHeaderCellDef>Organisation</th>
+            <td mat-cell *matCellDef="let submission">{{submission.organisation}}</td>
+          </ng-container>
+
+          <!-- Email Column -->
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let submission">{{submission.email}}</td>
+          </ng-container>
+
+          <!-- Phone Column -->
+          <ng-container matColumnDef="phone">
+            <th mat-header-cell *matHeaderCellDef>Phone</th>
+            <td mat-cell *matCellDef="let submission">{{submission.phone || 'N/A'}}</td>
+          </ng-container>
+
+          <!-- Submitted At Column -->
+          <ng-container matColumnDef="submittedAt">
+            <th mat-header-cell *matHeaderCellDef>Submitted</th>
+            <td mat-cell *matCellDef="let submission">{{submission.submittedAt | date:'short'}}</td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let submission">
+              <mat-chip [color]="submission.status === 'new' ? 'primary' : submission.status === 'contacted' ? 'accent' : 'warn'">
+                {{submission.status | titlecase}}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let submission">
+              <div class="action-buttons">
+                <button mat-icon-button color="primary" (click)="generateEmail(submission); $event.stopPropagation()" title="Send Email">
+                  <mat-icon>email</mat-icon>
+                </button>
+                <button mat-icon-button color="accent" (click)="addToCompanies(submission); $event.stopPropagation()" title="Add to Companies">
+                  <mat-icon>business</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" 
+              class="submission-row" 
+              [class.selected]="selectedSubmission()?.id === row.id"
+              (click)="selectSubmission(row)"></tr>
+        </table>
+        
+        <!-- Pagination -->
+        <mat-paginator 
+          [length]="totalItems()"
+          [pageSize]="pageSize()"
+          [pageIndex]="pageIndex()"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons>
+        </mat-paginator>
+      </div>
+
+      <!-- Message Details Modal (when row is clicked) -->
+      <div *ngIf="dataSource.length === 0" class="no-data">
+        <mat-icon>inbox</mat-icon>
+        <p>No contact submissions yet</p>
+      </div>
+    </mat-card>
+
+    <!-- Companies Table -->
+    <mat-card class="table-card">
+      <mat-card-header>
+        <mat-card-title>Companies Database ({{companiesDataSource.length}})</mat-card-title>
+      </mat-card-header>
+      
+      <div class="table-container">
+        <table mat-table [dataSource]="companiesDataSource" class="companies-table">
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Company</th>
+            <td mat-cell *matCellDef="let company">{{company.name}}</td>
+          </ng-container>
+
+          <!-- Contact Person Column -->
+          <ng-container matColumnDef="contactPerson">
+            <th mat-header-cell *matHeaderCellDef>Contact</th>
+            <td mat-cell *matCellDef="let company">{{company.contactPerson}}</td>
+          </ng-container>
+
+          <!-- Contact Title Column -->
+          <ng-container matColumnDef="contactTitle">
+            <th mat-header-cell *matHeaderCellDef>Title</th>
+            <td mat-cell *matCellDef="let company">{{company.contactTitle}}</td>
+          </ng-container>
+
+          <!-- Email Column -->
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let company">{{company.email}}</td>
+          </ng-container>
+
+          <!-- Phone Column -->
+          <ng-container matColumnDef="phone">
+            <th mat-header-cell *matHeaderCellDef>Phone</th>
+            <td mat-cell *matCellDef="let company">{{company.phone || 'N/A'}}</td>
+          </ng-container>
+
+          <!-- Added At Column -->
+          <ng-container matColumnDef="addedAt">
+            <th mat-header-cell *matHeaderCellDef>Added</th>
+            <td mat-cell *matCellDef="let company">{{company.addedAt | date:'short'}}</td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let company">
+              <mat-chip [color]="company.status === 'active' ? 'primary' : 'warn'">
+                {{company.status | titlecase}}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let company">
+              <div class="action-buttons">
+                <button mat-icon-button color="primary" (click)="generateCompanyEmail(company); $event.stopPropagation()" title="Send Email">
+                  <mat-icon>email</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="deleteCompany(company); $event.stopPropagation()" title="Delete">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="companyColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: companyColumns;" 
+              class="company-row" 
+              [class.selected]="selectedCompany()?.id === row.id"
+              (click)="selectCompany(row)"></tr>
+        </table>
+        
+        <!-- Pagination -->
+        <mat-paginator 
+          [length]="companiesDataSource.length"
+          [pageSize]="pageSize()"
+          [pageIndex]="pageIndex()"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons>
+        </mat-paginator>
+      </div>
+
+      <!-- No Companies Message -->
+      <div *ngIf="companiesDataSource.length === 0" class="no-data">
+        <mat-icon>business</mat-icon>
+        <p>No companies in database yet</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Message Details Section -->
+  <div *ngIf="isAuthenticated() && (selectedSubmission() || selectedCompany())" class="message-details">
+    <mat-card class="selected-section">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>message</mat-icon>
+          {{selectedSubmission() ? 'Message Details' : 'Company Details'}}
+        </mat-card-title>
+        <mat-card-subtitle>{{formatDate(selectedSubmission()?.submittedAt || selectedCompany()?.addedAt || getCurrentDate())}}</mat-card-subtitle>
+      </mat-card-header>
+      
+      <mat-card-content *ngIf="selectedSubmission()">
+        <div class="message-content">
+          <h4>From: {{selectedSubmission()?.name}}</h4>
+          <p><strong>Title:</strong> {{selectedSubmission()?.title}}</p>
+          <p><strong>Organisation:</strong> {{selectedSubmission()?.organisation}}</p>
+          <p><strong>Email:</strong> <a href="mailto:{{selectedSubmission()?.email}}">{{selectedSubmission()?.email}}</a></p>
+          <p *ngIf="selectedSubmission()?.phone"><strong>Phone:</strong> {{selectedSubmission()?.phone}}</p>
+          <p><strong>Status:</strong> {{selectedSubmission()?.status | titlecase}}</p>
+          <div class="message-text">
+            <h4>Message:</h4>
+            <p>{{selectedSubmission()?.message}}</p>
+          </div>
+        </div>
+        
+        <div class="actions">
+          <button mat-raised-button color="primary" (click)="generateEmail(selectedSubmission()!)">
+            <mat-icon>email</mat-icon>
+            Send Email
+          </button>
+          <button mat-raised-button color="accent" (click)="addToCompanies(selectedSubmission()!)">
+            <mat-icon>business</mat-icon>
+            Add to Companies
+          </button>
+          <button mat-raised-button color="warn" (click)="updateStatus(selectedSubmission()!.id, 'contacted')" *ngIf="selectedSubmission()?.status === 'new'">
+            <mat-icon>mark_email_read</mat-icon>
+            Mark as Contacted
+          </button>
+        </div>
+      </mat-card-content>
+      
+      <mat-card-content *ngIf="selectedCompany()">
+        <div class="message-content">
+          <h4>{{selectedCompany()?.name}}</h4>
+          <p><strong>Contact Person:</strong> {{selectedCompany()?.contactPerson}}</p>
+          <p><strong>Title:</strong> {{selectedCompany()?.contactTitle}}</p>
+          <p><strong>Email:</strong> <a href="mailto:{{selectedCompany()?.email}}">{{selectedCompany()?.email}}</a></p>
+          <p *ngIf="selectedCompany()?.phone"><strong>Phone:</strong> {{selectedCompany()?.phone}}</p>
+          <p><strong>Status:</strong> {{selectedCompany()?.status | titlecase}}</p>
+          <p><strong>Source:</strong> {{selectedCompany()?.source}}</p>
+        </div>
+        
+        <div class="actions">
+          <button mat-raised-button color="primary" (click)="generateCompanyEmail(selectedCompany()!)">
+            <mat-icon>email</mat-icon>
+            Send Email
+          </button>
+          <button mat-raised-button color="warn" (click)="deleteCompany(selectedCompany()!)">
+            <mat-icon>delete</mat-icon>
+            Delete Company
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Error Modal -->
+  <div *ngIf="selectedError()" class="error-modal-overlay" (click)="closeErrorModal()">
+    <div class="error-modal" (click)="$event.stopPropagation()">
+      <div class="error-modal-header">
+        <h3>{{selectedError()?.title}}</h3>
+        <button mat-icon-button (click)="closeErrorModal()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <div class="error-modal-content">
+        <div class="error-detail">
+          <strong>Type:</strong> {{selectedError()?.type}}
+        </div>
+        <div class="error-detail">
+          <strong>Timestamp:</strong> {{selectedError()?.timestamp}}
+        </div>
+        <div class="error-detail">
+          <strong>Description:</strong>
+          <p>{{selectedError()?.description}}</p>
+        </div>
+        <div class="error-detail">
+          <strong>Stack Trace:</strong>
+          <pre>{{selectedError()?.stackTrace}}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading()" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading admin dashboard...</p>
+  </div>
+</div>

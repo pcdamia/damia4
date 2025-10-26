@@ -1,0 +1,75 @@
+<!-- FAQ Hero -->
+<section class="faq-hero">
+  <div class="section-shell">
+    <div class="hero-content">
+      <p class="eyebrow">Frequently Asked Questions</p>
+      <h1>Get Answers to Common IT Questions</h1>
+      <p class="lead">
+        Find quick answers to the most common questions about our IT services, 
+        smart installations, and educational technology solutions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Content -->
+<section class="faq-content">
+  <div class="section-shell">
+    <!-- Category Filter -->
+    <div class="category-filter">
+      <h3>Filter by Category</h3>
+      <div class="filter-buttons">
+        @for (category of categories; track category) {
+          <button 
+            class="filter-button glass-button"
+            [class.active]="selectedCategory === category"
+            (click)="selectCategory(category)">
+            {{ category }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- FAQ Items -->
+    <div class="faq-list">
+      @for (faq of filteredFaqs; track faq.id) {
+        <mat-expansion-panel class="faq-item glass-surface">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <div class="faq-question">
+                <mat-icon>help_outline</mat-icon>
+                <span>{{ faq.question }}</span>
+              </div>
+            </mat-panel-title>
+            <mat-panel-description>
+              <span class="faq-category">{{ faq.category }}</span>
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          
+          <div class="faq-answer">
+            <p>{{ faq.answer }}</p>
+          </div>
+        </mat-expansion-panel>
+      }
+    </div>
+
+    <!-- Contact CTA -->
+    <div class="faq-cta">
+      <div class="cta-content glass-surface">
+        <mat-icon>question_answer</mat-icon>
+        <h3>Still Have Questions?</h3>
+        <p>Can't find the answer you're looking for? Our team is here to help with personalized assistance.</p>
+        <div class="cta-actions">
+          <a href="/contact" class="glass-button">
+            <mat-icon>email</mat-icon>
+            Contact Us
+          </a>
+          <a href="tel:+19292244009" class="glass-button">
+            <mat-icon>phone</mat-icon>
+            Call Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

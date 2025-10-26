@@ -1,0 +1,190 @@
+<!-- IT Architecture Hero -->
+<section class="architecture-hero">
+  <div class="section-shell">
+    <div class="hero-content">
+      <p class="eyebrow">IT Architecture Services</p>
+      <h1>Building the Foundation of Your Digital Infrastructure</h1>
+      <p class="lead">
+        Professional IT architecture design and implementation services that create scalable, 
+        secure, and efficient technology foundations for your business success.
+      </p>
+      <div class="hero-actions">
+        <a href="/contact" class="glass-button">
+          <mat-icon>phone</mat-icon>
+          Get Free Consultation
+        </a>
+        <a href="/services" class="glass-button secondary">
+          <mat-icon>arrow_forward</mat-icon>
+          View All Services
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What is IT Architecture -->
+<section class="what-is-architecture">
+  <div class="section-shell">
+    <div class="content-grid">
+      <div class="content-text">
+        <h2>What is IT Architecture?</h2>
+        <p class="intro">
+          IT Architecture is the blueprint that defines how all your technology components work together. 
+          It's the strategic foundation that determines how your networks, servers, applications, and 
+          data systems are designed, organized, and integrated.
+        </p>
+        <p>
+          Think of IT Architecture as the architectural plans for a building - it determines the structure, 
+          flow, and functionality of your entire technology environment. A well-designed IT architecture 
+          ensures your systems are scalable, secure, reliable, and cost-effective.
+        </p>
+        <div class="key-points">
+          <div class="point">
+            <mat-icon>check_circle</mat-icon>
+            <span>Strategic technology planning and design</span>
+          </div>
+          <div class="point">
+            <mat-icon>check_circle</mat-icon>
+            <span>Integration of all IT systems and components</span>
+          </div>
+          <div class="point">
+            <mat-icon>check_circle</mat-icon>
+            <span>Scalable and future-proof solutions</span>
+          </div>
+          <div class="point">
+            <mat-icon>check_circle</mat-icon>
+            <span>Security and compliance considerations</span>
+          </div>
+        </div>
+      </div>
+      <div class="content-visual">
+        <div class="architecture-diagram glass-surface">
+          <div class="diagram-title">IT Architecture Components</div>
+          <div class="diagram-layers">
+            <div class="layer application">
+              <mat-icon>apps</mat-icon>
+              <span>Applications</span>
+            </div>
+            <div class="layer data">
+              <mat-icon>storage</mat-icon>
+              <span>Data Layer</span>
+            </div>
+            <div class="layer network">
+              <mat-icon>router</mat-icon>
+              <span>Network Infrastructure</span>
+            </div>
+            <div class="layer security">
+              <mat-icon>security</mat-icon>
+              <span>Security Framework</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture Services -->
+<section class="architecture-services">
+  <div class="section-shell">
+    <div class="section-header">
+      <h2>Our IT Architecture Services</h2>
+      <p>Comprehensive architecture solutions tailored to your business needs</p>
+    </div>
+    
+    <div class="services-grid">
+      @for (service of services; track service.id) {
+        <div class="service-card glass-surface">
+          <div class="service-icon">
+            <mat-icon>{{ service.icon }}</mat-icon>
+          </div>
+          <div class="service-content">
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <ul class="service-features">
+              @for (feature of service.features; track feature) {
+                <li>{{ feature }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Architecture Process -->
+<section class="architecture-process">
+  <div class="section-shell">
+    <div class="section-header">
+      <h2>Our Architecture Process</h2>
+      <p>A systematic approach to building your perfect IT foundation</p>
+    </div>
+    
+    <div class="process-timeline">
+      @for (step of process; track step.step) {
+        <div class="process-step">
+          <div class="step-number">{{ step.step }}</div>
+          <div class="step-content glass-surface">
+            <div class="step-icon">
+              <mat-icon>{{ step.icon }}</mat-icon>
+            </div>
+            <div class="step-text">
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.description }}</p>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section class="architecture-benefits">
+  <div class="section-shell">
+    <div class="section-header">
+      <h2>Why Choose Our IT Architecture Services?</h2>
+      <p>Professional architecture design delivers measurable business value</p>
+    </div>
+    
+    <div class="benefits-grid">
+      @for (benefit of benefits; track benefit.title) {
+        <div class="benefit-card glass-surface">
+          <div class="benefit-icon">
+            <mat-icon>{{ benefit.icon }}</mat-icon>
+          </div>
+          <div class="benefit-content">
+            <h3>{{ benefit.title }}</h3>
+            <p>{{ benefit.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="architecture-cta">
+  <div class="section-shell">
+    <div class="cta-content glass-surface">
+      <div class="cta-text">
+        <h2>Ready to Build Your IT Foundation?</h2>
+        <p>
+          Let our experienced architects design and implement a technology foundation 
+          that will support your business growth for years to come.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="/contact" class="glass-button">
+          <mat-icon>phone</mat-icon>
+          Start Your Project
+        </a>
+        <a href="tel:+19292244009" class="glass-button secondary">
+          <mat-icon>call</mat-icon>
+          Call +1 929 224 4009
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

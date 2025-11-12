@@ -1,0 +1,66 @@
+<!-- Infrastructure Services Hero -->
+<section class="infrastructure-hero">
+  <div class="section-shell">
+    <div class="hero-content">
+      <p class="eyebrow">Infrastructure Services</p>
+      <h1>Robust IT Infrastructure Solutions</h1>
+      <p class="lead">
+        Build and maintain reliable IT infrastructure with our comprehensive services. 
+        From network design to data center management, we provide end-to-end infrastructure solutions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Infrastructure Services Grid -->
+<section class="infrastructure-grid-section">
+  <div class="section-shell">
+    <div class="infrastructure-grid">
+      @for (service of services; track service.id) {
+        <article class="infrastructure-card glass-surface">
+          <div class="infrastructure-image">
+            <img [src]="service.image" [alt]="service.title" />
+            <div class="infrastructure-category">{{ service.category }}</div>
+          </div>
+          <div class="infrastructure-content">
+            <div class="infrastructure-icon">
+              <mat-icon>{{ service.icon }}</mat-icon>
+            </div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <a class="glass-button" [routerLink]="'/infrastructure-services/' + service.id">
+              <mat-icon>arrow_forward</mat-icon>
+              Learn More
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="infrastructure-cta">
+  <div class="section-shell">
+    <div class="cta-card glass-surface">
+      <div class="cta-content">
+        <h2>Ready to Build Your IT Infrastructure?</h2>
+        <p>
+          Let's discuss how our infrastructure services can support your business growth. 
+          Get a comprehensive infrastructure assessment and customized solution recommendations.
+        </p>
+        <div class="cta-actions">
+          <a class="glass-button titanium" routerLink="/contact">
+            <mat-icon>schedule</mat-icon>
+            Schedule Consultation
+          </a>
+          <a class="glass-button" routerLink="/services">
+            <mat-icon>info</mat-icon>
+            Explore All Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

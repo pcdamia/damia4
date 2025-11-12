@@ -1,0 +1,66 @@
+<!-- Vendor Services Hero -->
+<section class="vendor-hero">
+  <div class="section-shell">
+    <div class="hero-content">
+      <p class="eyebrow">Vendor Services</p>
+      <h1>Streamlined Technology Procurement & Partnerships</h1>
+      <p class="lead">
+        Simplify your technology purchasing with our vendor services. From hardware procurement to 
+        software licensing, we manage vendor relationships and provide access to preferred pricing.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Vendor Services Grid -->
+<section class="vendor-grid-section">
+  <div class="section-shell">
+    <div class="vendor-grid">
+      @for (service of services; track service.id) {
+        <article class="vendor-card glass-surface">
+          <div class="vendor-image">
+            <img [src]="service.image" [alt]="service.title" />
+            <div class="vendor-category">{{ service.category }}</div>
+          </div>
+          <div class="vendor-content">
+            <div class="vendor-icon">
+              <mat-icon>{{ service.icon }}</mat-icon>
+            </div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <a class="glass-button" [routerLink]="'/vendor-services/' + service.id">
+              <mat-icon>arrow_forward</mat-icon>
+              Learn More
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="vendor-cta">
+  <div class="section-shell">
+    <div class="cta-card glass-surface">
+      <div class="cta-content">
+        <h2>Ready to Simplify Your Technology Procurement?</h2>
+        <p>
+          Let's discuss how our vendor services can streamline your purchasing process, reduce costs, 
+          and provide access to exclusive pricing and partnerships. Get a consultation today.
+        </p>
+        <div class="cta-actions">
+          <a class="glass-button titanium" routerLink="/contact">
+            <mat-icon>schedule</mat-icon>
+            Schedule Consultation
+          </a>
+          <a class="glass-button" routerLink="/services">
+            <mat-icon>info</mat-icon>
+            Explore All Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

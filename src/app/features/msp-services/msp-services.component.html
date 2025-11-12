@@ -1,0 +1,66 @@
+<!-- MSP Services Hero -->
+<section class="msp-hero">
+  <div class="section-shell">
+    <div class="hero-content">
+      <p class="eyebrow">MSP Services</p>
+      <h1>Managed IT Services for Your Organization</h1>
+      <p class="lead">
+        Comprehensive managed service provider solutions to keep your IT infrastructure running smoothly, 
+        securely, and efficiently. From cloud management to help desk support.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MSP Services Grid -->
+<section class="msp-grid-section">
+  <div class="section-shell">
+    <div class="msp-grid">
+      @for (service of services; track service.id) {
+        <article class="msp-card glass-surface">
+          <div class="msp-image">
+            <img [src]="service.image" [alt]="service.title" />
+            <div class="msp-category">{{ service.category }}</div>
+          </div>
+          <div class="msp-content">
+            <div class="msp-icon">
+              <mat-icon>{{ service.icon }}</mat-icon>
+            </div>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <a class="glass-button" [routerLink]="'/msp-services/' + service.id">
+              <mat-icon>arrow_forward</mat-icon>
+              Learn More
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="msp-cta">
+  <div class="section-shell">
+    <div class="cta-card glass-surface">
+      <div class="cta-content">
+        <h2>Ready to Optimize Your IT Operations?</h2>
+        <p>
+          Let's discuss how our MSP services can streamline your IT infrastructure, reduce costs, 
+          and improve efficiency. Get a personalized assessment and service recommendations.
+        </p>
+        <div class="cta-actions">
+          <a class="glass-button titanium" routerLink="/contact">
+            <mat-icon>schedule</mat-icon>
+            Schedule Consultation
+          </a>
+          <a class="glass-button" routerLink="/services">
+            <mat-icon>info</mat-icon>
+            Explore All Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

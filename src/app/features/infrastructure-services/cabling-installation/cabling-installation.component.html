@@ -1,0 +1,77 @@
+<!-- Service Hero -->
+<section class="service-hero">
+  <div class="section-shell">
+    <div class="hero-content">
+      <div class="service-meta">
+        <span class="category">{{ content.category }}</span>
+      </div>
+      <div class="service-header">
+        <div class="service-icon">
+          <mat-icon>{{ content.icon }}</mat-icon>
+        </div>
+        <h1>{{ content.title }}</h1>
+      </div>
+      <div class="service-image">
+        <img [src]="content.image" [alt]="content.title" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Service Content -->
+<section class="service-content">
+  <div class="section-shell">
+    <article class="service-article">
+      @for (section of content.sections; track section.title) {
+        <section class="content-section">
+          <h2>{{ section.title }}</h2>
+          <p>{{ section.content }}</p>
+        </section>
+      }
+      
+      <section class="features-section">
+        <h2>Key Features</h2>
+        <div class="features-grid">
+          @for (feature of content.features; track feature) {
+            <div class="feature-item">
+              <mat-icon>check_circle</mat-icon>
+              <span>{{ feature }}</span>
+            </div>
+          }
+        </div>
+      </section>
+    </article>
+  </div>
+</section>
+
+<!-- Related Services -->
+<section class="related-services">
+  <div class="section-shell">
+    <h2>Related Infrastructure Services</h2>
+    <div class="related-grid">
+      <a routerLink="/infrastructure-services/network-infrastructure" class="related-card glass-surface">
+        <h3>Network Infrastructure</h3>
+        <p>Complete network design and implementation</p>
+      </a>
+      <a routerLink="/infrastructure-services/wireless-networks" class="related-card glass-surface">
+        <h3>Wireless Networks</h3>
+        <p>Enterprise-grade Wi-Fi solutions</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Back to Services -->
+<section class="service-navigation">
+  <div class="section-shell">
+    <a routerLink="/infrastructure-services" class="glass-button">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Infrastructure Services
+    </a>
+    <a routerLink="/contact" class="glass-button titanium">
+      <mat-icon>schedule</mat-icon>
+      Get a Quote
+    </a>
+  </div>
+</section>
+

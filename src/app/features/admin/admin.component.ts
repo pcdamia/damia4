@@ -93,6 +93,10 @@ export class AdminComponent implements OnInit, OnDestroy {
   cardOrder = signal([
     'user-card',
     'analytics-card',
+    'site-visits-card',
+    'traffic-sources-card',
+    'top-pages-card',
+    'engagement-metrics-card',
     'error-logs-card',
     'form-entries-card',
     'contacts-leads-card',
@@ -214,10 +218,22 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.isAnalyticsLoading.set(true);
     try {
       const data = await this.analyticsService.fetchAnalyticsData();
-      this.analyticsData.set(data);
+      if (data) {
+        this.analyticsData.set(data);
+      } else {
+        // Analytics service not fully initialized or returned null
+        console.warn('Analytics data not available - service may not be initialized');
+        // Still set to null so UI shows "no data" state rather than loading forever
+        this.analyticsData.set(null);
+      }
     } catch (error) {
       console.error('Error loading analytics data:', error);
-      this.snackBar.open('Failed to load analytics data', 'Close', { duration: 3000 });
+      this.snackBar.open('Failed to load analytics data. Using mock data for now.', 'Close', { 
+        duration: 4000,
+        panelClass: ['warning-snackbar']
+      });
+      // Set to null on error so UI doesn't stay in loading state
+      this.analyticsData.set(null);
     } finally {
       this.isAnalyticsLoading.set(false);
     }
@@ -251,6 +267,14 @@ export class AdminComponent implements OnInit, OnDestroy {
       hour: '2-digit',
       minute: '2-digit'
     }).format(date);
+  }
+
+  getPagesPerSession(): string {
+    const data = this.analyticsData();
+    if (!data || !data.sessions || data.sessions === 0) {
+      return '0';
+    }
+    return (data.pageViews / data.sessions).toFixed(1);
   }
 
   selectSubmission(submission: ContactSubmission) {
@@ -574,7 +598,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   openFinancePage() {
     this.snackBar.open('Opening Finance Dashboard...', 'Close', { duration: 2000 });
     // Navigate to finance page
-    window.location.href = '/admin/finance';
+    window.location.href = '/damtech/admin/finance';
   }
 
   openNewItemModal() {

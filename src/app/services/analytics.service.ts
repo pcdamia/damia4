@@ -58,15 +58,16 @@ export class AnalyticsService {
   }
 
   async fetchAnalyticsData(propertyId: string = analyticsConfig.propertyId): Promise<AnalyticsData | null> {
-    if (!this.isLoaded() || !this.gapi) {
-      console.warn('Google Analytics not loaded yet');
-      return null;
-    }
-
     this.isLoading.set(true);
 
     try {
-      // For now, return mock data. Replace with real API calls when credentials are set up
+      // For now, always return mock data. Replace with real API calls when credentials are set up
+      // When ready for real data, uncomment the check below and use fetchRealAnalyticsData()
+      // if (!this.isLoaded() || !this.gapi) {
+      //   console.warn('Google Analytics not loaded yet');
+      //   return null;
+      // }
+      
       const mockData: AnalyticsData = {
         pageViews: Math.floor(Math.random() * 5000) + 1000,
         sessions: Math.floor(Math.random() * 2000) + 500,
@@ -76,15 +77,21 @@ export class AnalyticsService {
         topPages: [
           { page: '/', views: Math.floor(Math.random() * 1000) + 500 },
           { page: '/services', views: Math.floor(Math.random() * 500) + 200 },
-          { page: '/contact', views: Math.floor(Math.random() * 300) + 100 }
+          { page: '/contact', views: Math.floor(Math.random() * 300) + 100 },
+          { page: '/insights', views: Math.floor(Math.random() * 250) + 100 },
+          { page: '/faq', views: Math.floor(Math.random() * 200) + 50 }
         ],
         trafficSources: [
           { source: 'Direct', sessions: Math.floor(Math.random() * 500) + 200 },
           { source: 'Google', sessions: Math.floor(Math.random() * 300) + 150 },
-          { source: 'Social Media', sessions: Math.floor(Math.random() * 200) + 50 }
+          { source: 'Social Media', sessions: Math.floor(Math.random() * 200) + 50 },
+          { source: 'Referral', sessions: Math.floor(Math.random() * 150) + 30 }
         ]
       };
 
+      // Simulate a brief loading delay
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
       this.analyticsData.set(mockData);
       return mockData;
     } catch (error) {

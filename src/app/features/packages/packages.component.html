@@ -1,0 +1,133 @@
+<!-- Packages Hero -->
+<section class="packages-hero">
+  <div class="section-shell">
+    <div class="hero-content">
+      <p class="eyebrow">Service Packages</p>
+      <h1>Build Your Custom Solution</h1>
+      <p class="lead">
+        Select the services you need à la carte. Mix and match packages from different categories 
+        to create a solution tailored to your business requirements.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Selected Packages Summary -->
+@if (getSelectedCount() > 0) {
+  <section class="selected-summary">
+    <div class="section-shell">
+      <div class="summary-card glass-surface">
+        <div class="summary-header">
+          <h2>
+            <mat-icon>check_circle</mat-icon>
+            Selected Packages ({{ getSelectedCount() }})
+          </h2>
+          <button class="clear-button" (click)="clearSelection()">
+            <mat-icon>clear</mat-icon>
+            Clear All
+          </button>
+        </div>
+        <div class="selected-list">
+          @for (category of categories; track category.id) {
+            @for (tier of category.tiers; track tier.id) {
+              @if (isSelected(tier.id)) {
+                <div class="selected-item">
+                  <mat-icon>{{ category.icon }}</mat-icon>
+                  <span class="selected-name">{{ category.title }} - {{ tier.name }}</span>
+                </div>
+              }
+            }
+          }
+        </div>
+        <div class="summary-actions">
+          <button 
+            class="glass-button titanium" 
+            (click)="submitPackages()"
+            [disabled]="isSubmitting()">
+            <mat-icon>{{ isSubmitting() ? 'hourglass_empty' : 'send' }}</mat-icon>
+            {{ isSubmitting() ? 'Submitting...' : 'Submit Selection' }}
+          </button>
+          <a class="glass-button" routerLink="/contact">
+            <mat-icon>schedule</mat-icon>
+            Get a Custom Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<!-- Package Categories -->
+<section class="packages-section">
+  <div class="section-shell">
+    @for (category of categories; track category.id) {
+      <div class="package-category">
+        <div class="category-header">
+          <div class="category-icon">
+            <mat-icon>{{ category.icon }}</mat-icon>
+          </div>
+          <div class="category-info">
+            <h2>{{ category.title }}</h2>
+            <p class="category-overview">{{ category.overview }}</p>
+          </div>
+        </div>
+
+        <div class="tiers-grid">
+          @for (tier of category.tiers; track tier.id) {
+            <article class="tier-card glass-surface" [class.selected]="isSelected(tier.id)">
+              <div class="tier-header">
+                <h3>{{ tier.name }}</h3>
+              </div>
+              <p class="tier-description">{{ tier.description }}</p>
+              <div class="tier-features">
+                <h4>Includes:</h4>
+                <ul>
+                  @for (feature of tier.features; track feature) {
+                    <li>
+                      <mat-icon>check</mat-icon>
+                      <span>{{ feature }}</span>
+                    </li>
+                  }
+                </ul>
+              </div>
+              <div class="tier-footer">
+                <mat-checkbox 
+                  [checked]="isSelected(tier.id)"
+                  (change)="togglePackage(tier.id)"
+                  color="primary">
+                  Select Package
+                </mat-checkbox>
+              </div>
+            </article>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="packages-cta">
+  <div class="section-shell">
+    <div class="cta-card glass-surface">
+      <div class="cta-content">
+        <h2>Ready to Build Your Custom Package?</h2>
+        <p>
+          Select the services you need above, then contact us for a customized quote. 
+          We'll work with you to create the perfect solution for your business.
+        </p>
+        <div class="cta-actions">
+          <a class="glass-button titanium" routerLink="/contact">
+            <mat-icon>schedule</mat-icon>
+            Get a Custom Quote
+          </a>
+          <a class="glass-button" routerLink="/services">
+            <mat-icon>info</mat-icon>
+            Learn More About Our Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

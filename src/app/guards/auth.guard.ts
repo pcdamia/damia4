@@ -26,7 +26,7 @@ export class AuthGuard implements CanActivate {
           resolve(true);
         } else {
           // User is not authenticated, redirect to home page
-          // Don't redirect to /admin as that would create a loop
+          // Don't redirect to /damtech/admin as that would create a loop
           this.router.navigate(['/']);
           resolve(false);
         }

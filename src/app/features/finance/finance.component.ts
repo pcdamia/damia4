@@ -287,6 +287,6 @@ export class FinanceComponent implements OnInit {
   }
 
   goBackToAdmin(): void {
-    window.location.href = '/admin';
+    window.location.href = '/damtech/admin';
   }
 }

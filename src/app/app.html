@@ -20,7 +20,16 @@
         <a routerLink="/industries" routerLinkActive="active">Industries</a>
         <a routerLink="/insights" routerLinkActive="active">Insights</a>
         <a routerLink="/about" routerLinkActive="active">About</a>
-        <a class="nav-cta" routerLink="/book">Book the 20-Minute Call</a>
+        <button
+          class="nav-cta nav-cta-icon"
+          type="button"
+          routerLink="/book"
+          mat-icon-button
+          matTooltip="Book the 20-Minute Call"
+          aria-label="Book the 20-Minute Call"
+        >
+          <mat-icon>event</mat-icon>
+        </button>
       </div>
       
       <button class="mobile-menu-toggle" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()">

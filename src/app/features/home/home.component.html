@@ -1,170 +1,133 @@
-<!-- Hero -->
-<section class="hero">
-  <div class="section-shell hero-inner">
-    <p class="eyebrow">Operational clarity for technology-dependent organizations.</p>
-    <h1>You don't need more tools. You need operational clarity.</h1>
-    <p class="lead">
-      Damia Technologies designs, deploys, and manages operational technology infrastructure for organizations that depend on efficiency and continuity.
-    </p>
-    <div class="hero-actions">
-      <a class="glass-button titanium" routerLink="/contact">
-        <mat-icon>schedule</mat-icon>
-        Book a 20-Minute Operational Clarity Call
-      </a>
-      <a class="glass-button" routerLink="/approach">See what we diagnose</a>
-    </div>
-    <p class="hero-trust">Response within 1 business day · NYC-based · Structured review deliverable available</p>
-  </div>
-</section>
+<!-- Hero: professional, two-column layout -->
+<section class="hero hero--dark">
+  <div class="section-shell hero-layout">
+    <div class="hero-text">
+      <p class="eyebrow">Technology operations for small organizations.</p>
+      <h1>
+        Professional IT support<br />
+        for teams without an IT department.
+      </h1>
+      <p class="lead">
+        Damia stabilizes your network, devices, and cloud tools so small businesses, schools, and local teams can focus
+        on their work instead of troubleshooting.
+      </p>
 
-<!-- The hidden cost -->
-<section class="section hidden-cost">
-  <div class="section-shell two-col">
-    <div class="col-copy">
-      <h2>Operational friction hides in plain sight.</h2>
-      <p>
-        Most organizations run on a patchwork: networks, devices, POS/payment workflows, cloud systems, vendor tools.
-        When those systems aren't designed and managed as one environment, the cost shows up as:
+      <ul class="hero-points">
+        <li>Designed for small businesses, schools, and local teams</li>
+        <li>Clear ownership when something breaks</li>
+        <li>Structured review before long‑term commitments</li>
+      </ul>
+
+      <p class="hero-meta">
+        NYC‑based · Friendly, senior-level support · Response within 1 business day
       </p>
     </div>
-    <div class="col-cards symptoms">
-      @for (symptom of symptoms; track symptom) {
-        <div class="symptom-card glass-surface">{{ symptom }}</div>
-      }
+
+    <aside class="hero-card hero-card--schedule glass-surface">
+      <h2>Schedule a 20‑minute call</h2>
+      <p class="hero-card-sub">
+        See if we’re a fit in one focused conversation. No pressure, no jargon.
+      </p>
+      <a routerLink="/book" class="glass-button hero-card-cta titanium">
+        Book a time
+      </a>
+      <p class="hero-card-meta">
+        Prefer email? <a href="mailto:contact@damiatech.com">contact@damiatech.com</a>
+      </p>
+    </aside>
+  </div>
+</section>
+
+<!-- Light-weight “who we work with” -->
+<section class="section audiences">
+  <div class="section-shell">
+    <h2>Built for real‑world teams, not IT departments.</h2>
+    <div class="audience-grid">
+      <article class="audience-card glass-surface">
+        <h3>Small & local businesses</h3>
+        <p>Restaurants, studios, offices, and shops that can’t afford “down for the day.”</p>
+        <p class="tagline">We keep Wi‑Fi, POS, and back‑office tools talking to each other.</p>
+        <a routerLink="/industries/businesses" class="text-link">See how we support operators</a>
+      </article>
+      <article class="audience-card glass-surface">
+        <h3>Schools & programs</h3>
+        <p>Device‑heavy environments that need consistent access, safety, and planning.</p>
+        <p class="tagline">We standardize devices, access, and networks across classrooms and campuses.</p>
+        <a routerLink="/industries/schools" class="text-link">See our work with schools</a>
+      </article>
+      <article class="audience-card glass-surface">
+        <h3>Startups & creative teams</h3>
+        <p>Small teams that move fast and don’t want to babysit infrastructure.</p>
+        <p class="tagline">We make sure your stack scales without turning into a science project.</p>
+        <a routerLink="/contact" class="text-link">Talk through your setup</a>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- Problems We Diagnose -->
-<section class="section diagnose">
+<!-- Simple “what we actually do” strip -->
+<section class="section essentials">
   <div class="section-shell">
-    <h2>Problems we diagnose (before they become incidents).</h2>
-    <p class="intro">These are not "IT tickets." They're operational failures in slow motion.</p>
-    <div class="diagnostic-grid">
-      @for (item of diagnosticProblems; track item.title) {
-        <div class="diagnostic-card glass-surface">
-          <mat-icon>{{ item.icon }}</mat-icon>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.description }}</p>
-        </div>
-      }
-    </div>
-  </div>
-</section>
-
-<!-- Who We Serve -->
-<section class="section who-we-serve">
-  <div class="section-shell">
-    <h2>Two environments. One operating standard.</h2>
-    <div class="audience-cards">
-      <div class="audience-card glass-surface">
-        <h3>Businesses</h3>
-        <p>For operators where throughput and continuity matter. Examples: restaurants, franchises, local multi-site businesses.</p>
-        <p class="focus">What we focus on: revenue workflows, uptime, network stability, vendor clarity.</p>
-        <a class="glass-button" routerLink="/industries/businesses">View business approach</a>
+    <h2>Three things we obsess over.</h2>
+    <div class="essentials-grid">
+      <div class="essential">
+        <h3>Stability</h3>
+        <p>Wi‑Fi, devices, and apps that just work—so your team can do their real job.</p>
       </div>
-      <div class="audience-card glass-surface">
-        <h3>Schools & Institutions</h3>
-        <p>For environments where continuity, access, and lifecycle planning matter.</p>
-        <p class="focus">What we focus on: device ecosystems, infrastructure planning, identity/access consistency, long-term reliability.</p>
-        <a class="glass-button" routerLink="/industries/schools">View school approach</a>
+      <div class="essential">
+        <h3>Clarity</h3>
+        <p>One clear map of vendors, tools, and responsibilities. No more “who do we even call?”</p>
+      </div>
+      <div class="essential">
+        <h3>Future‑proofing</h3>
+        <p>Basic lifecycle planning so you’re not surprised by outages, renewals, or big upgrades.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- How it works -->
-<section class="section how-it-works">
+<!-- Friendly 3‑step process -->
+<section class="section process">
   <div class="section-shell">
-    <h2>A structured ladder—from clarity to lifecycle management.</h2>
-    <div class="ladder">
-      @for (step of ladderSteps; track step.step) {
-        <div class="ladder-step">
-          <span class="ladder-num">{{ step.step }}</span>
-          <div>
-            <h3>{{ step.title }}</h3>
-            <p>{{ step.description }}</p>
-          </div>
+    <h2>How we get you there.</h2>
+    <ol class="process-steps">
+      <li class="process-step">
+        <span class="step-num">1</span>
+        <div>
+          <h3>20‑Minute Operational Clarity Call</h3>
+          <p>A quick conversation to understand your environment, what’s breaking, and what “good” would feel like.</p>
         </div>
-      }
-    </div>
-    <a class="glass-button titanium" routerLink="/contact">
-      <mat-icon>schedule</mat-icon>
-      Book the 20-Minute Call
+      </li>
+      <li class="process-step">
+        <span class="step-num">2</span>
+        <div>
+          <h3>Operational Infrastructure Review (optional)</h3>
+          <p>A focused diagnostic that turns “we know it’s messy” into a simple picture and a short, prioritized plan.</p>
+        </div>
+      </li>
+      <li class="process-step">
+        <span class="step-num">3</span>
+        <div>
+          <h3>Projects & ongoing care</h3>
+          <p>We implement fixes in calm phases and offer ongoing monitoring and vendor coordination if it’s a fit.</p>
+        </div>
+      </li>
+    </ol>
+    <a class="glass-button process-cta" routerLink="/book">
+      Start with the 20‑Minute Call
     </a>
-  </div>
-</section>
-
-<!-- Operational Infrastructure Review -->
-<section class="section review-section">
-  <div class="section-shell">
-    <h2>The Operational Infrastructure Review.</h2>
-    <p class="lead">
-      A paid, structured diagnostic that turns "we think something is wrong" into a clear map of what's happening, why, and what to do next.
-    </p>
-    <ul class="deliverables">
-      @for (d of reviewDeliverables; track d) {
-        <li>{{ d }}</li>
-      }
-    </ul>
-    <p class="meta">Timeline: Typically 5–10 business days (depending on scope). Pricing: $750–$1,500 depending on scope and locations.</p>
-    <p class="soft-close">If we're a fit, the review becomes the blueprint for optimization. If not, you still keep the deliverable.</p>
-    <div class="review-actions">
-      <a class="glass-button titanium" routerLink="/contact">Request a Review</a>
-      <a class="glass-button" routerLink="/operational-review">Learn more about the Review</a>
-    </div>
-  </div>
-</section>
-
-<!-- Trust -->
-<section class="section trust">
-  <div class="section-shell">
-    <h2>Proof without theatrics.</h2>
-    <div class="case-studies">
-      @for (cs of caseStudies; track cs.context) {
-        <div class="case-study glass-surface">
-          <p><strong>Context:</strong> {{ cs.context }}</p>
-          <p><strong>Findings:</strong> {{ cs.findings }}</p>
-          <p><strong>Change:</strong> {{ cs.change }}</p>
-          <p><strong>Outcome:</strong> {{ cs.outcome }}</p>
-          <p><strong>Timeframe:</strong> {{ cs.timeframe }} · <strong>Scope:</strong> {{ cs.scope }}</p>
-        </div>
-      }
-    </div>
-    <ul class="credibility">
-      @for (c of credibility; track c) {
-        <li>{{ c }}</li>
-      }
-    </ul>
-  </div>
-</section>
-
-<!-- Insights preview -->
-<section class="section insights-preview">
-  <div class="section-shell">
-    <h2>Operational notes.</h2>
-    <p class="intro">Short, useful, readable.</p>
-    <div class="featured-insights">
-      @for (insight of featuredInsights; track insight.slug) {
-        <a [routerLink]="['/insights', insight.slug]" class="insight-preview glass-surface">
-          <h3>{{ insight.title }}</h3>
-          <span class="read-more">Read more <mat-icon>arrow_forward</mat-icon></span>
-        </a>
-      }
-    </div>
-    <a class="glass-button" routerLink="/insights">Explore Insights</a>
   </div>
 </section>
 
 <!-- Final CTA -->
 <section class="section final-cta">
-  <div class="section-shell">
-    <h2>Start with operational clarity.</h2>
-    <p>20 minutes. Calm diagnosis. Clear next step.</p>
-    <a class="glass-button titanium" routerLink="/contact">
-      <mat-icon>schedule</mat-icon>
-      Book the 20-Minute Operational Clarity Call
+  <div class="section-shell final-cta-inner">
+    <div>
+      <h2>Let’s make your tech feel boring—in a good way.</h2>
+      <p>One short call. No pressure. Just a clearer picture of what’s really going on and what to do next.</p>
+    </div>
+    <a class="glass-button titanium" routerLink="/book">
+      Book my 20‑Minute Call
     </a>
-    <p class="undertext">If a review makes sense, we'll recommend it. If not, you'll still leave with clarity.</p>
   </div>
 </section>

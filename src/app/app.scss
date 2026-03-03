@@ -140,20 +140,27 @@
       }
     }
 
-    &.nav-cta {
-      background: var(--accent);
-      color: white;
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
+    &.nav-cta-icon {
+      padding: 0.4rem;
+      border-radius: 999px;
       margin-left: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+
+      mat-icon {
+        font-size: 1.15rem;
+        width: 1.15rem;
+        height: 1.15rem;
+      }
 
       &:hover {
         background: var(--accent-2);
-        color: white;
-      }
-
-      &.active::after {
-        display: none;
+        color: #fff;
       }
     }
   }

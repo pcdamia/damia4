@@ -1,20 +1,16 @@
-<!-- Chatbot Toggle Button -->
+<!-- Chatbot Toggle Button (icon only) -->
 <button 
+  type="button"
   class="chatbot-toggle glass-button" 
   (click)="toggleChat()"
-  [class.active]="isOpen()">
+  [class.active]="isOpen()"
+  [attr.aria-label]="isOpen() ? 'Close chat' : 'Open AI assistant'"
+  [title]="isOpen() ? 'Close chat' : 'AI Assistant'">
   @if (isOpen()) {
     <mat-icon>close</mat-icon>
   } @else {
     <mat-icon>chat</mat-icon>
   }
-  <span class="chatbot-label">
-    @if (isOpen()) {
-      Close Chat
-    } @else {
-      AI Assistant
-    }
-  </span>
 </button>
 
 <!-- Chatbot Window -->

@@ -120,6 +120,75 @@ const ses = new AWS.SES({
 });
 ```
 
+## Booking service account and Firestore
+
+The booking functions (`getAvailability`, `bookSlot`) run as a dedicated service account  
+`booking-sa@<project>.iam.gserviceaccount.com` so they can use Domain-Wide Delegation for Google Calendar. That same account must be allowed to read/write Firestore (e.g. `slotLocks`, `bookings`, `mail`).
+
+**One-time setup:** grant the booking SA the Cloud Datastore User role:
+
+```bash
+./scripts/grant-booking-sa-firestore.sh
+```
+
+Or manually:
+
+```bash
+gcloud projects add-iam-policy-binding damia-ca7bc \
+  --member="serviceAccount:booking-sa@damia-ca7bc.iam.gserviceaccount.com" \
+  --role="roles/datastore.user"
+```
+
+## Troubleshooting
+
+### `400` with `{"error":{"message":"Bad Request","status":"INVALID_ARGUMENT"}}`
+This response comes from Firebase’s **callable** layer, not from your function code. It usually means the deployed functions are still the **old callable (onCall)** version while the app is calling them as **HTTP (onRequest)**.
+
+**Fix:** Redeploy so the HTTP versions are live:
+```bash
+cd functions && npm run build && firebase deploy --only functions
+```
+After deploy, confirm in the [Firebase Console](https://console.firebase.google.com) → Functions that `getAvailability` and `bookSlot` are listed and that the app uses the same region (e.g. `us-central1`).
+
+### `PERMISSION_DENIED` or "Missing or insufficient permissions" in bookSlot
+
+The function runs as `booking-sa@<project>.iam.gserviceaccount.com`. That service account needs Firestore access. Run:
+
+```bash
+./scripts/grant-booking-sa-firestore.sh
+```
+
+See **Booking service account and Firestore** above.
+
+### Calendar "Not Found" when creating the event (bookSlot: calendar create failed)
+
+The Google Calendar API returns **Not Found** when the calendar ID in **CALENDAR_ID** either doesn’t exist or the impersonated user (**CALENDAR_IMPERSONATE_EMAIL**) doesn’t have write access to it.
+
+- **Use a calendar the impersonated user can write to**  
+  The account in `CALENDAR_IMPERSONATE_EMAIL` must own the calendar or have “Make changes to events” (or equivalent). Resource/room IDs like `c_...@group.calendar.google.com` often aren’t writable by a normal user; the API then returns Not Found.
+
+- **Easiest: use the primary calendar**  
+  In Cloud Console → Functions → bookSlot (and getAvailability) → Environment variables, set:
+  - **CALENDAR_ID** = `primary`  
+  `primary` is the primary calendar of the user in `CALENDAR_IMPERSONATE_EMAIL` and is always writable by that user.
+
+- **Or use another writable calendar ID**  
+  In Google Calendar (as that user): Calendar settings → the calendar → “Integrate calendar” → copy the **Calendar ID** (often `...@group.calendar.google.com`). Use that exact value for **CALENDAR_ID**. Ensure the impersonated user is the owner or has “Make changes to events.”
+
+After changing env vars, redeploy or wait for the next deployment so the function picks them up.
+
+### "Service accounts cannot invite attendees without Domain-Wide Delegation of Authority"
+
+The Calendar API blocks adding **attendees** (sending invites) when the request is made as a service account without proper Domain-Wide Delegation. The booking function currently **creates the event without attendees** so bookings succeed; the confirmation email still contains the time and details.
+
+To send automatic Google Calendar invites to the customer you would need to:
+
+1. Use a **JWT** client with the booking service account’s **private key** and set `subject` to `CALENDAR_IMPERSONATE_EMAIL` (not `GoogleAuth` + ADC with `clientOptions.subject`, which does not perform impersonation).
+2. Store the key in Secret Manager (or a secure env) and load it in the function.
+3. Ensure in Google Workspace Admin the OAuth client has the Calendar scope and the service account has domain-wide delegation.
+
+Until that is set up, events are created on the calendar and the customer receives the confirmation email only.
+
 ## Security Best Practices
 
 1. **Never commit credentials** to version control

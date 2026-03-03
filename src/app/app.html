@@ -15,9 +15,12 @@
       
       <div class="nav-menu" [class.active]="mobileMenuOpen()">
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
-        <a routerLink="/services" routerLinkActive="active">Services</a>
+        <a routerLink="/approach" routerLinkActive="active">Approach</a>
+        <a routerLink="/services" routerLinkActive="active">Capabilities</a>
+        <a routerLink="/industries" routerLinkActive="active">Industries</a>
         <a routerLink="/insights" routerLinkActive="active">Insights</a>
-        <a routerLink="/contact" routerLinkActive="active">Contact</a>
+        <a routerLink="/about" routerLinkActive="active">About</a>
+        <a class="nav-cta" routerLink="/book">Book the 20-Minute Call</a>
       </div>
       
       <button class="mobile-menu-toggle" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()">
@@ -37,7 +40,10 @@
 <!-- Chatbot Component -->
 <app-chatbot></app-chatbot>
 
-<!-- Footer -->
+<!-- Cookie consent (GDPR) -->
+<app-cookie-banner></app-cookie-banner>
+
+<!-- Footer (V2: Insights, Privacy, Terms, Sitemap) -->
 <footer class="footer">
   <div class="footer-container">
     <div class="footer-content">
@@ -45,57 +51,44 @@
         <div class="footer-logo">
           <img src="assets/logos/damia_tech_worded_logo.png" alt="Damia Technologies" class="footer-logo-img" />
         </div>
-        <p>Empowering small businesses and schools with affordable, professional IT solutions. Brooklyn-based company specializing in smart installations, network infrastructure, and workspace administration.</p>
+        <p>Damia Technologies designs, deploys, and manages operational technology infrastructure for organizations that depend on efficiency and continuity. NYC-based.</p>
         <div class="footer-badges">
           <span class="badge">E-Rate Certified</span>
-          <span class="badge">Brooklyn-Based</span>
-          <span class="badge">Professional IT</span>
+          <span class="badge">NYC-Based</span>
         </div>
       </div>
-      
+
       <div class="footer-section">
-        <h4>Services</h4>
+        <h4>Links</h4>
         <ul>
-          <li><a href="/services">Smart Installations</a></li>
-          <li><a href="/services">Software Solutions</a></li>
-          <li><a href="/services">Network Infrastructure</a></li>
-          <li><a href="/services">Workspace Administration</a></li>
-          <li><a href="/it-architecture">IT Architecture</a></li>
+          <li><a routerLink="/insights">Insights</a></li>
+          <li><a routerLink="/privacy">Privacy Policy</a></li>
+          <li><a routerLink="/terms">Terms of Service</a></li>
+          <li><a routerLink="/sitemap">Sitemap</a></li>
         </ul>
       </div>
-      
-      <div class="footer-section">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/insights">Insights</a></li>
-          <li><a href="/contact">Contact Us</a></li>
-          <li><a href="/services">Our Process</a></li>
-          <li><a href="/contact">Get Quote</a></li>
-          <li><a href="/faq">FAQ</a></li>
-        </ul>
-      </div>
-      
+
       <div class="footer-section">
         <h4>Connect</h4>
-      <div class="social-links">
-          <a href="https://linkedin.com/company/damia-technologies" target="_blank" rel="noopener">
+        <div class="social-links">
+          <a href="https://linkedin.com/company/damia-technologies" target="_blank" rel="noopener" aria-label="LinkedIn">
             <mat-icon>linkedin</mat-icon>
           </a>
-          <a href="https://twitter.com/damiatech" target="_blank" rel="noopener">
+          <a href="https://twitter.com/damiatech" target="_blank" rel="noopener" aria-label="Twitter">
             <mat-icon>twitter</mat-icon>
           </a>
-          <a href="mailto:contact@damiatech.com">
+          <a href="mailto:contact@damiatech.com" aria-label="Email">
             <mat-icon>email</mat-icon>
           </a>
         </div>
       </div>
     </div>
-    
+
     <div class="footer-bottom">
-      <p>&copy; 2024 Damia Technologies. All rights reserved.</p>
+      <p>&copy; 2025 Damia Technologies. All rights reserved.</p>
       <div class="footer-links">
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/terms">Terms of Service</a>
+        <a routerLink="/privacy">Privacy</a>
+        <a routerLink="/terms">Terms</a>
       </div>
     </div>
   </div>

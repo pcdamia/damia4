@@ -1,249 +1,170 @@
-<!-- Hero Section -->
+<!-- Hero -->
 <section class="hero">
-  <div class="hero-container">
-    <div class="hero-content">
-      <div class="hero-text">
-        <p class="eyebrow">Black-owned • Brooklyn-based • IT Excellence</p>
-        <h1>Empowering Small Businesses & Schools with Affordable, Professional IT Solutions</h1>
-        <p class="lead">
-          Damia Technologies exists to provide individualized solutions for small businesses and schools. 
-          We understand that every organization is unique, and we empower our clients to master their IT infrastructure.
-        </p>
-        <div class="hero-actions">
-          <a class="glass-button titanium" routerLink="/contact">
-            <mat-icon>schedule</mat-icon>
-            Get Free Consultation
-          </a>
-          <a class="glass-button" routerLink="/services">
-            <mat-icon>business</mat-icon>
-            Explore Services
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-number">100%</span>
-            <span class="stat-label">Client Satisfaction</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">24/7</span>
-            <span class="stat-label">Support Available</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">E-Rate</span>
-            <span class="stat-label">Certified Partner</span>
-          </div>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="floating-card glass-surface animate-float">
-          <h3>Our Mission</h3>
-          <p>Simplifying the chaos and earning a strong knowledge of the field and setup, akin to teaching a man to fish.</p>
-        </div>
-        <div class="floating-card glass-surface animate-float" style="animation-delay: 2s;">
-          <h3>Why We Started</h3>
-          <p>We noticed how many companies were taking advantage of schools, so we provide affordable, professional services that deliver real value.</p>
-        </div>
-        <div class="floating-card glass-surface animate-float" style="animation-delay: 4s;">
-          <h3>Our Approach</h3>
-          <p>We believe in empowering our clients with knowledge and tools, not just providing services. Education is at the heart of everything we do.</p>
-        </div>
-      </div>
+  <div class="section-shell hero-inner">
+    <p class="eyebrow">Operational clarity for technology-dependent organizations.</p>
+    <h1>You don't need more tools. You need operational clarity.</h1>
+    <p class="lead">
+      Damia Technologies designs, deploys, and manages operational technology infrastructure for organizations that depend on efficiency and continuity.
+    </p>
+    <div class="hero-actions">
+      <a class="glass-button titanium" routerLink="/contact">
+        <mat-icon>schedule</mat-icon>
+        Book a 20-Minute Operational Clarity Call
+      </a>
+      <a class="glass-button" routerLink="/approach">See what we diagnose</a>
+    </div>
+    <p class="hero-trust">Response within 1 business day · NYC-based · Structured review deliverable available</p>
+  </div>
+</section>
+
+<!-- The hidden cost -->
+<section class="section hidden-cost">
+  <div class="section-shell two-col">
+    <div class="col-copy">
+      <h2>Operational friction hides in plain sight.</h2>
+      <p>
+        Most organizations run on a patchwork: networks, devices, POS/payment workflows, cloud systems, vendor tools.
+        When those systems aren't designed and managed as one environment, the cost shows up as:
+      </p>
+    </div>
+    <div class="col-cards symptoms">
+      @for (symptom of symptoms; track symptom) {
+        <div class="symptom-card glass-surface">{{ symptom }}</div>
+      }
     </div>
   </div>
 </section>
 
-<!-- Services Section -->
-<section class="services">
+<!-- Problems We Diagnose -->
+<section class="section diagnose">
   <div class="section-shell">
-    <div class="section-heading">
-      <p class="eyebrow">Our Services</p>
-      <h2>Comprehensive IT Solutions for Modern Organizations</h2>
-      <p class="intro">
-        From installations to development, we provide end-to-end technology solutions that empower your organization to thrive in the digital age.
-      </p>
-    </div>
-    <div class="services-grid bento-grid">
-      @for (service of services; track service.id) {
-        <div class="service-container" [attr.data-service]="service.id">
-          <div class="service-icon">
-            <mat-icon>{{ service.icon }}</mat-icon>
-          </div>
-          <article class="service-card">
-            <header>
-              <h3>{{ service.title }}</h3>
-              <p class="service-description">{{ service.description }}</p>
-            </header>
-            <ul class="service-features">
-              @for (feature of service.features; track feature) {
-                <li>{{ feature }}</li>
-              }
-            </ul>
-            <a class="glass-button" routerLink="/services">
-              <mat-icon>arrow_forward</mat-icon>
-              Learn More
-            </a>
-          </article>
+    <h2>Problems we diagnose (before they become incidents).</h2>
+    <p class="intro">These are not "IT tickets." They're operational failures in slow motion.</p>
+    <div class="diagnostic-grid">
+      @for (item of diagnosticProblems; track item.title) {
+        <div class="diagnostic-card glass-surface">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
         </div>
       }
     </div>
   </div>
 </section>
 
-<!-- Partners Section -->
-<section class="partners">
+<!-- Who We Serve -->
+<section class="section who-we-serve">
   <div class="section-shell">
-    <div class="section-heading">
-      <p class="eyebrow">Trusted Partners</p>
-      <h2>Working with Industry Leaders</h2>
-      <p class="intro">
-        We're proud to partner with leading technology companies to deliver the best solutions for our clients.
-      </p>
-    </div>
-    <div class="partners-grid">
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/microsoft.png" alt="Damia Technologies partnered with Microsoft" />
+    <h2>Two environments. One operating standard.</h2>
+    <div class="audience-cards">
+      <div class="audience-card glass-surface">
+        <h3>Businesses</h3>
+        <p>For operators where throughput and continuity matter. Examples: restaurants, franchises, local multi-site businesses.</p>
+        <p class="focus">What we focus on: revenue workflows, uptime, network stability, vendor clarity.</p>
+        <a class="glass-button" routerLink="/industries/businesses">View business approach</a>
       </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/google_cloud.png" alt="Damia Technologies partnered with Google" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/adobe_creative_cloud.png" alt="Damia Technologies partnered with Adobe" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/samsung.png" alt="Damia Technologies partnered with Samsung" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/lg.png" alt="Damia Technologies partnered with LG" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/hp.png" alt="Damia Technologies partnered with HP" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/dell.png" alt="Damia Technologies partnered with Dell" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/bitdefender.png" alt="Damia Technologies partnered with BitDefender" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/avepoint.png" alt="Damia Technologies partnered with AvePoint" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/atera.png" alt="Damia Technologies partnered with Atera" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/mosyle.png" alt="Damia Technologies partnered with Mosyle" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/cisco_logo.png" alt="Damia Technologies partnered with Cisco" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/usac.png" alt="Damia Technologies partnered with E-Rates" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/google_workspace.png" alt="Damia Technologies partnered with Google Workspace" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/partners/toshiba.png" alt="Damia Technologies partnered with Toshiba" />
-      </div>
-      <div class="partner-logo glass-surface">
-        <img src="assets/logos/damia_tech_head_logo.png" alt="Damia Technologies logo" />
+      <div class="audience-card glass-surface">
+        <h3>Schools & Institutions</h3>
+        <p>For environments where continuity, access, and lifecycle planning matter.</p>
+        <p class="focus">What we focus on: device ecosystems, infrastructure planning, identity/access consistency, long-term reliability.</p>
+        <a class="glass-button" routerLink="/industries/schools">View school approach</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Specialties Section -->
-<section class="specialties">
+<!-- How it works -->
+<section class="section how-it-works">
   <div class="section-shell">
-    <div class="section-heading">
-      <p class="eyebrow">Our Specialties</p>
-      <h2>Expertise Across the Full IT Spectrum</h2>
-      <p class="intro">
-        From cable runs to custom development, we bring deep expertise in every aspect of modern IT infrastructure and services.
-      </p>
-    </div>
-    <div class="specialties-grid">
-      @for (specialty of specialties; track specialty) {
-        <div class="specialty-item glass-surface">
-          <mat-icon>{{ specialty.icon }}</mat-icon>
-          <span>{{ specialty.name }}</span>
+    <h2>A structured ladder—from clarity to lifecycle management.</h2>
+    <div class="ladder">
+      @for (step of ladderSteps; track step.step) {
+        <div class="ladder-step">
+          <span class="ladder-num">{{ step.step }}</span>
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
         </div>
       }
     </div>
+    <a class="glass-button titanium" routerLink="/contact">
+      <mat-icon>schedule</mat-icon>
+      Book the 20-Minute Call
+    </a>
   </div>
 </section>
 
-<!-- Why Choose Us Section -->
-<section class="why-choose">
+<!-- Operational Infrastructure Review -->
+<section class="section review-section">
   <div class="section-shell">
-    <div class="why-choose-content">
-      <div class="why-choose-text">
-        <p class="eyebrow">Why Choose Damia</p>
-        <h2>Affordable Excellence, Not Cheap Solutions</h2>
-        <p class="lead">
-          We started because we noticed how many companies were taking advantage of schools. 
-          We provide affordable - NOT CHEAP - services for businesses that don't have a big budget.
-        </p>
-        <div class="benefits-list">
-          <div class="benefit-item">
-            <mat-icon>check_circle</mat-icon>
-            <div>
-              <h4>Individualized Solutions</h4>
-              <p>Every organization is unique, and we tailor our approach accordingly.</p>
-            </div>
-          </div>
-          <div class="benefit-item">
-            <mat-icon>check_circle</mat-icon>
-            <div>
-              <h4>Knowledge Transfer</h4>
-              <p>We teach you to fish, not just give you fish. Empowering your team with knowledge.</p>
-            </div>
-          </div>
-          <div class="benefit-item">
-            <mat-icon>check_circle</mat-icon>
-            <div>
-              <h4>E-Rate Certified</h4>
-              <p>Official E-Rate certification ensures you get the best funding opportunities.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="why-choose-visual">
-        <div class="visual-card glass-surface animate-glow">
-          <h3>Brooklyn-Based</h3>
-          <p>Local expertise with global standards</p>
-        </div>
-        <div class="visual-card glass-surface animate-glow" style="animation-delay: 1s;">
-          <h3>Black-Owned</h3>
-          <p>Supporting diversity in technology</p>
-        </div>
-      </div>
+    <h2>The Operational Infrastructure Review.</h2>
+    <p class="lead">
+      A paid, structured diagnostic that turns "we think something is wrong" into a clear map of what's happening, why, and what to do next.
+    </p>
+    <ul class="deliverables">
+      @for (d of reviewDeliverables; track d) {
+        <li>{{ d }}</li>
+      }
+    </ul>
+    <p class="meta">Timeline: Typically 5–10 business days (depending on scope). Pricing: $750–$1,500 depending on scope and locations.</p>
+    <p class="soft-close">If we're a fit, the review becomes the blueprint for optimization. If not, you still keep the deliverable.</p>
+    <div class="review-actions">
+      <a class="glass-button titanium" routerLink="/contact">Request a Review</a>
+      <a class="glass-button" routerLink="/operational-review">Learn more about the Review</a>
     </div>
   </div>
 </section>
 
-<!-- CTA Section -->
-<section class="cta">
+<!-- Trust -->
+<section class="section trust">
   <div class="section-shell">
-    <div class="cta-card glass-surface">
-      <div class="cta-content">
-        <p class="eyebrow">Ready to Transform Your IT?</p>
-        <h2>Let's Build Something Amazing Together</h2>
-        <p>
-          Whether you're a small business looking to modernize or a school district needing reliable infrastructure, 
-          we're here to help you succeed with technology that works.
-        </p>
-        <div class="cta-actions">
-          <a class="glass-button titanium" routerLink="/contact">
-            <mat-icon>phone</mat-icon>
-            Get Free Consultation
-          </a>
-          <a class="glass-button" routerLink="/services">
-            <mat-icon>info</mat-icon>
-            View Our Services
-          </a>
+    <h2>Proof without theatrics.</h2>
+    <div class="case-studies">
+      @for (cs of caseStudies; track cs.context) {
+        <div class="case-study glass-surface">
+          <p><strong>Context:</strong> {{ cs.context }}</p>
+          <p><strong>Findings:</strong> {{ cs.findings }}</p>
+          <p><strong>Change:</strong> {{ cs.change }}</p>
+          <p><strong>Outcome:</strong> {{ cs.outcome }}</p>
+          <p><strong>Timeframe:</strong> {{ cs.timeframe }} · <strong>Scope:</strong> {{ cs.scope }}</p>
         </div>
-      </div>
+      }
     </div>
+    <ul class="credibility">
+      @for (c of credibility; track c) {
+        <li>{{ c }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Insights preview -->
+<section class="section insights-preview">
+  <div class="section-shell">
+    <h2>Operational notes.</h2>
+    <p class="intro">Short, useful, readable.</p>
+    <div class="featured-insights">
+      @for (insight of featuredInsights; track insight.slug) {
+        <a [routerLink]="['/insights', insight.slug]" class="insight-preview glass-surface">
+          <h3>{{ insight.title }}</h3>
+          <span class="read-more">Read more <mat-icon>arrow_forward</mat-icon></span>
+        </a>
+      }
+    </div>
+    <a class="glass-button" routerLink="/insights">Explore Insights</a>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section final-cta">
+  <div class="section-shell">
+    <h2>Start with operational clarity.</h2>
+    <p>20 minutes. Calm diagnosis. Clear next step.</p>
+    <a class="glass-button titanium" routerLink="/contact">
+      <mat-icon>schedule</mat-icon>
+      Book the 20-Minute Operational Clarity Call
+    </a>
+    <p class="undertext">If a review makes sense, we'll recommend it. If not, you'll still leave with clarity.</p>
   </div>
 </section>

@@ -19,6 +19,11 @@ import { firebaseConfig } from '../../../environments/firebase.config';
 import { EmailDialogComponent } from './email-dialog.component';
 import { NewItemDialogComponent } from './new-item-dialog.component';
 import { AnalyticsService, AnalyticsData } from '../../services/analytics.service';
+import { BaseChartDirective } from 'ng2-charts';
+import { ChartConfiguration, ChartType, Chart, registerables } from 'chart.js';
+
+// Register Chart.js components
+Chart.register(...registerables);
 
 export interface ContactSubmission {
   id: string;
@@ -60,7 +65,8 @@ export interface Company {
     MatFormFieldModule,
     MatInputModule,
     MatPaginatorModule,
-    DragDropModule
+    DragDropModule,
+    BaseChartDirective
   ],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.scss']
@@ -113,6 +119,167 @@ export class AdminComponent implements OnInit, OnDestroy {
   analyticsData = signal<AnalyticsData | null>(null);
   isAnalyticsLoading = signal(false);
   
+  // Chart configurations
+  public lineChartType: 'line' = 'line';
+  public barChartType: 'bar' = 'bar';
+  public doughnutChartType: 'doughnut' = 'doughnut';
+  
+  public siteVisitsChartData: ChartConfiguration<'line'>['data'] = {
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    datasets: [
+      {
+        data: [],
+        label: 'Page Views',
+        borderColor: '#ef8354',
+        backgroundColor: 'rgba(239, 131, 84, 0.1)',
+        tension: 0.4,
+        fill: true,
+        yAxisID: 'y'
+      },
+      {
+        data: [],
+        label: 'Sessions',
+        borderColor: '#bfc0c0',
+        backgroundColor: 'rgba(191, 192, 192, 0.1)',
+        tension: 0.4,
+        fill: false,
+        yAxisID: 'y'
+      },
+      {
+        data: [],
+        label: 'Users',
+        borderColor: '#4a90e2',
+        backgroundColor: 'rgba(74, 144, 226, 0.1)',
+        tension: 0.4,
+        fill: false,
+        yAxisID: 'y'
+      }
+    ]
+  };
+  
+  public siteVisitsChartOptions: ChartConfiguration<'line'>['options'] = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: true,
+        position: 'bottom',
+        labels: {
+          color: 'rgba(251, 254, 251, 0.9)',
+          padding: 15,
+          font: {
+            size: 11
+          },
+          usePointStyle: true
+        }
+      },
+      tooltip: {
+        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        titleColor: 'rgba(251, 254, 251, 0.9)',
+        bodyColor: 'rgba(251, 254, 251, 0.9)',
+        borderColor: 'rgba(255, 255, 255, 0.1)',
+        borderWidth: 1
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: {
+          color: 'rgba(251, 254, 251, 0.7)',
+          font: {
+            size: 10
+          }
+        },
+        grid: {
+          color: 'rgba(255, 255, 255, 0.1)'
+        }
+      },
+      x: {
+        ticks: {
+          color: 'rgba(251, 254, 251, 0.7)',
+          font: {
+            size: 10
+          }
+        },
+        grid: {
+          color: 'rgba(255, 255, 255, 0.1)'
+        }
+      }
+    }
+  };
+  
+  public trafficSourcesChartData: ChartConfiguration<'doughnut'>['data'] = {
+    labels: [],
+    datasets: [{
+      data: [],
+      backgroundColor: [
+        '#ef8354',
+        '#bfc0c0',
+        '#2d3142',
+        '#4a90e2',
+        '#50c878'
+      ]
+    }]
+  };
+  
+  public trafficSourcesChartOptions: ChartConfiguration<'doughnut'>['options'] = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: {
+          color: 'rgba(251, 254, 251, 0.9)',
+          padding: 15,
+          font: {
+            size: 12
+          }
+        }
+      }
+    }
+  };
+  
+  public topPagesChartData: ChartConfiguration<'bar'>['data'] = {
+    labels: [],
+    datasets: [{
+      data: [],
+      label: 'Page Views',
+      backgroundColor: '#ef8354',
+      borderColor: '#ef8354',
+      borderWidth: 1
+    }]
+  };
+  
+  public topPagesChartOptions: ChartConfiguration<'bar'>['options'] = {
+    responsive: true,
+    maintainAspectRatio: false,
+    indexAxis: 'y',
+    plugins: {
+      legend: {
+        display: false
+      }
+    },
+    scales: {
+      x: {
+        beginAtZero: true,
+        ticks: {
+          color: 'rgba(251, 254, 251, 0.7)'
+        },
+        grid: {
+          color: 'rgba(255, 255, 255, 0.1)'
+        }
+      },
+      y: {
+        ticks: {
+          color: 'rgba(251, 254, 251, 0.7)'
+        },
+        grid: {
+          color: 'rgba(255, 255, 255, 0.1)'
+        }
+      }
+    }
+  };
+  
   private firestore: any;
   private auth: any;
   private unsubscribe: (() => void) | null = null;
@@ -137,7 +304,8 @@ export class AdminComponent implements OnInit, OnDestroy {
       if (user) {
         this.loadSubmissions();
         this.loadCompanies();
-        this.loadAnalyticsData();
+        // Don't auto-load analytics - user must click button to authenticate
+        // this.loadAnalyticsData();
       } else {
         this.dataSource = [];
         this.companiesDataSource = [];
@@ -217,25 +385,113 @@ export class AdminComponent implements OnInit, OnDestroy {
   async loadAnalyticsData() {
     this.isAnalyticsLoading.set(true);
     try {
-      const data = await this.analyticsService.fetchAnalyticsData();
+      // Force authentication when user clicks the button
+      const data = await this.analyticsService.fetchAnalyticsData(undefined, true);
       if (data) {
         this.analyticsData.set(data);
+        this.updateCharts(data);
+        this.snackBar.open('✅ Successfully connected to Google Analytics!', 'Close', { 
+          duration: 3000,
+          panelClass: ['success-snackbar']
+        });
       } else {
-        // Analytics service not fully initialized or returned null
-        console.warn('Analytics data not available - service may not be initialized');
-        // Still set to null so UI shows "no data" state rather than loading forever
+        // Analytics service not fully initialized or user cancelled
+        console.warn('Analytics data not available - user may need to authenticate');
+        // Set to null so UI shows prompt
         this.analyticsData.set(null);
       }
     } catch (error) {
       console.error('Error loading analytics data:', error);
-      this.snackBar.open('Failed to load analytics data. Using mock data for now.', 'Close', { 
+      this.snackBar.open('Failed to connect to Google Analytics. Please try again.', 'Close', { 
         duration: 4000,
-        panelClass: ['warning-snackbar']
+        panelClass: ['error-snackbar']
       });
       // Set to null on error so UI doesn't stay in loading state
       this.analyticsData.set(null);
     } finally {
       this.isAnalyticsLoading.set(false);
+    }
+  }
+  
+  private updateCharts(data: AnalyticsData) {
+    // Update site visits line chart with mock time series data for multiple metrics
+    const basePageViews = data.pageViews;
+    const baseSessions = data.sessions;
+    const baseUsers = data.users;
+    
+    this.siteVisitsChartData = {
+      ...this.siteVisitsChartData,
+      datasets: [
+        {
+          ...this.siteVisitsChartData.datasets[0],
+          data: [
+            Math.floor(basePageViews * 0.7),
+            Math.floor(basePageViews * 0.85),
+            Math.floor(basePageViews * 0.9),
+            Math.floor(basePageViews * 0.95),
+            Math.floor(basePageViews * 1.0),
+            Math.floor(basePageViews * 0.8),
+            Math.floor(basePageViews * 0.75)
+          ]
+        },
+        {
+          ...this.siteVisitsChartData.datasets[1],
+          data: [
+            Math.floor(baseSessions * 0.7),
+            Math.floor(baseSessions * 0.85),
+            Math.floor(baseSessions * 0.9),
+            Math.floor(baseSessions * 0.95),
+            Math.floor(baseSessions * 1.0),
+            Math.floor(baseSessions * 0.8),
+            Math.floor(baseSessions * 0.75)
+          ]
+        },
+        {
+          ...this.siteVisitsChartData.datasets[2],
+          data: [
+            Math.floor(baseUsers * 0.7),
+            Math.floor(baseUsers * 0.85),
+            Math.floor(baseUsers * 0.9),
+            Math.floor(baseUsers * 0.95),
+            Math.floor(baseUsers * 1.0),
+            Math.floor(baseUsers * 0.8),
+            Math.floor(baseUsers * 0.75)
+          ]
+        }
+      ]
+    };
+    
+    // Update traffic sources doughnut chart
+    if (data.trafficSources && data.trafficSources.length > 0) {
+      this.trafficSourcesChartData = {
+        labels: data.trafficSources.map(s => s.source),
+        datasets: [{
+          data: data.trafficSources.map(s => s.sessions),
+          backgroundColor: [
+            '#ef8354',
+            '#bfc0c0',
+            '#2d3142',
+            '#4a90e2',
+            '#50c878',
+            '#f39c12',
+            '#9b59b6'
+          ]
+        }]
+      };
+    }
+    
+    // Update top pages bar chart
+    if (data.topPages && data.topPages.length > 0) {
+      this.topPagesChartData = {
+        labels: data.topPages.map(p => p.page.length > 20 ? p.page.substring(0, 20) + '...' : p.page),
+        datasets: [{
+          data: data.topPages.map(p => p.views),
+          label: 'Page Views',
+          backgroundColor: '#ef8354',
+          borderColor: '#ef8354',
+          borderWidth: 1
+        }]
+      };
     }
   }
 
@@ -275,6 +531,19 @@ export class AdminComponent implements OnInit, OnDestroy {
       return '0';
     }
     return (data.pageViews / data.sessions).toFixed(1);
+  }
+
+  getTrafficSourceColor(index: number): string {
+    const colors = [
+      '#ef8354',
+      '#bfc0c0',
+      '#2d3142',
+      '#4a90e2',
+      '#50c878',
+      '#f39c12',
+      '#9b59b6'
+    ];
+    return colors[index % colors.length];
   }
 
   selectSubmission(submission: ContactSubmission) {

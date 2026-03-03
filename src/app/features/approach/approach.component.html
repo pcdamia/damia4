@@ -1,0 +1,105 @@
+<!-- Hero -->
+<section class="page-hero">
+  <div class="section-shell">
+    <p class="eyebrow">Our approach</p>
+    <h1>Problems we diagnose, how it works, and the review.</h1>
+    <p class="lead">A structured path from operational clarity to lifecycle management.</p>
+    <nav class="anchor-nav" aria-label="On this page">
+      <a href="#problems-we-diagnose">Problems we diagnose</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#review">The review</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="glass-button titanium" routerLink="/contact">
+      <mat-icon>schedule</mat-icon>
+      Book the 20-Minute Call
+    </a>
+  </div>
+</section>
+
+<!-- Problems we diagnose -->
+<section class="section diagnose" id="problems-we-diagnose">
+  <div class="section-shell">
+    <h2>Problems we diagnose (before they become incidents).</h2>
+    <p class="intro">These are not "IT tickets." They're operational failures in slow motion.</p>
+    <div class="diagnostic-grid">
+      @for (item of diagnosticProblems; track item.title) {
+        <div class="diagnostic-card glass-surface">
+          <mat-icon>{{ item.icon }}</mat-icon>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section how-it-works" id="how-it-works">
+  <div class="section-shell">
+    <h2>A structured ladder—from clarity to lifecycle management.</h2>
+    <div class="ladder">
+      @for (step of ladderSteps; track step.step) {
+        <div class="ladder-step">
+          <span class="ladder-num">{{ step.step }}</span>
+          <div>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+    <a class="glass-button titanium" routerLink="/contact">
+      <mat-icon>schedule</mat-icon>
+      Book the 20-Minute Call
+    </a>
+  </div>
+</section>
+
+<!-- The review -->
+<section class="section review-section" id="review">
+  <div class="section-shell">
+    <h2>The Operational Infrastructure Review.</h2>
+    <p class="lead">
+      A paid, structured diagnostic that turns "we think something is wrong" into a clear map of what's happening, why, and what to do next.
+    </p>
+    <ul class="deliverables">
+      @for (d of reviewDeliverables; track d) {
+        <li>{{ d }}</li>
+      }
+    </ul>
+    <p class="meta">Timeline: Typically 5–10 business days (depending on scope). Pricing: $750–$1,500 depending on scope and locations.</p>
+    <p class="soft-close">If we're a fit, the review becomes the blueprint for optimization. If not, you still keep the deliverable.</p>
+    <div class="review-actions">
+      <a class="glass-button titanium" routerLink="/contact">Request a Review</a>
+      <a class="glass-button" routerLink="/contact">Start with the Clarity Call</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="section-shell">
+    <h2>Frequently asked questions.</h2>
+    <div class="faq-list">
+      @for (item of faq; track item.question) {
+        <details class="faq-item glass-surface">
+          <summary>{{ item.question }}</summary>
+          <p>{{ item.answer }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section final-cta">
+  <div class="section-shell">
+    <h2>Start with operational clarity.</h2>
+    <p>20 minutes. Calm diagnosis. Clear next step.</p>
+    <a class="glass-button titanium" routerLink="/contact">
+      <mat-icon>schedule</mat-icon>
+      Book the 20-Minute Operational Clarity Call
+    </a>
+  </div>
+</section>

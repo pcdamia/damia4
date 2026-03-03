@@ -1,0 +1,87 @@
+<!-- Hero -->
+<section class="page-hero">
+  <div class="section-shell">
+    <p class="eyebrow">Paid diagnostic</p>
+    <h1>The Operational Infrastructure Review</h1>
+    <p class="lead">
+      A paid, structured diagnostic that turns guesswork into a clear map of what's happening, why, and what to do next.
+    </p>
+    <a class="glass-button titanium" routerLink="/contact">
+      <mat-icon>schedule</mat-icon>
+      Request a Review
+    </a>
+  </div>
+</section>
+
+<!-- What it is -->
+<section class="section what-it-is">
+  <div class="section-shell">
+    <h2>What it is</h2>
+    <p>
+      The Operational Infrastructure Review is a written deliverable. We map your environment—networks, systems, devices, vendors—and identify where friction, risk, and unclear ownership live. You get a prioritized plan you can execute with us or with anyone else.
+    </p>
+    <h2>What it's not</h2>
+    <p>
+      It's not a sales pitch for a long-term contract. It's not a quick audit with no follow-through. We don't assume you'll hire us; we assume you need clarity. If we're a fit for implementation, we'll say so. If not, you still keep the deliverable.
+    </p>
+  </div>
+</section>
+
+<!-- Deliverables -->
+<section class="section deliverables-section">
+  <div class="section-shell">
+    <h2>What you get</h2>
+    <ul class="deliverables-list">
+      @for (d of deliverables; track d) {
+        <li>{{ d }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<!-- Timeline + pricing -->
+<section class="section timeline-pricing">
+  <div class="section-shell">
+    <div class="two-col">
+      <div>
+        <h2>Timeline</h2>
+        <p>Typically 5–10 business days from kickoff, depending on scope and number of locations. We'll give you a clear timeline before you commit.</p>
+      </div>
+      <div>
+        <h2>Pricing</h2>
+        <p>$750–$1,500 depending on scope and locations. We'll provide a fixed quote after a short conversation so you know the cost up front.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What happens after -->
+<section class="section what-happens-after">
+  <div class="section-shell">
+    <h2>What happens after the review</h2>
+    <p class="intro">You're not locked in. The deliverable is yours either way.</p>
+    <div class="next-steps">
+      @for (step of nextSteps; track step.title) {
+        <div class="next-step-card glass-surface">
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- CTAs -->
+<section class="section cta-section">
+  <div class="section-shell">
+    <p class="soft-close">The right first step is usually the free 20-minute Operational Clarity Call. We'll tell you whether a full review makes sense—and if so, what it would cover and cost.</p>
+    <div class="cta-actions">
+      <a class="glass-button titanium" routerLink="/contact">
+        <mat-icon>schedule</mat-icon>
+        Request a Review
+      </a>
+      <a class="glass-button" routerLink="/contact">Start with the Clarity Call</a>
+    </div>
+    <a class="back-link" routerLink="/approach">View full approach (Problems we diagnose, How it works, FAQ)</a>
+  </div>
+</section>

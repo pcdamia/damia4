@@ -8,3 +8,10 @@ typings/
 # Node.js dependency directory
 node_modules/
 *.local
+
+# Environment and secrets (never commit)
+.env
+.env.*
+*.pem
+*-credentials.json
+service-account*.json

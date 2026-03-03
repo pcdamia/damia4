@@ -1,0 +1,149 @@
+// Insight Hero
+.insight-hero {
+  padding: 8rem 0 4rem;
+  background: linear-gradient(135deg, rgba(45, 49, 66, 0.1), rgba(239, 131, 84, 0.05));
+
+  .hero-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+
+    .insight-meta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+
+      .category {
+        background: var(--tertiary);
+        color: var(--neutral);
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .date, .read-time {
+        color: var(--primary);
+        font-size: 0.9rem;
+      }
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 2rem;
+    }
+
+    .insight-image {
+      margin-top: 2rem;
+
+      img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+    }
+  }
+}
+
+// Insight Content
+.insight-content {
+  padding: 4rem 0;
+}
+
+.insight-article {
+  max-width: 800px;
+  margin: 0 auto;
+
+  .content-section {
+    margin-bottom: 3rem;
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      margin-bottom: 1.5rem;
+      color: var(--neutral);
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(251, 254, 251, 0.9);
+      margin-bottom: 1.5rem;
+    }
+  }
+}
+
+// Related Insights
+.related-insights {
+  padding: 4rem 0;
+  background: rgba(45, 49, 66, 0.1);
+
+  h2 {
+    text-align: center;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 3rem;
+    color: var(--neutral);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .related-card {
+    padding: 2rem;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--neutral);
+    }
+
+    p {
+      color: rgba(251, 254, 251, 0.8);
+      line-height: 1.6;
+    }
+  }
+}
+
+// Navigation
+.insight-navigation {
+  padding: 2rem 0;
+
+  .glass-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .insight-hero {
+    padding: 6rem 0 3rem;
+
+    .hero-content .insight-meta {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  .insight-content {
+    padding: 3rem 0;
+  }
+
+  .related-insights {
+    padding: 3rem 0;
+  }
+}

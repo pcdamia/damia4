@@ -1,5 +1,8 @@
+// Client-side keys only. Do not add API secrets or private keys here.
+// reCAPTCHA site key (public) — get from https://www.google.com/recaptcha/admin
 export const environment = {
   production: true,
+  recaptcha: { siteKey: '6LeeeH4sAAAAAIF5KA47IoAc6kj07-vLGxhfT3ul' },
   firebase: {
     apiKey: "AIzaSyDlVsqfyG7TvnRC_stHJZPCoE89ZklESIw",
     authDomain: "damia-ca7bc.firebaseapp.com",

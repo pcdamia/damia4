@@ -11,11 +11,20 @@ export interface AnalyticsData {
   trafficSources: Array<{ source: string; sessions: number }>;
 }
 
+declare global {
+  interface Window {
+    google: any;
+    gapi: any;
+  }
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class AnalyticsService {
   private gapi: any = null;
+  private tokenClient: any = null;
+  private accessToken: string | null = null;
   private isLoaded = signal(false);
   private analyticsData = signal<AnalyticsData | null>(null);
   private isLoading = signal(false);
@@ -26,74 +35,189 @@ export class AnalyticsService {
 
   private async loadGoogleAnalytics() {
     try {
-      // Load Google Analytics API
-      const script = document.createElement('script');
-      script.src = 'https://apis.google.com/js/api.js';
-      script.onload = () => {
-        this.gapi = (window as any).gapi;
-        this.initializeAnalytics();
+      // Load Google Identity Services (GIS) script
+      const gisScript = document.createElement('script');
+      gisScript.src = 'https://accounts.google.com/gsi/client';
+      gisScript.async = true;
+      gisScript.defer = true;
+      gisScript.onload = () => {
+        this.initializeGoogleIdentityServices();
       };
-      document.head.appendChild(script);
+      document.head.appendChild(gisScript);
+
+      // Load Google API client library
+      const apiScript = document.createElement('script');
+      apiScript.src = 'https://apis.google.com/js/api.js';
+      apiScript.onload = () => {
+        this.gapi = window.gapi;
+        this.initializeGapiClient();
+      };
+      document.head.appendChild(apiScript);
     } catch (error) {
-      console.error('Error loading Google Analytics:', error);
+      console.error('Error loading Google Analytics scripts:', error);
     }
   }
 
-  private async initializeAnalytics() {
+  private initializeGoogleIdentityServices() {
     try {
-      await this.gapi.load('client:auth2', async () => {
-        await this.gapi.client.init({
-          apiKey: analyticsConfig.apiKey,
-          clientId: analyticsConfig.clientId,
-          discoveryDocs: ['https://analyticsdata.googleapis.com/$discovery/rest'],
-          scope: 'https://www.googleapis.com/auth/analytics.readonly'
-        });
-        
-        this.isLoaded.set(true);
-        console.log('Google Analytics initialized');
+      if (!window.google) {
+        console.error('Google Identity Services not loaded');
+        return;
+      }
+
+      // Initialize the token client
+      this.tokenClient = window.google.accounts.oauth2.initTokenClient({
+        client_id: analyticsConfig.clientId,
+        scope: 'https://www.googleapis.com/auth/analytics.readonly',
+        callback: (response: any) => {
+          if (response.error) {
+            console.error('Token error:', response.error);
+            this.accessToken = null;
+            return;
+          }
+          this.accessToken = response.access_token;
+          console.log('✅ Access token obtained');
+          this.isLoaded.set(true);
+        },
+      });
+
+      console.log('✅ Google Identity Services initialized');
+    } catch (error) {
+      console.error('Error initializing Google Identity Services:', error);
+    }
+  }
+
+  private async initializeGapiClient() {
+    try {
+      if (!this.gapi) {
+        console.error('gapi is not available');
+        return;
+      }
+
+      // Load the client library
+      await this.gapi.load('client', async () => {
+        try {
+          // Initialize the client with API key and discovery docs
+          await this.gapi.client.init({
+            apiKey: analyticsConfig.apiKey,
+            discoveryDocs: ['https://analyticsdata.googleapis.com/$discovery/rest'],
+          });
+          console.log('✅ Google API client initialized');
+        } catch (error) {
+          console.error('Error initializing gapi client:', error);
+        }
       });
     } catch (error) {
-      console.error('Error initializing Google Analytics:', error);
+      console.error('Error loading gapi client:', error);
     }
   }
 
-  async fetchAnalyticsData(propertyId: string = analyticsConfig.propertyId): Promise<AnalyticsData | null> {
+  private async requestAccessToken(): Promise<boolean> {
+    return new Promise((resolve) => {
+      if (this.accessToken) {
+        resolve(true);
+        return;
+      }
+
+      if (!this.tokenClient) {
+        console.warn('Token client not initialized yet');
+        resolve(false);
+        return;
+      }
+
+      // Request access token
+      this.tokenClient.callback = (response: any) => {
+        if (response.error) {
+          console.error('Token error:', response.error);
+          if (response.error === 'popup_closed_by_user') {
+            console.warn('User closed the authentication popup. Please try again.');
+          } else if (response.error === 'popup_blocked') {
+            console.error('Popup was blocked by browser. Please allow popups for this site and try again.');
+          }
+          this.accessToken = null;
+          resolve(false);
+          return;
+        }
+        this.accessToken = response.access_token;
+        console.log('✅ Access token obtained');
+        this.isLoaded.set(true);
+        resolve(true);
+      };
+
+      try {
+        // Try to request token - this will open a popup
+        // If popup is blocked, the callback will be called with an error
+        this.tokenClient.requestAccessToken({ prompt: 'consent' });
+      } catch (error) {
+        console.error('Error requesting access token:', error);
+        resolve(false);
+      }
+    });
+  }
+
+  async fetchAnalyticsData(propertyId: string = analyticsConfig.propertyId, forceAuth: boolean = false): Promise<AnalyticsData | null> {
     this.isLoading.set(true);
 
     try {
-      // For now, always return mock data. Replace with real API calls when credentials are set up
-      // When ready for real data, uncomment the check below and use fetchRealAnalyticsData()
-      // if (!this.isLoaded() || !this.gapi) {
-      //   console.warn('Google Analytics not loaded yet');
-      //   return null;
-      // }
+      // Wait for scripts to load (with timeout)
+      let attempts = 0;
+      const maxAttempts = 20; // Wait up to 10 seconds (20 * 500ms)
       
-      const mockData: AnalyticsData = {
-        pageViews: Math.floor(Math.random() * 5000) + 1000,
-        sessions: Math.floor(Math.random() * 2000) + 500,
-        users: Math.floor(Math.random() * 1000) + 200,
-        bounceRate: Math.floor(Math.random() * 30) + 40,
-        avgSessionDuration: `${Math.floor(Math.random() * 3) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')}`,
-        topPages: [
-          { page: '/', views: Math.floor(Math.random() * 1000) + 500 },
-          { page: '/services', views: Math.floor(Math.random() * 500) + 200 },
-          { page: '/contact', views: Math.floor(Math.random() * 300) + 100 },
-          { page: '/insights', views: Math.floor(Math.random() * 250) + 100 },
-          { page: '/faq', views: Math.floor(Math.random() * 200) + 50 }
-        ],
-        trafficSources: [
-          { source: 'Direct', sessions: Math.floor(Math.random() * 500) + 200 },
-          { source: 'Google', sessions: Math.floor(Math.random() * 300) + 150 },
-          { source: 'Social Media', sessions: Math.floor(Math.random() * 200) + 50 },
-          { source: 'Referral', sessions: Math.floor(Math.random() * 150) + 30 }
-        ]
-      };
+      while ((!this.tokenClient || !this.gapi) && attempts < maxAttempts) {
+        await new Promise(resolve => setTimeout(resolve, 500));
+        attempts++;
+      }
 
-      // Simulate a brief loading delay
-      await new Promise(resolve => setTimeout(resolve, 500));
+      // Try to use real Google Analytics data if available
+      if (this.tokenClient && this.gapi) {
+        try {
+          // Request access token if we don't have one or if forceAuth is true
+          if (!this.accessToken || forceAuth) {
+            const hasToken = await this.requestAccessToken();
+            
+            if (hasToken && this.accessToken) {
+              // Set the access token for gapi client
+              this.gapi.client.setToken({ access_token: this.accessToken });
+              
+              console.log('Fetching real Google Analytics data...');
+              const realData = await this.fetchRealAnalyticsData(propertyId);
+              if (realData) {
+                console.log('✅ Successfully fetched real analytics data:', realData);
+                this.analyticsData.set(realData);
+                return realData;
+              } else {
+                console.warn('Real analytics data returned null');
+              }
+            } else {
+              console.warn('Failed to obtain access token - user may have cancelled or popup was blocked');
+              // Don't fall back to mock data if user cancelled - return null so UI shows prompt
+              return null;
+            }
+          } else if (this.accessToken) {
+            // We already have a token, use it
+            this.gapi.client.setToken({ access_token: this.accessToken });
+            console.log('Using existing token to fetch real Google Analytics data...');
+            const realData = await this.fetchRealAnalyticsData(propertyId);
+            if (realData) {
+              console.log('✅ Successfully fetched real analytics data:', realData);
+              this.analyticsData.set(realData);
+              return realData;
+            }
+          }
+        } catch (apiError) {
+          console.warn('Failed to fetch real analytics data:', apiError);
+          console.error('API Error details:', apiError);
+          // Don't fall back to mock data on error - return null
+          return null;
+        }
+      } else {
+        console.warn('Google Analytics not ready. tokenClient:', !!this.tokenClient, 'gapi:', !!this.gapi);
+        // Return null so UI shows authentication prompt
+        return null;
+      }
       
-      this.analyticsData.set(mockData);
-      return mockData;
+      // If we get here, return null to show authentication prompt
+      return null;
     } catch (error) {
       console.error('Error fetching analytics data:', error);
       return null;
@@ -102,52 +226,149 @@ export class AnalyticsService {
     }
   }
 
-  // Real Google Analytics API implementation (requires proper setup)
+  // Real Google Analytics API implementation using GIS
   private async fetchRealAnalyticsData(propertyId: string): Promise<AnalyticsData | null> {
     try {
-      // For GA4, we need to use the property ID
-      const response = await this.gapi.client.analyticsdata.properties.runReport({
-        property: `properties/${propertyId}`, // Your GA4 property ID
-        dateRanges: [
-          {
-            startDate: '7daysAgo',
-            endDate: 'today'
-          }
-        ],
-        metrics: [
-          { name: 'screenPageViews' },
-          { name: 'sessions' },
-          { name: 'totalUsers' },
-          { name: 'bounceRate' },
-          { name: 'averageSessionDuration' }
-        ],
-        dimensions: [
-          { name: 'pagePath' }
-        ],
-        orderBys: [
-          {
-            metric: { metricName: 'screenPageViews' },
-            desc: true
-          }
-        ],
-        limit: 10
+      if (!this.accessToken) {
+        console.error('No access token available');
+        return null;
+      }
+
+      const baseUrl = 'https://analyticsdata.googleapis.com/v1beta';
+      const property = `properties/${propertyId}`;
+
+      // Fetch overall totals (no dimensions)
+      const totalsResponse = await fetch(`${baseUrl}/${property}:runReport`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          dateRanges: [
+            {
+              startDate: '7daysAgo',
+              endDate: 'today'
+            }
+          ],
+          metrics: [
+            { name: 'screenPageViews' },
+            { name: 'sessions' },
+            { name: 'totalUsers' },
+            { name: 'bounceRate' },
+            { name: 'averageSessionDuration' }
+          ]
+        })
       });
 
-      const report = response.result;
-      const metricValues = report.rows?.[0]?.metricValues || [];
-      const dimensionValues = report.rows?.[0]?.dimensionValues || [];
+      if (!totalsResponse.ok) {
+        const error = await totalsResponse.json();
+        console.error('Error fetching totals:', error);
+        return null;
+      }
+
+      const totalsResult = await totalsResponse.json();
+
+      // Fetch top pages
+      const pagesResponse = await fetch(`${baseUrl}/${property}:runReport`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          dateRanges: [
+            {
+              startDate: '7daysAgo',
+              endDate: 'today'
+            }
+          ],
+          metrics: [
+            { name: 'screenPageViews' }
+          ],
+          dimensions: [
+            { name: 'pagePath' }
+          ],
+          orderBys: [
+            {
+              metric: { metricName: 'screenPageViews' },
+              desc: true
+            }
+          ],
+          limit: 10
+        })
+      });
+
+      if (!pagesResponse.ok) {
+        const error = await pagesResponse.json();
+        console.error('Error fetching pages:', error);
+        return null;
+      }
+
+      const pagesResult = await pagesResponse.json();
+
+      // Fetch traffic sources
+      const trafficResponse = await fetch(`${baseUrl}/${property}:runReport`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${this.accessToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          dateRanges: [
+            {
+              startDate: '7daysAgo',
+              endDate: 'today'
+            }
+          ],
+          metrics: [
+            { name: 'sessions' }
+          ],
+          dimensions: [
+            { name: 'sessionSource' }
+          ],
+          orderBys: [
+            {
+              metric: { metricName: 'sessions' },
+              desc: true
+            }
+          ],
+          limit: 10
+        })
+      });
+
+      if (!trafficResponse.ok) {
+        const error = await trafficResponse.json();
+        console.error('Error fetching traffic sources:', error);
+        return null;
+      }
+
+      const trafficResult = await trafficResponse.json();
+
+      // Extract totals from the first row (GA4 returns totals in rows when no dimensions)
+      const totalsRow = totalsResult.rows?.[0];
+      const totalsMetrics = totalsRow?.metricValues || [];
+
+      // Get top pages
+      const topPages = pagesResult.rows?.slice(0, 5).map((row: any) => ({
+        page: row.dimensionValues?.[0]?.value || '/',
+        views: parseInt(row.metricValues?.[0]?.value || '0')
+      })) || [];
+
+      // Get traffic sources
+      const trafficSources = trafficResult.rows?.map((row: any) => ({
+        source: row.dimensionValues?.[0]?.value || 'Unknown',
+        sessions: parseInt(row.metricValues?.[0]?.value || '0')
+      })) || [];
 
       return {
-        pageViews: parseInt(metricValues[0]?.value) || 0,
-        sessions: parseInt(metricValues[1]?.value) || 0,
-        users: parseInt(metricValues[2]?.value) || 0,
-        bounceRate: parseFloat(metricValues[3]?.value) || 0,
-        avgSessionDuration: this.formatDuration(parseInt(metricValues[4]?.value) || 0),
-        topPages: report.rows?.slice(0, 5).map((row: any) => ({
-          page: row.dimensionValues[0]?.value,
-          views: parseInt(row.metricValues[0]?.value)
-        })) || [],
-        trafficSources: [] // Would need separate query for traffic sources
+        pageViews: parseInt(totalsMetrics[0]?.value || '0'),
+        sessions: parseInt(totalsMetrics[1]?.value || '0'),
+        users: parseInt(totalsMetrics[2]?.value || '0'),
+        bounceRate: parseFloat(totalsMetrics[3]?.value || '0'),
+        avgSessionDuration: this.formatDuration(parseFloat(totalsMetrics[4]?.value || '0')),
+        topPages: topPages,
+        trafficSources: trafficSources
       };
     } catch (error) {
       console.error('Error fetching real analytics data:', error);

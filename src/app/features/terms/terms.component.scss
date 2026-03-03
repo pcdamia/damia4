@@ -1,0 +1,52 @@
+.page-hero {
+  padding: 4rem 0 2rem;
+  background: var(--bg);
+
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .lead {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    margin: 0;
+  }
+}
+
+.content {
+  padding: 2rem 0 4rem;
+
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  p {
+    max-width: 65ch;
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .glass-button {
+    margin-top: 1rem;
+  }
+}

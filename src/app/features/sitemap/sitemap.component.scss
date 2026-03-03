@@ -1,0 +1,40 @@
+.page-hero {
+  padding: 4rem 0 2rem;
+  background: var(--bg);
+
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 0.5rem;
+  }
+
+  .lead {
+    font-size: 1rem;
+    color: var(--muted);
+    margin: 0;
+  }
+}
+
+.content {
+  padding: 2rem 0 4rem;
+}
+
+.sitemap-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.9375rem;
+
+    &:hover {
+      color: var(--accent-2);
+      text-decoration: underline;
+    }
+  }
+}

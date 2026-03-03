@@ -1,0 +1,272 @@
+// V2 Approach page: anchor sections, diagnostic cards, ladder, review, FAQ
+
+.section-shell {
+  width: min(1240px, 92vw);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+// Hero
+.page-hero {
+  padding: 4rem 0 3rem;
+  background: var(--bg);
+
+  .eyebrow {
+    font-size: 0.875rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .lead {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    max-width: 55ch;
+  }
+}
+
+.anchor-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.5rem;
+
+  a {
+    font-size: 0.9375rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      color: var(--accent-2);
+      text-decoration: underline;
+    }
+  }
+}
+
+// Section spacing + scroll margin for fixed header (anchor links)
+.section {
+  padding: 3.5rem 0;
+  scroll-margin-top: 88px;
+}
+
+.section h2 {
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+// Problems we diagnose
+.diagnose {
+  background: var(--surface);
+}
+
+.diagnostic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.diagnostic-card {
+  padding: 1.5rem;
+
+  mat-icon {
+    color: var(--accent);
+    font-size: 1.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 0.9375rem;
+    margin: 0;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+}
+
+// How it works
+.how-it-works {
+  background: var(--surface-2);
+}
+
+.ladder {
+  margin: 1.5rem 0 2rem;
+}
+
+.ladder-step {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+  align-items: flex-start;
+
+  .ladder-num {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    margin-bottom: 0.35rem;
+  }
+
+  p {
+    font-size: 0.9375rem;
+    margin: 0;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+}
+
+// Review
+.review-section {
+  background: var(--surface);
+}
+
+.review-section .lead {
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.deliverables {
+  margin: 1rem 0;
+  padding-left: 1.5rem;
+
+  li {
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+}
+
+.meta,
+.soft-close {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+// FAQ
+.faq-section {
+  background: var(--surface-2);
+}
+
+.faq-list {
+  margin-top: 1rem;
+}
+
+.faq-item {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+
+  summary {
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '+';
+      font-size: 1.25rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+  }
+
+  &[open] summary::after {
+    content: '−';
+  }
+
+  p {
+    padding: 0 1.25rem 1.25rem;
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+    margin-top: 0;
+  }
+}
+
+// Final CTA
+.final-cta {
+  background: var(--surface);
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.final-cta .section-shell {
+  max-width: 480px;
+}
+
+.final-cta h2 {
+  margin-bottom: 0.5rem;
+}
+
+.final-cta p {
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 3rem 0 2rem;
+  }
+
+  .diagnostic-grid {
+    grid-template-columns: 1fr;
+  }
+}

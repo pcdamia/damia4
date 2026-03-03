@@ -42,55 +42,71 @@
       </mat-card-content>
     </mat-card>
 
-    <!-- Analytics Card -->
+    <!-- Analytics Overview Card -->
     <mat-card class="dashboard-card analytics-card" cdkDrag>
       <mat-card-header>
         <mat-card-title>
           <mat-icon>analytics</mat-icon>
-          Analytics
+          Quick Overview
         </mat-card-title>
-        <mat-card-subtitle>Traffic & engagement</mat-card-subtitle>
+        <mat-card-subtitle>Key metrics at a glance</mat-card-subtitle>
       </mat-card-header>
       <mat-card-content>
-        <div class="analytics-graph">
-          <div *ngIf="isAnalyticsLoading()" class="loading-analytics">
-            <mat-spinner diameter="30"></mat-spinner>
-            <p>Loading analytics...</p>
-          </div>
-          
-          <div *ngIf="!isAnalyticsLoading() && analyticsData()" class="graph-placeholder">
-            <mat-icon>bar_chart</mat-icon>
-            <p>Google Analytics Data</p>
-            <div class="graph-stats">
-              <div class="stat-item">
-                <span class="stat-value">{{analyticsData()?.pageViews | number}}</span>
-                <span class="stat-label">Page Views</span>
+        <div *ngIf="isAnalyticsLoading()" class="loading-analytics">
+          <mat-spinner diameter="30"></mat-spinner>
+          <p>Loading...</p>
+        </div>
+        <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="analytics-auth-prompt">
+          <mat-icon>analytics</mat-icon>
+          <p>Connect to Google Analytics to view real data</p>
+          <button mat-button color="primary" (click)="loadAnalyticsData()" class="auth-button">
+            <mat-icon>login</mat-icon>
+            Connect Analytics
+          </button>
+        </div>
+        <div *ngIf="!isAnalyticsLoading() && analyticsData()" class="analytics-overview">
+          <div class="overview-grid">
+            <div class="overview-item">
+              <div class="overview-icon">
+                <mat-icon>visibility</mat-icon>
               </div>
-              <div class="stat-item">
-                <span class="stat-value">{{analyticsData()?.sessions | number}}</span>
-                <span class="stat-label">Sessions</span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-value">{{analyticsData()?.users | number}}</span>
-                <span class="stat-label">Users</span>
-              </div>
-            </div>
-            <div class="additional-stats">
-              <div class="stat-row">
-                <span class="stat-label">Bounce Rate:</span>
-                <span class="stat-value">{{analyticsData()?.bounceRate | number:'1.1-1'}}%</span>
-              </div>
-              <div class="stat-row">
-                <span class="stat-label">Avg Session:</span>
-                <span class="stat-value">{{analyticsData()?.avgSessionDuration}}</span>
+              <div class="overview-content">
+                <div class="overview-value">{{analyticsData()?.pageViews | number}}</div>
+                <div class="overview-label">Page Views</div>
               </div>
             </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <mat-icon>people</mat-icon>
+              </div>
+              <div class="overview-content">
+                <div class="overview-value">{{analyticsData()?.users | number}}</div>
+                <div class="overview-label">Users</div>
+              </div>
+            </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <mat-icon>timeline</mat-icon>
+              </div>
+              <div class="overview-content">
+                <div class="overview-value">{{analyticsData()?.sessions | number}}</div>
+                <div class="overview-label">Sessions</div>
+              </div>
+            </div>
+            <div class="overview-item">
+              <div class="overview-icon">
+                <mat-icon>speed</mat-icon>
+              </div>
+              <div class="overview-content">
+                <div class="overview-value">{{analyticsData()?.bounceRate | number:'1.1-1'}}%</div>
+                <div class="overview-label">Bounce Rate</div>
+              </div>
+            </div>
           </div>
-          
-          <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="no-data">
-            <mat-icon>analytics</mat-icon>
-            <p>No analytics data available</p>
-          </div>
+        </div>
+        <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="no-data">
+          <mat-icon>analytics</mat-icon>
+          <p>No data available</p>
         </div>
       </mat-card-content>
     </mat-card>
@@ -109,98 +125,148 @@
           <mat-spinner diameter="30"></mat-spinner>
           <p>Loading...</p>
         </div>
-        <div *ngIf="!isAnalyticsLoading() && analyticsData()" class="visits-stats">
-          <div class="stat-box">
-            <div class="stat-value-large">{{analyticsData()?.pageViews | number}}</div>
-            <div class="stat-label">Total Page Views</div>
+        <div *ngIf="!isAnalyticsLoading() && analyticsData()" class="visits-content">
+          <div class="visits-stats">
+            <div class="stat-box">
+              <div class="stat-value-large">{{analyticsData()?.pageViews | number}}</div>
+              <div class="stat-label">Total Page Views</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value-large">{{analyticsData()?.users | number}}</div>
+              <div class="stat-label">Unique Visitors</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value-large">{{analyticsData()?.sessions | number}}</div>
+              <div class="stat-label">Sessions</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value-large">{{getPagesPerSession()}}</div>
+              <div class="stat-label">Pages/Session</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value-large">{{analyticsData()?.bounceRate | number:'1.1-1'}}%</div>
+              <div class="stat-label">Bounce Rate</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value-large">{{analyticsData()?.avgSessionDuration}}</div>
+              <div class="stat-label">Avg Duration</div>
+            </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-value-large">{{analyticsData()?.users | number}}</div>
-            <div class="stat-label">Unique Visitors</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-value-large">{{analyticsData()?.sessions | number}}</div>
-            <div class="stat-label">Sessions</div>
+          <div class="visits-chart">
+            <canvas baseChart
+              [data]="siteVisitsChartData"
+              [options]="siteVisitsChartOptions"
+              [type]="lineChartType">
+            </canvas>
           </div>
         </div>
-        <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="no-data">
+        <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="analytics-auth-prompt">
           <mat-icon>bar_chart</mat-icon>
-          <p>No data available</p>
+          <p>Connect to Google Analytics to view real data</p>
+          <button mat-button color="primary" (click)="loadAnalyticsData()" class="auth-button">
+            <mat-icon>login</mat-icon>
+            Connect Analytics
+          </button>
         </div>
       </mat-card-content>
     </mat-card>
 
-    <!-- Traffic Sources Card -->
-    <mat-card class="dashboard-card traffic-sources-card" cdkDrag>
-      <mat-card-header>
-        <mat-card-title>
-          <mat-icon>public</mat-icon>
-          Traffic Sources
-        </mat-card-title>
-        <mat-card-subtitle>Where visitors come from</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content>
-        <div *ngIf="isAnalyticsLoading()" class="loading-analytics">
-          <mat-spinner diameter="30"></mat-spinner>
-          <p>Loading...</p>
-        </div>
-        <div *ngIf="!isAnalyticsLoading() && analyticsData()?.trafficSources" class="traffic-sources-list">
-          <div *ngFor="let source of analyticsData()?.trafficSources" class="traffic-source-item">
-            <div class="source-info">
-              <mat-icon>link</mat-icon>
-              <span class="source-name">{{source.source}}</span>
-            </div>
-            <div class="source-stats">
-              <span class="source-sessions">{{source.sessions | number}}</span>
-              <span class="source-label">sessions</span>
+    <!-- Traffic Sources and Top Pages Side by Side -->
+    <div class="analytics-pair-container">
+      <!-- Traffic Sources Card -->
+      <mat-card class="dashboard-card traffic-sources-card" cdkDrag>
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>public</mat-icon>
+            Traffic Sources
+          </mat-card-title>
+          <mat-card-subtitle>Where visitors come from</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngIf="isAnalyticsLoading()" class="loading-analytics">
+            <mat-spinner diameter="30"></mat-spinner>
+            <p>Loading...</p>
+          </div>
+        <div *ngIf="!isAnalyticsLoading() && analyticsData()?.trafficSources" class="traffic-sources-content">
+          <div class="traffic-chart">
+            <canvas baseChart
+              [data]="trafficSourcesChartData"
+              [options]="trafficSourcesChartOptions"
+              [type]="doughnutChartType">
+            </canvas>
+          </div>
+          <div class="traffic-sources-list">
+            <div *ngFor="let source of analyticsData()?.trafficSources; let i = index" class="traffic-source-item">
+              <div class="source-color" [style.background-color]="getTrafficSourceColor(i)"></div>
+              <div class="source-info">
+                <mat-icon>link</mat-icon>
+                <span class="source-name">{{source.source}}</span>
+              </div>
+              <div class="source-stats">
+                <span class="source-sessions">{{source.sessions | number}}</span>
+                <span class="source-label">sessions</span>
+              </div>
             </div>
           </div>
-          <div *ngIf="analyticsData()?.trafficSources?.length === 0" class="no-data">
-            <p>No traffic source data</p>
-          </div>
         </div>
-        <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="no-data">
+        <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="analytics-auth-prompt">
           <mat-icon>public</mat-icon>
-          <p>No data available</p>
+          <p>Connect to view traffic sources</p>
+          <button mat-button color="primary" (click)="loadAnalyticsData()" class="auth-button">
+            <mat-icon>login</mat-icon>
+            Connect
+          </button>
         </div>
-      </mat-card-content>
-    </mat-card>
+        </mat-card-content>
+      </mat-card>
 
-    <!-- Top Pages Card -->
-    <mat-card class="dashboard-card top-pages-card" cdkDrag>
-      <mat-card-header>
-        <mat-card-title>
-          <mat-icon>web</mat-icon>
-          Top Pages
-        </mat-card-title>
-        <mat-card-subtitle>Most visited pages</mat-card-subtitle>
-      </mat-card-header>
-      <mat-card-content>
-        <div *ngIf="isAnalyticsLoading()" class="loading-analytics">
-          <mat-spinner diameter="30"></mat-spinner>
-          <p>Loading...</p>
-        </div>
-        <div *ngIf="!isAnalyticsLoading() && analyticsData()?.topPages" class="top-pages-list">
-          <div *ngFor="let page of analyticsData()?.topPages" class="page-item">
-            <div class="page-info">
-              <mat-icon>description</mat-icon>
-              <span class="page-path">{{page.page}}</span>
-            </div>
-            <div class="page-stats">
-              <span class="page-views">{{page.views | number}}</span>
-              <span class="page-label">views</span>
+      <!-- Top Pages Card -->
+      <mat-card class="dashboard-card top-pages-card" cdkDrag>
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>web</mat-icon>
+            Top Pages
+          </mat-card-title>
+          <mat-card-subtitle>Most visited pages</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div *ngIf="isAnalyticsLoading()" class="loading-analytics">
+            <mat-spinner diameter="30"></mat-spinner>
+            <p>Loading...</p>
+          </div>
+        <div *ngIf="!isAnalyticsLoading() && analyticsData()?.topPages" class="top-pages-content">
+          <div class="top-pages-chart">
+            <canvas baseChart
+              [data]="topPagesChartData"
+              [options]="topPagesChartOptions"
+              [type]="barChartType">
+            </canvas>
+          </div>
+          <div class="top-pages-list">
+            <div *ngFor="let page of analyticsData()?.topPages; let i = index" class="page-item">
+              <div class="page-rank">{{i + 1}}</div>
+              <div class="page-info">
+                <mat-icon>description</mat-icon>
+                <span class="page-path" [title]="page.page">{{page.page}}</span>
+              </div>
+              <div class="page-stats">
+                <span class="page-views">{{page.views | number}}</span>
+                <span class="page-label">views</span>
+              </div>
             </div>
           </div>
-          <div *ngIf="analyticsData()?.topPages?.length === 0" class="no-data">
-            <p>No page data available</p>
-          </div>
         </div>
-        <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="no-data">
+        <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="analytics-auth-prompt">
           <mat-icon>web</mat-icon>
-          <p>No data available</p>
+          <p>Connect to view top pages</p>
+          <button mat-button color="primary" (click)="loadAnalyticsData()" class="auth-button">
+            <mat-icon>login</mat-icon>
+            Connect
+          </button>
         </div>
-      </mat-card-content>
-    </mat-card>
+        </mat-card-content>
+      </mat-card>
+    </div>
 
     <!-- Engagement Metrics Card -->
     <mat-card class="dashboard-card engagement-metrics-card" cdkDrag>
@@ -217,31 +283,43 @@
           <p>Loading...</p>
         </div>
         <div *ngIf="!isAnalyticsLoading() && analyticsData()" class="engagement-metrics">
-          <div class="metric-row">
-            <div class="metric-label">
-              <mat-icon>speed</mat-icon>
-              <span>Bounce Rate</span>
+          <div class="engagement-grid">
+            <div class="engagement-item">
+              <div class="engagement-icon bounce">
+                <mat-icon>speed</mat-icon>
+              </div>
+              <div class="engagement-content">
+                <div class="engagement-value">{{analyticsData()?.bounceRate | number:'1.1-1'}}%</div>
+                <div class="engagement-label">Bounce Rate</div>
+              </div>
             </div>
-            <div class="metric-value">{{analyticsData()?.bounceRate | number:'1.1-1'}}%</div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-label">
-              <mat-icon>schedule</mat-icon>
-              <span>Avg Session Duration</span>
+            <div class="engagement-item">
+              <div class="engagement-icon duration">
+                <mat-icon>schedule</mat-icon>
+              </div>
+              <div class="engagement-content">
+                <div class="engagement-value">{{analyticsData()?.avgSessionDuration}}</div>
+                <div class="engagement-label">Avg Session Duration</div>
+              </div>
             </div>
-            <div class="metric-value">{{analyticsData()?.avgSessionDuration}}</div>
-          </div>
-          <div class="metric-row">
-            <div class="metric-label">
-              <mat-icon>pages</mat-icon>
-              <span>Pages per Session</span>
+            <div class="engagement-item">
+              <div class="engagement-icon pages">
+                <mat-icon>pages</mat-icon>
+              </div>
+              <div class="engagement-content">
+                <div class="engagement-value">{{getPagesPerSession()}}</div>
+                <div class="engagement-label">Pages per Session</div>
+              </div>
             </div>
-            <div class="metric-value">{{getPagesPerSession()}}</div>
           </div>
         </div>
-        <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="no-data">
+        <div *ngIf="!isAnalyticsLoading() && !analyticsData()" class="analytics-auth-prompt">
           <mat-icon>timeline</mat-icon>
-          <p>No data available</p>
+          <p>Connect to view engagement</p>
+          <button mat-button color="primary" (click)="loadAnalyticsData()" class="auth-button">
+            <mat-icon>login</mat-icon>
+            Connect
+          </button>
         </div>
       </mat-card-content>
     </mat-card>

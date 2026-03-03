@@ -1,0 +1,58 @@
+<!-- Insight Hero -->
+<section class="insight-hero">
+  <div class="section-shell">
+    <div class="hero-content">
+      <div class="insight-meta">
+        <span class="category">{{ content.category }}</span>
+        <span class="date">{{ content.date }}</span>
+        <span class="read-time">{{ content.readTime }}</span>
+      </div>
+      <h1>{{ content.title }}</h1>
+      <div class="insight-image">
+        <img [src]="content.image" [alt]="content.title" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Insight Content -->
+<section class="insight-content">
+  <div class="section-shell">
+    <article class="insight-article">
+      @for (section of content.sections; track section.title) {
+        <section class="content-section">
+          <h2>{{ section.title }}</h2>
+          <p>{{ section.content }}</p>
+        </section>
+      }
+    </article>
+  </div>
+</section>
+
+<!-- Related Insights -->
+<section class="related-insights">
+  <div class="section-shell">
+    <h2>Related Articles</h2>
+    <div class="related-grid">
+      <a routerLink="/insights/smart-office" class="related-card glass-surface">
+        <h3>The Complete Guide to Smart Office Setup</h3>
+        <p>Transform your workspace with smart technology</p>
+      </a>
+      <a routerLink="/insights/remote-work" class="related-card glass-surface">
+        <h3>Building a Secure Remote Work Infrastructure</h3>
+        <p>Essential tools for supporting remote work</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Back to Insights -->
+<section class="insight-navigation">
+  <div class="section-shell">
+    <a routerLink="/insights" class="glass-button">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Insights
+    </a>
+  </div>
+</section>
+

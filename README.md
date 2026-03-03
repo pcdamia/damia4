@@ -54,7 +54,17 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Booking form (reCAPTCHA)
+
+The booking form can use reCAPTCHA v2 to reduce bots and abuse. To enable it:
+
+1. **Client (site key)**  
+   Create a reCAPTCHA v2 key at [Google reCAPTCHA Admin](https://www.google.com/recaptcha/admin).  
+   Set the **site key** in `recaptcha.siteKey` in `src/environments/environment.ts` and `environment.prod.ts`.
+
+2. **Server (secret key)**  
+   Set the **secret key** for your Cloud Functions (never in the repo), e.g. env var `RECAPTCHA_SECRET` in Cloud Console. The `bookSlot` function verifies the token server-side when `RECAPTCHA_SECRET` is set; if unset, verification is skipped (e.g. for local/dev).
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# damia4

@@ -1,0 +1,189 @@
+<!-- Hero -->
+<section class="page-hero">
+  <div class="section-shell">
+    <p class="eyebrow">Book a call</p>
+    <h1>Book the 20-Minute Operational Clarity Call</h1>
+    <p class="lead">Choose a time below or send a request and we'll respond within 1 business day.</p>
+  </div>
+</section>
+
+@if (!submitted()) {
+  <!-- Step: Choose type + day -->
+  @if (step() === 'choose') {
+    <section class="section choose-section">
+      <div class="section-shell">
+        <h2>1. Choose type and day</h2>
+        <p class="intro">Select a 30-minute call or 60-minute meeting, then pick a day to see available times.</p>
+        <div class="type-toggle">
+          <button type="button" class="glass-button" [class.titanium]="eventType() === 'call'" (click)="selectType('call')">30-min call</button>
+          <button type="button" class="glass-button" [class.titanium]="eventType() === 'meeting'" (click)="selectType('meeting')">60-min meeting</button>
+        </div>
+        <div class="day-grid">
+          @for (day of next14Days(); track day) {
+            <button type="button" class="day-btn" [class.selected]="selectedDate() === day" (click)="selectDate(day)">
+              {{ formatDay(day) }}
+            </button>
+          }
+        </div>
+        @if (loadingSlots()) {
+          <p class="loading-msg">Loading times…</p>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Step: Slots list or fallback -->
+  @if (step() === 'slots' && !loadingSlots()) {
+    <section class="section slots-section">
+      <div class="section-shell">
+        <h2>2. Choose a time</h2>
+        @if (configured() === false) {
+          <p class="intro">Calendar booking isn't configured or the server couldn't load times. The form below will only send a request — <strong>no calendar event or confirmation email</strong>.</p>
+          @if (slotsError()) {
+            <p class="slots-error"><strong>Reason:</strong> {{ slotsError() }}</p>
+          }
+          <p class="intro">Fix the issue above (e.g. set CALENDAR_ID and CALENDAR_IMPERSONATE_EMAIL on <strong>getAvailability</strong> in Cloud Console), then click a day again to retry.</p>
+          <a class="glass-button" (click)="step.set('form'); useSlotFlow.set(false)">Continue to request form anyway</a>
+        } @else if (slots().length === 0) {
+          <p class="intro">No available times for this day. Pick another date above or use the request form below.</p>
+          <button type="button" class="glass-button" (click)="backToChoose()">Change date</button>
+        } @else {
+          <p class="intro"><strong>Pick a time</strong> (your timezone: {{ userTz() }})</p>
+          <div class="slot-list">
+            @for (slot of slots(); track slot.startUtc) {
+              <button type="button" class="slot-btn" (click)="selectSlot(slot)">
+                {{ slot.startLocal }} – {{ slot.endLocal }}
+              </button>
+            }
+          </div>
+          <button type="button" class="back-btn" (click)="backToChoose()">Change date</button>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Step: Intake form (slot booking or request callback) -->
+  @if (step() === 'form') {
+    <section class="section form-section">
+      <div class="section-shell">
+        @if (selectedSlot(); as slot) {
+          <div class="selected-slot-summary">
+            <h2>3. Your details</h2>
+            <p class="intro">You're booking: {{ eventType() === 'call' ? '30-min call' : '60-min meeting' }} on {{ slot.startLocal }} – {{ slot.endLocal }}</p>
+            <button type="button" class="back-btn" (click)="backToSlots()">Change time</button>
+          </div>
+        } @else {
+          <h2>Request a callback</h2>
+          <p class="intro">Prefer we reach out? Share a few details and we'll get back within 1 business day.</p>
+        }
+
+        <form class="book-form glass-surface" [formGroup]="form" (ngSubmit)="selectedSlot() ? submitSlotBooking() : submit()">
+          @if (!selectedSlot()) {
+            <div class="form-row">
+              <div class="form-field">
+                <label>Organization type *</label>
+                <select formControlName="organizationType" required>
+                  <option value="">Select...</option>
+                  <option value="Business">Business</option>
+                  <option value="School">School / Institution</option>
+                </select>
+                @if (form.get('organizationType')?.invalid && form.get('organizationType')?.touched) { <span class="error">Required.</span> }
+              </div>
+              <div class="form-field">
+                <label>Locations *</label>
+                <select formControlName="locations" required>
+                  <option value="">Select...</option>
+                  <option value="1">Single location</option>
+                  <option value="multi">Multi-site</option>
+                </select>
+                @if (form.get('locations')?.invalid && form.get('locations')?.touched) { <span class="error">Required.</span> }
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label>Primary issue *</label>
+                <select formControlName="primaryIssue" required>
+                  <option value="">Select...</option>
+                  <option value="downtime">Uptime / downtime</option>
+                  <option value="vendors">Vendor / ownership clarity</option>
+                  <option value="workflow">Workflow / integration</option>
+                  <option value="lifecycle">Lifecycle / planning</option>
+                  <option value="security">Security / consistency</option>
+                  <option value="other">Other</option>
+                </select>
+                @if (form.get('primaryIssue')?.invalid && form.get('primaryIssue')?.touched) { <span class="error">Required.</span> }
+              </div>
+              <div class="form-field">
+                <label>Timeline *</label>
+                <select formControlName="timeline" required>
+                  <option value="">Select...</option>
+                  <option value="urgent">Urgent</option>
+                  <option value="this-month">This month</option>
+                  <option value="planning">Planning ahead</option>
+                </select>
+                @if (form.get('timeline')?.invalid && form.get('timeline')?.touched) { <span class="error">Required.</span> }
+              </div>
+            </div>
+          }
+          <div class="form-row">
+            <div class="form-field">
+              <label>Name *</label>
+              <input type="text" formControlName="name" autocomplete="name" placeholder="Your name" required />
+              @if (form.get('name')?.invalid && form.get('name')?.touched) { <span class="error">Required.</span> }
+            </div>
+            <div class="form-field">
+              <label>Email *</label>
+              <input type="email" formControlName="email" autocomplete="email" placeholder="you@example.com" required />
+              @if (form.get('email')?.invalid && form.get('email')?.touched) { <span class="error">Valid email required.</span> }
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Phone</label>
+            <input type="tel" formControlName="phone" autocomplete="tel" placeholder="Optional" />
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label>Company</label>
+              <input type="text" formControlName="company" autocomplete="organization" placeholder="Your company (optional)" />
+            </div>
+            <div class="form-field">
+              <label>Industry</label>
+              <input type="text" formControlName="industry" placeholder="e.g. Education, Healthcare (optional)" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label>{{ selectedSlot() ? 'Anything we should know?' : 'Anything we should know?' }}</label>
+            <textarea formControlName="message" placeholder="Optional" rows="3"></textarea>
+          </div>
+          <button type="submit" class="glass-button titanium" [disabled]="isSubmitting()">
+            @if (isSubmitting()) { Sending... } @else { <mat-icon>send</mat-icon> {{ selectedSlot() ? 'Confirm booking' : 'Request call' }} }
+          </button>
+        </form>
+      </div>
+    </section>
+  }
+} @else {
+  <!-- Confirmation -->
+  <section class="section confirmation-section">
+    <div class="section-shell">
+      <div class="confirmation-card glass-surface">
+        <mat-icon>check_circle</mat-icon>
+        <h2>You're booked</h2>
+        @if (bookingResult(); as result) {
+          <p>Your calendar invite will be sent to your email. We'll see you then.</p>
+        } @else {
+          <p>We'll be in touch within 1 business day to confirm a time for your 20-Minute Operational Clarity Call.</p>
+        }
+        <h3>What happens next</h3>
+        <ul>
+          <li>You'll receive a calendar invite (if you booked a time) or we'll email to schedule.</li>
+          <li>On the call we'll do a short diagnostic and discuss whether a full Operational Infrastructure Review makes sense.</li>
+          <li>If a review fits, we'll outline scope and next steps.</li>
+        </ul>
+        <a class="glass-button" routerLink="/">Back to home</a>
+      </div>
+    </div>
+  </section>
+}
+
+<a class="back-link" routerLink="/contact">Contact &amp; other options</a>

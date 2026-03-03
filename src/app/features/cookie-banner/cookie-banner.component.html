@@ -1,0 +1,14 @@
+@if (!consent.hasChosen()) {
+  <div class="cookie-banner" role="dialog" aria-label="Cookie consent">
+    <div class="cookie-banner-inner">
+      <p class="cookie-text">
+        This website uses analytics cookies to understand traffic. By continuing, you consent.
+      </p>
+      <div class="cookie-actions">
+        <a routerLink="/privacy" class="cookie-link">Privacy policy</a>
+        <button type="button" class="cookie-btn decline" (click)="consent.decline()">Decline</button>
+        <button type="button" class="cookie-btn accept" (click)="consent.accept()">Accept</button>
+      </div>
+    </div>
+  </div>
+}

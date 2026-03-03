@@ -1,71 +1,62 @@
-<!-- Contact Hero -->
+<!-- Hero: Book (primary) + Message (secondary) -->
 <section class="contact-hero">
   <div class="section-shell">
-    <div class="hero-content">
-      <p class="eyebrow">Get In Touch</p>
-      <h1>Let's Transform Your IT Infrastructure Together</h1>
-        <p class="lead">
-          Ready to take your technology to the next level? Share your goals with us and we'll pair you 
-          with a senior strategist within 24 hours. Prefer direct outreach? 
-          Email <a href="mailto:contact@damiatech.com">contact@damiatech.com</a> or call +1 929 224 4009.
-        </p>
+    <p class="eyebrow">Get in touch</p>
+    <h1>Book the 20-Minute Call or send a message</h1>
+    <p class="lead">Start with a short diagnostic call, or reach out with a general inquiry. We'll respond within 1 business day.</p>
+    <div class="hero-actions">
+      <a class="glass-button titanium" routerLink="/book">
+        <mat-icon>schedule</mat-icon>
+        Book the 20-Minute Call
+      </a>
+      <a class="glass-button" href="#contact-form">Send a message</a>
     </div>
+    <p class="hero-contact">Email <a href="mailto:contact@damiatech.com">contact@damiatech.com</a> · <a href="tel:+19292244009">+1 929 224 4009</a></p>
   </div>
 </section>
 
 <!-- Contact Form -->
-<section class="contact-form-section">
+<section class="contact-form-section" id="contact-form">
   <div class="section-shell">
     <div class="contact-container">
       <div class="contact-info">
-        <h2>Why Choose Damia Technologies?</h2>
+        <h2>Or request a Review / general inquiry</h2>
+        <p class="info-intro">Use this form to request an Operational Infrastructure Review or ask a general question. We'll get back within 24 hours.</p>
         <div class="info-cards">
           <div class="info-card glass-surface">
             <mat-icon>schedule</mat-icon>
-            <h3>24/7 Support</h3>
-            <p>Round-the-clock assistance when you need it most</p>
-          </div>
-          <div class="info-card glass-surface">
-            <mat-icon>verified</mat-icon>
-            <h3>E-Rate Certified</h3>
-            <p>Official certification for educational funding opportunities</p>
+            <div>
+              <h3>Response time</h3>
+              <p>Within 1 business day</p>
+            </div>
           </div>
           <div class="info-card glass-surface">
             <mat-icon>location_on</mat-icon>
-            <h3>Brooklyn-Based</h3>
-            <p>Local expertise with global standards, serving the NYC area</p>
+            <div>
+              <h3>NYC-based</h3>
+              <p>1205 Atlantic Ave, Brooklyn</p>
+            </div>
           </div>
         </div>
       </div>
 
       <form class="contact-form glass-surface" [formGroup]="form" (ngSubmit)="submit()">
-        <h2>Get Your Free Consultation</h2>
-        <p class="form-intro">Tell us about your project and we'll get back to you within 24 hours.</p>
+        <h2>Send a message</h2>
+        <p class="form-intro">Tell us about your project or question.</p>
 
         <div class="form-row">
           <div class="form-field">
             <label>Full Name *</label>
-            <input 
-              type="text" 
-              formControlName="name" 
-              autocomplete="name" 
-              placeholder="Enter your full name"
-              required />
+            <input type="text" formControlName="name" autocomplete="name" placeholder="Your name" required />
             @if (name?.invalid && name?.touched) {
               <div class="error-message">Name is required.</div>
             }
           </div>
-
           <div class="form-field">
             <label>Title/Position *</label>
-            <input 
-              type="text" 
-              formControlName="title" 
-              autocomplete="organization-title" 
-              placeholder="Enter your job title or position"
-              required />
+            <input type="text" formControlName="title" autocomplete="organization-title" placeholder="Your role" required />
             @if (title?.invalid && title?.touched) {
-              <div class="error-message">Title/Position is required.</div>
+              <div class="error-message">Required.</div>
             }
           </div>
         </div>
@@ -73,97 +64,68 @@
         <div class="form-row">
           <div class="form-field">
             <label>Organization *</label>
-            <input 
-              type="text" 
-              formControlName="organisation" 
-              autocomplete="organization" 
-              placeholder="Enter your organization"
-              required />
+            <input type="text" formControlName="organisation" autocomplete="organization" placeholder="Organization name" required />
             @if (organisation?.invalid && organisation?.touched) {
-              <div class="error-message">Organization is required.</div>
+              <div class="error-message">Required.</div>
             }
           </div>
-
           <div class="form-field">
-            <label>Phone Number</label>
-            <input 
-              type="tel" 
-              formControlName="phone" 
-              autocomplete="tel" 
-              placeholder="Enter your phone number" />
+            <label>Phone</label>
+            <input type="tel" formControlName="phone" autocomplete="tel" placeholder="Optional" />
           </div>
         </div>
 
-        <div class="form-field email-field">
-          <label>Email Address *</label>
-          <input 
-            type="email" 
-            formControlName="email" 
-            autocomplete="email" 
-            placeholder="Enter your email address"
-            required />
+        <div class="form-field">
+          <label>Email *</label>
+          <input type="email" formControlName="email" autocomplete="email" placeholder="you@example.com" required />
           @if (email?.invalid && email?.touched) {
-            <div class="error-message">Enter a valid email address.</div>
+            <div class="error-message">Valid email required.</div>
           }
         </div>
 
-        <div class="form-field message-field">
-          <label>Project Details *</label>
-          <textarea 
-            formControlName="message" 
-            placeholder="Tell us about your IT needs, current challenges, and goals..."
-            rows="6"
-            required></textarea>
+        <div class="form-field">
+          <label>Message *</label>
+          <textarea formControlName="message" placeholder="Your IT needs, challenges, or question..." rows="5" required></textarea>
           @if (message?.invalid && message?.touched) {
-            <div class="error-message">Please share more details (minimum 20 characters).</div>
+            <div class="error-message">Please add a message (min. 20 characters).</div>
           }
         </div>
 
-        <!-- Simple Verification -->
         <div class="form-field verification-field">
-          <label>Security Verification *</label>
+          <label>Verification *</label>
           <div class="verification-container">
-            <div class="verification-question">
-              <span>What is 2 + 3?</span>
-            </div>
-            <input 
-              type="number" 
+            <span class="verification-question">What is 2 + 3?</span>
+            <input
+              type="number"
               [(ngModel)]="verificationAnswer"
               [ngModelOptions]="{standalone: true}"
-              placeholder="Enter your answer"
+              placeholder="Answer"
               class="verification-input"
               (input)="checkVerification()"
             />
-            @if (verificationAnswer && !isVerificationCorrect()) {
-              <div class="verification-error">Incorrect answer. Please try again.</div>
+            @if (verificationAnswer !== null && !isVerificationCorrect()) {
+              <span class="verification-error">Incorrect.</span>
             }
             @if (isVerificationCorrect()) {
-              <div class="verification-success">
-                <mat-icon>check_circle</mat-icon>
-                <span>Verification complete!</span>
-              </div>
+              <span class="verification-success"><mat-icon>check_circle</mat-icon> Verified</span>
             }
           </div>
         </div>
 
-        <button 
-          class="glass-button titanium" 
-          type="submit" 
-          [disabled]="isSubmitting() || !recaptchaVerified"
-          [class.loading]="isSubmitting()">
+        <button class="glass-button titanium" type="submit" [disabled]="isSubmitting() || !recaptchaVerified()">
           @if (isSubmitting()) {
             <mat-icon>hourglass_empty</mat-icon>
-            Submitting...
+            Sending...
           } @else {
             <mat-icon>send</mat-icon>
-            Send Message
+            Send message
           }
         </button>
 
         @if (submitSuccess()) {
           <div class="success-message">
             <mat-icon>check_circle</mat-icon>
-            <p>Thank you! We'll get back to you within 24 hours.</p>
+            <p>Thank you. We'll get back to you within 24 hours.</p>
           </div>
         }
       </form>
@@ -171,28 +133,25 @@
   </div>
 </section>
 
-<!-- Contact Methods -->
+<!-- Contact methods -->
 <section class="contact-methods">
   <div class="section-shell">
     <div class="methods-grid">
-      <div class="method-card glass-surface">
+      <a href="mailto:contact@damiatech.com" class="method-card glass-surface">
         <mat-icon>email</mat-icon>
-        <h3>Email Us</h3>
+        <h3>Email</h3>
         <p>contact@damiatech.com</p>
-        <a href="mailto:contact@damiatech.com" class="glass-button">Send Email</a>
-      </div>
-        <div class="method-card glass-surface">
-          <mat-icon>phone</mat-icon>
-          <h3>Call Us</h3>
-          <p>+1 929 224 4009</p>
-          <a href="tel:+19292244009" class="glass-button">Call Now</a>
-        </div>
-        <div class="method-card glass-surface">
-          <mat-icon>location_on</mat-icon>
-          <h3>Visit Us</h3>
-          <p>1205 Atlantic Ave 160299<br>Brooklyn, NY 11216</p>
-          <a href="https://maps.google.com/?q=1205+Atlantic+Ave+160299+Brooklyn+NY+11216" class="glass-button" target="_blank">Get Directions</a>
-        </div>
+      </a>
+      <a href="tel:+19292244009" class="method-card glass-surface">
+        <mat-icon>phone</mat-icon>
+        <h3>Call</h3>
+        <p>+1 929 224 4009</p>
+      </a>
+      <a href="https://maps.google.com/?q=1205+Atlantic+Ave+Brooklyn+NY+11216" target="_blank" rel="noopener" class="method-card glass-surface">
+        <mat-icon>location_on</mat-icon>
+        <h3>Address</h3>
+        <p>1205 Atlantic Ave, Brooklyn, NY 11216</p>
+      </a>
     </div>
   </div>
 </section>

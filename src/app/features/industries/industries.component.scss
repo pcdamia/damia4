@@ -1,0 +1,60 @@
+.page-hero {
+  padding: 4rem 0 3rem;
+
+  .eyebrow {
+    font-size: 0.875rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .lead {
+    margin-bottom: 0;
+    max-width: 60ch;
+  }
+}
+
+.industries-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 4rem;
+}
+
+.industry-card {
+  padding: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+
+  h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .link-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--accent);
+
+    mat-icon {
+      font-size: 1rem;
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  &:hover {
+    .link-text {
+      color: var(--accent-2);
+    }
+  }
+}

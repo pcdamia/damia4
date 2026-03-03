@@ -1,0 +1,16 @@
+<section class="page-hero">
+  <div class="section-shell">
+    <h1>Sitemap</h1>
+    <p class="lead">All main pages on this site.</p>
+  </div>
+</section>
+<section class="section-shell content">
+  <ul class="sitemap-list">
+    @for (link of links; track link.path) {
+      <li>
+        <a [routerLink]="link.path">{{ link.label }}</a>
+      </li>
+    }
+  </ul>
+  <a class="glass-button" routerLink="/">Back to Home</a>
+</section>

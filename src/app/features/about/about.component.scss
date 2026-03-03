@@ -1,0 +1,15 @@
+.page-hero {
+  padding: 4rem 0 3rem;
+
+  .eyebrow {
+    font-size: 0.875rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .lead {
+    margin-bottom: 1.5rem;
+    max-width: 60ch;
+  }
+}

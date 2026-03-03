@@ -1,66 +1,74 @@
-<!-- Insights Hero -->
+<!-- Hero -->
 <section class="insights-hero">
   <div class="section-shell">
-    <div class="hero-content">
-      <p class="eyebrow">Insights & Resources</p>
-      <h1>Stay Ahead with Expert IT Knowledge</h1>
-      <p class="lead">
-        Discover the latest trends, best practices, and expert insights in IT infrastructure, 
-        security, and technology solutions for small businesses and educational institutions.
-      </p>
-    </div>
+    <p class="eyebrow">Operational notes</p>
+    <h1>Short, useful, readable.</h1>
+    <p class="lead">
+      Insights on continuity, lifecycle, vendors, and security—written for operators who need clarity, not buzzwords.
+    </p>
   </div>
 </section>
 
-<!-- Insights Grid -->
-<section class="insights-grid-section">
+<!-- Featured (3) -->
+<section class="section featured-section">
   <div class="section-shell">
-    <div class="insights-grid">
-      @for (insight of insights; track insight.id) {
-        <article class="insight-card glass-surface">
-          <div class="insight-image">
-            <img [src]="insight.image" [alt]="insight.title" />
-            <div class="insight-category">{{ insight.category }}</div>
-          </div>
-          <div class="insight-content">
-            <div class="insight-meta">
-              <span class="insight-date">{{ insight.date }}</span>
-              <span class="insight-read-time">{{ insight.readTime }}</span>
-            </div>
-            <h3>{{ insight.title }}</h3>
-            <p>{{ insight.description }}</p>
-            <a class="glass-button" [routerLink]="'/insights/' + insight.id">
-              <mat-icon>arrow_forward</mat-icon>
-              Read More
-            </a>
-          </div>
-        </article>
+    <h2>Featured</h2>
+    <div class="featured-grid">
+      @for (insight of featuredInsights(); track insight.id) {
+        <a [routerLink]="['/insights', insight.id]" class="featured-card glass-surface">
+          <span class="category">{{ insight.category }}</span>
+          <h3>{{ insight.title }}</h3>
+          <p class="preview">{{ insight.description }}</p>
+          <span class="meta">{{ insight.readTime }} · {{ insight.date }}</span>
+        </a>
       }
     </div>
   </div>
 </section>
 
-<!-- CTA Section -->
-<section class="insights-cta">
+<!-- Library: filters + grid -->
+<section class="section library-section">
+  <div class="section-shell">
+    <h2>Library</h2>
+    <div class="filters">
+      @for (opt of filterOptions; track opt.value) {
+        <button
+          type="button"
+          class="filter-btn"
+          [class.active]="selectedFilter() === opt.value"
+          (click)="setFilter(opt.value)">
+          {{ opt.label }}
+        </button>
+      }
+    </div>
+    <div class="library-grid">
+      @for (insight of displayedLibrary(); track insight.id) {
+        <a [routerLink]="['/insights', insight.id]" class="library-card glass-surface">
+          <span class="category">{{ insight.category }}</span>
+          <h3>{{ insight.title }}</h3>
+          <p class="preview">{{ insight.description }}</p>
+          <span class="meta">{{ insight.readTime }}</span>
+        </a>
+      }
+    </div>
+    @if (hasMore()) {
+      <div class="load-more">
+        <button type="button" class="glass-button" (click)="loadMore()">Load more</button>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-section">
   <div class="section-shell">
     <div class="cta-card glass-surface">
-      <div class="cta-content">
-        <h2>Need Personalized IT Guidance?</h2>
-        <p>
-          Our expert team is here to help you navigate the complex world of IT infrastructure. 
-          Get personalized recommendations and solutions tailored to your organization's needs.
-        </p>
-        <div class="cta-actions">
-          <a class="glass-button titanium" routerLink="/contact">
-            <mat-icon>schedule</mat-icon>
-            Schedule Consultation
-          </a>
-          <a class="glass-button" routerLink="/services">
-            <mat-icon>info</mat-icon>
-            Explore Services
-          </a>
-        </div>
-      </div>
+      <h2>Start with operational clarity.</h2>
+      <p>20 minutes. Calm diagnosis. Clear next step.</p>
+      <a class="glass-button titanium" routerLink="/contact">
+        <mat-icon>schedule</mat-icon>
+        Book the 20-Minute Call
+      </a>
     </div>
   </div>
 </section>

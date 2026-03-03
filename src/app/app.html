@@ -1,43 +1,53 @@
-<!-- Header Navigation -->
+<!-- Header: glass island (desktop) / menu button + overlay (mobile) -->
 <header class="header">
-  <nav class="nav">
-    <div class="nav-container">
+  <div class="header-inner">
+    <!-- Desktop: floating glass island with logo + nav -->
+    <div class="nav-island">
       <a class="logo" routerLink="/">
-        <!-- Mobile: Head Logo Only -->
         <div class="logo-mobile">
           <img src="assets/logos/damia_tech_head_logo.png" alt="Damia Technologies" class="logo-img" />
         </div>
-        <!-- Desktop: Full Logo -->
         <div class="logo-desktop">
           <img src="assets/logos/damia_tech_logo.png" alt="Damia Technologies" class="logo-img" />
         </div>
       </a>
-      
-      <div class="nav-menu" [class.active]="mobileMenuOpen()">
+      <nav class="nav-menu nav-menu-desktop">
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
         <a routerLink="/approach" routerLinkActive="active">Approach</a>
         <a routerLink="/services" routerLinkActive="active">Capabilities</a>
         <a routerLink="/industries" routerLinkActive="active">Industries</a>
         <a routerLink="/insights" routerLinkActive="active">Insights</a>
         <a routerLink="/about" routerLinkActive="active">About</a>
-        <button
-          class="nav-cta nav-cta-icon"
-          type="button"
-          routerLink="/book"
-          mat-icon-button
-          matTooltip="Book the 20-Minute Call"
-          aria-label="Book the 20-Minute Call"
-        >
+        <a routerLink="/book" class="nav-cta-icon" aria-label="Book the 20-Minute Call">
           <mat-icon>event</mat-icon>
-        </button>
-      </div>
-      
-      <button class="mobile-menu-toggle" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()">
+        </a>
+      </nav>
+    </div>
+    <!-- Mobile: logo + menu button (nav hidden until opened) -->
+    <div class="nav-mobile-bar">
+      <a class="logo" routerLink="/">
+        <img src="assets/logos/damia_tech_head_logo.png" alt="Damia Technologies" class="logo-img" />
+      </a>
+      <button class="mobile-menu-toggle" type="button" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()" aria-label="Open menu">
         <span></span>
         <span></span>
         <span></span>
       </button>
     </div>
+  </div>
+  <!-- Mobile menu overlay (glass) -->
+  <div class="nav-menu-overlay" [class.active]="mobileMenuOpen()" (click)="toggleMobileMenu()" aria-hidden="true"></div>
+  <nav class="nav-menu nav-menu-mobile" [class.active]="mobileMenuOpen()" aria-label="Main">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMobileMenu()">Home</a>
+    <a routerLink="/approach" routerLinkActive="active" (click)="closeMobileMenu()">Approach</a>
+    <a routerLink="/services" routerLinkActive="active" (click)="closeMobileMenu()">Capabilities</a>
+    <a routerLink="/industries" routerLinkActive="active" (click)="closeMobileMenu()">Industries</a>
+    <a routerLink="/insights" routerLinkActive="active" (click)="closeMobileMenu()">Insights</a>
+    <a routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()">About</a>
+    <a routerLink="/book" class="nav-cta-icon" (click)="closeMobileMenu()">
+      <mat-icon>event</mat-icon>
+      Book the 20-Minute Call
+    </a>
   </nav>
 </header>
 

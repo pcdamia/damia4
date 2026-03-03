@@ -59,6 +59,35 @@ $theme: mat.define-theme((
   color-scheme: light;
 }
 
+// Dark mode: follow user's system preference
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #475569;
+    --accent: #60a5fa;
+    --accent-2: #93c5fd;
+
+    --glass-bg: rgba(30, 41, 59, 0.9);
+    --glass-border: var(--border);
+    --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    --steel-bg: var(--surface-2);
+    --steel-border: var(--border);
+    --steel-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --titanium-bg: rgba(96, 165, 250, 0.15);
+    --titanium-border: rgba(96, 165, 250, 0.4);
+    --titanium-shadow: 0 2px 12px rgba(96, 165, 250, 0.2);
+  }
+
+  html,
+  body {
+    color-scheme: dark;
+  }
+}
+
 html {
   font-size: 16px;
 }
@@ -67,6 +96,13 @@ html,
 body {
   color-scheme: light;
   min-height: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    color-scheme: dark;
+  }
 }
 
 body {

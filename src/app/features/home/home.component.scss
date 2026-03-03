@@ -692,14 +692,49 @@
 
 .final-cta-inner {
   display: flex;
+  flex-direction: column;
   flex-wrap: wrap;
   gap: 1.25rem;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
 
   p {
     max-width: 34rem;
     font-size: 0.96rem;
     color: var(--muted);
+  }
+}
+
+// Dark mode: cards use dark surfaces to match theme
+@media (prefers-color-scheme: dark) {
+  .hero-card {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--border);
+  }
+
+  .hero-card--schedule h2 {
+    color: var(--text);
+  }
+
+  .hero-card-sub,
+  .hero-card-meta {
+    color: var(--muted);
+  }
+
+  .hero-card-meta a {
+    color: var(--accent);
+  }
+
+  .audience-card.glass-surface {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  .essential {
+    background: var(--surface);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
   }
 }

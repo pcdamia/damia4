@@ -1,7 +1,7 @@
 // Insight Hero
 .insight-hero {
   padding: 8rem 0 4rem;
-  background: linear-gradient(135deg, rgba(45, 49, 66, 0.1), rgba(239, 131, 84, 0.05));
+  background: var(--surface-2);
 
   .hero-content {
     text-align: center;
@@ -71,7 +71,7 @@
     p {
       font-size: 1.1rem;
       line-height: 1.8;
-      color: rgba(251, 254, 251, 0.9);
+      color: var(--text);
       margin-bottom: 1.5rem;
     }
   }
@@ -80,7 +80,7 @@
 // Related Insights
 .related-insights {
   padding: 4rem 0;
-  background: rgba(45, 49, 66, 0.1);
+  background: var(--surface);
 
   h2 {
     text-align: center;
@@ -111,7 +111,7 @@
     }
 
     p {
-      color: rgba(251, 254, 251, 0.8);
+      color: var(--muted);
       line-height: 1.6;
     }
   }

@@ -25,8 +25,18 @@ export class AppComponent implements OnInit, OnDestroy {
     this.navSub = this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe((evt) => {
-        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-        this.ga.trackPageView(evt.urlAfterRedirects);
+        this.closeMobileMenu();
+        const url = evt.urlAfterRedirects;
+        const hash = url.includes('#') ? url.split('#')[1] : null;
+        if (hash) {
+          setTimeout(() => {
+            const el = document.getElementById(hash);
+            el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        }
+        this.ga.trackPageView(url);
       });
   }
 
@@ -36,5 +46,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
   toggleMobileMenu(): void {
     this.mobileMenuOpen.update(open => !open);
+  }
+
+  closeMobileMenu(): void {
+    this.mobileMenuOpen.set(false);
   }
 }

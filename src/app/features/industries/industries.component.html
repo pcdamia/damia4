@@ -2,19 +2,63 @@
   <div class="section-shell">
     <p class="eyebrow">Who we serve</p>
     <h1>Two environments. One operating standard.</h1>
-    <p class="lead">Whether you run a business where throughput and continuity matter, or a school where device ecosystems and lifecycle planning matter—we diagnose and build to one standard.</p>
+    <p class="lead">Whether you run a business where throughput and continuity matter, or a school where device ecosystems and lifecycle planning matter — we diagnose and build to one standard.</p>
   </div>
 </section>
 
 <section class="industries-cards section-shell">
   <a [routerLink]="['/industries/businesses']" class="industry-card glass-surface">
+    <div class="industry-icon">
+      <mat-icon>store</mat-icon>
+    </div>
     <h2>Businesses</h2>
     <p>Restaurants, franchises, local multi-site operators. Revenue workflows, uptime, network stability, vendor clarity.</p>
+    <ul class="industry-points">
+      <li>POS systems and payment network reliability</li>
+      <li>Multi-location Wi-Fi and device consistency</li>
+      <li>Vendor coordination and hardware lifecycle</li>
+      <li>Same-day response when it matters most</li>
+    </ul>
     <span class="link-text">View business approach <mat-icon>arrow_forward</mat-icon></span>
   </a>
+
   <a [routerLink]="['/industries/schools']" class="industry-card glass-surface">
+    <div class="industry-icon">
+      <mat-icon>school</mat-icon>
+    </div>
     <h2>Schools & Institutions</h2>
     <p>Device ecosystems, infrastructure planning, identity and access consistency, long-term reliability.</p>
+    <ul class="industry-points">
+      <li>E-Rate certified — eligible for federal funding</li>
+      <li>Chromebook, iPad, and Windows fleet management</li>
+      <li>Secure network segmentation for students and staff</li>
+      <li>Lifecycle planning across budget cycles</li>
+    </ul>
     <span class="link-text">View school approach <mat-icon>arrow_forward</mat-icon></span>
   </a>
+
+  <a [routerLink]="['/contact']" class="industry-card glass-surface">
+    <div class="industry-icon">
+      <mat-icon>bolt</mat-icon>
+    </div>
+    <h2>Startups & Creative Teams</h2>
+    <p>Small teams that move fast and don't want to babysit infrastructure. We make sure your stack scales without turning into a science project.</p>
+    <ul class="industry-points">
+      <li>Cloud workspace setup and administration</li>
+      <li>Fast hardware sourcing at discounted rates</li>
+      <li>On-call support without a full-time IT hire</li>
+      <li>Documentation so knowledge doesn't leave with people</li>
+    </ul>
+    <span class="link-text">Talk through your setup <mat-icon>arrow_forward</mat-icon></span>
+  </a>
+</section>
+
+<section class="industries-cta section">
+  <div class="section-shell industries-cta-inner">
+    <div>
+      <h2>Not sure which fits you?</h2>
+      <p>Most of our clients didn't fit a neat category either. A 20-minute call is the fastest way to figure out what you actually need.</p>
+    </div>
+    <a class="glass-button titanium" routerLink="/book">Book the 20-Minute Call</a>
+  </div>
 </section>

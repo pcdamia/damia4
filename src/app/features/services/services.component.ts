@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 interface Service {
   id: string;
@@ -9,6 +10,7 @@ interface Service {
   description: string;
   icon: string;
   features: string[];
+  cta?: string;
 }
 
 interface ProcessStep {
@@ -20,7 +22,7 @@ interface ProcessStep {
 @Component({
   standalone: true,
   selector: 'app-services',
-  imports: [CommonModule, MatIconModule, RouterModule],
+  imports: [CommonModule, MatIconModule, RouterModule, FormsModule],
   templateUrl: './services.component.html',
   styleUrls: ['./services.component.scss']
 })
@@ -54,6 +56,17 @@ export class ServicesComponent {
       icon: 'admin_panel_settings',
       features: ['Google Workspace admin', 'Windows Entra management', 'Document structuring', 'Drive organization', 'License management']
     },
+    {
+      id: 'procurement',
+      title: 'Hardware & Software Procurement',
+      description: 'We source laptops, networking gear, peripherals, and software licenses at discounted rates — matched to your environment and budget.',
+      icon: 'inventory_2',
+      features: ['Laptops & workstations', 'Networking equipment', 'Peripherals & accessories', 'Software licensing', 'Lifecycle planning', 'Vendor management'],
+      cta: 'Get a Quote'
+    }
+  ];
+
+  readonly specialtyServices: Service[] = [
     {
       id: 'gaming',
       title: 'Gaming & Entertainment',
@@ -92,4 +105,28 @@ export class ServicesComponent {
       description: 'Ongoing maintenance and support to ensure your systems run smoothly and efficiently.'
     }
   ];
+
+  // "Build Your Setup" quote form state
+  quoteNeeds: string[] = [];
+  quoteSize = '';
+  quoteBudget = '';
+  quoteNotes = '';
+  quoteSubmitted = false;
+
+  toggleNeed(need: string): void {
+    const idx = this.quoteNeeds.indexOf(need);
+    if (idx >= 0) {
+      this.quoteNeeds.splice(idx, 1);
+    } else {
+      this.quoteNeeds.push(need);
+    }
+  }
+
+  hasNeed(need: string): boolean {
+    return this.quoteNeeds.includes(need);
+  }
+
+  submitQuote(): void {
+    this.quoteSubmitted = true;
+  }
 }

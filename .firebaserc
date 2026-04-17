@@ -1,5 +1,13 @@
 {
   "projects": {
     "default": "damia-ca7bc"
+  },
+  "targets": {},
+  "etags": {
+    "damia-ca7bc": {
+      "extensionInstances": {
+        "firestore-send-email": "4fefd56494853fca3340421440013f0ed81d9af59f7239496941568858b6e737"
+      }
+    }
   }
 }

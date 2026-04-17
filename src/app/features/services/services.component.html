@@ -2,39 +2,36 @@
 <section class="services-hero">
   <div class="section-shell">
     <div class="hero-content">
-      <p class="eyebrow">Our Services</p>
-      <h1>Comprehensive IT Solutions for Your Organization</h1>
+      <p class="eyebrow">Capabilities</p>
+      <h1>What we handle so you don't have to.</h1>
       <p class="lead">
-        From smart installations to custom development, we provide end-to-end technology solutions 
-        that empower your organization to thrive in the digital age.
+        From keeping your network stable to sourcing the right hardware at the right price — we cover the operational side of technology so your team can stay focused.
       </p>
     </div>
   </div>
 </section>
 
-<!-- Services Grid -->
+<!-- Main Services Grid -->
 <section class="services-grid-section">
   <div class="section-shell">
     <div class="services-grid">
       @for (service of services; track service.id) {
-        <div class="service-container">
-          <div class="service-icon">
+        <div class="service-card glass-surface">
+          <div class="service-card-icon">
             <mat-icon>{{ service.icon }}</mat-icon>
           </div>
-          <div class="service-card">
-            <h3>{{ service.title }}</h3>
-            <p class="service-description">{{ service.description }}</p>
-            <ul class="service-features">
-              @for (feature of service.features; track feature) {
-                <li>{{ feature }}</li>
-              }
-            </ul>
-            <div class="service-actions">
-              <a class="glass-button" routerLink="/book">
-                <mat-icon>event</mat-icon>
-                Book a call
-              </a>
-            </div>
+          <h3>{{ service.title }}</h3>
+          <p class="service-description">{{ service.description }}</p>
+          <ul class="service-features">
+            @for (feature of service.features; track feature) {
+              <li>{{ feature }}</li>
+            }
+          </ul>
+          <div class="service-actions">
+            <a class="glass-button" routerLink="/book">
+              <mat-icon>{{ service.cta ? 'request_quote' : 'event' }}</mat-icon>
+              {{ service.cta ?? 'Book a call' }}
+            </a>
           </div>
         </div>
       }
@@ -42,22 +39,104 @@
   </div>
 </section>
 
-<!-- Process Section -->
-<section class="process-section">
+<!-- Build Your Setup — Quote Form -->
+<section class="quote-section">
+  <div class="section-shell">
+    <div class="quote-card glass-surface">
+      @if (!quoteSubmitted) {
+        <div class="quote-header">
+          <p class="eyebrow">Get a quote</p>
+          <h2>Build your setup</h2>
+          <p class="quote-intro">Tell us what you need and we'll come back with a clear picture and realistic pricing — no sales pitch.</p>
+        </div>
+
+        <form class="quote-form" (ngSubmit)="submitQuote()">
+          <fieldset class="form-group">
+            <legend>What do you need?</legend>
+            <div class="checkbox-grid">
+              @for (need of ['Hardware', 'Software', 'Managed IT Support', 'Not sure yet']; track need) {
+                <label class="check-option" [class.selected]="hasNeed(need)">
+                  <input type="checkbox" [checked]="hasNeed(need)" (change)="toggleNeed(need)" />
+                  {{ need }}
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>Company size?</legend>
+            <div class="radio-grid">
+              @for (size of ['1–10', '11–50', '51–200', '200+']; track size) {
+                <label class="check-option" [class.selected]="quoteSize === size">
+                  <input type="radio" name="size" [value]="size" [(ngModel)]="quoteSize" />
+                  {{ size }}
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>Budget range?</legend>
+            <div class="radio-grid">
+              @for (budget of ['Under $5K', '$5K–$20K', '$20K+', 'Let\'s talk']; track budget) {
+                <label class="check-option" [class.selected]="quoteBudget === budget">
+                  <input type="radio" name="budget" [value]="budget" [(ngModel)]="quoteBudget" />
+                  {{ budget }}
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="quoteNotes">Anything else we should know?</label>
+            <textarea
+              id="quoteNotes"
+              [(ngModel)]="quoteNotes"
+              name="quoteNotes"
+              rows="3"
+              placeholder="Describe your environment, timeline, or any specific challenges..."
+            ></textarea>
+          </div>
+
+          <a class="glass-button titanium quote-submit" routerLink="/book" [queryParams]="{needs: quoteNeeds.join(','), size: quoteSize, budget: quoteBudget}">
+            <mat-icon>send</mat-icon>
+            Request a Quote
+          </a>
+        </form>
+      } @else {
+        <div class="quote-success">
+          <mat-icon>check_circle</mat-icon>
+          <h3>We've got your setup.</h3>
+          <p>We'll be in touch within 1 business day. In the meantime, feel free to book the 20-minute call to talk it through live.</p>
+          <a class="glass-button titanium" routerLink="/book">Book the 20-Minute Call</a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Specialty Projects (lower priority services) -->
+<section class="specialty-section">
   <div class="section-shell">
     <div class="section-heading">
-      <p class="eyebrow">Our Process</p>
-      <h2>How We Deliver Excellence</h2>
-      <p class="intro">
-        Our proven methodology ensures every project is delivered on time, within budget, and exceeds expectations.
-      </p>
+      <p class="eyebrow">Specialty Projects</p>
+      <h2>A few other things we do.</h2>
+      <p class="intro">These aren't our core focus, but we handle them well for clients who need them.</p>
     </div>
-    <div class="process-steps">
-      @for (step of processSteps; track step.id) {
-        <div class="process-step glass-surface">
-          <div class="step-number">{{ step.id }}</div>
-          <h3>{{ step.title }}</h3>
-          <p>{{ step.description }}</p>
+    <div class="specialty-grid">
+      @for (service of specialtyServices; track service.id) {
+        <div class="specialty-card glass-surface">
+          <div class="specialty-icon">
+            <mat-icon>{{ service.icon }}</mat-icon>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <ul class="specialty-features">
+            @for (feature of service.features; track feature) {
+              <li>{{ feature }}</li>
+            }
+          </ul>
+          <a class="glass-button" routerLink="/book">Book a call</a>
         </div>
       }
     </div>
@@ -69,19 +148,18 @@
   <div class="section-shell">
     <div class="cta-card glass-surface">
       <div class="cta-content">
-        <h2>Ready to Transform Your IT Infrastructure?</h2>
+        <h2>Not sure what you need?</h2>
         <p>
-          Let's discuss how Damia Technologies can help your organization achieve its technology goals 
-          with our comprehensive IT solutions.
+          Start with a 20-minute call. We'll talk through what's going on and figure out the right approach together — no commitment required.
         </p>
         <div class="cta-actions">
-          <a class="glass-button titanium" routerLink="/contact">
+          <a class="glass-button titanium" routerLink="/book">
             <mat-icon>schedule</mat-icon>
-            Schedule Consultation
+            Book the 20-Minute Call
           </a>
-          <a class="glass-button" href="tel:+18880000000">
+          <a class="glass-button" href="tel:+19292244099">
             <mat-icon>phone</mat-icon>
-            Call Now
+            (929) 224-4099
           </a>
         </div>
       </div>

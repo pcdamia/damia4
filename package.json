@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && cp dist/damia4/browser/index.html dist/damia4/browser/404.html",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "deploy": "npm run build && firebase deploy",

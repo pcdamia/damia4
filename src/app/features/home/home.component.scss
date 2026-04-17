@@ -706,6 +706,54 @@
   }
 }
 
+// Testimonials
+.testimonials {
+  background: var(--surface);
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.testimonial {
+  padding: 1.75rem;
+  margin: 0;
+
+  p {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 1rem;
+
+    &::before {
+      content: '\201C';
+      color: var(--accent);
+      font-size: 1.25rem;
+      line-height: 0;
+      vertical-align: -0.3em;
+      margin-right: 0.1em;
+    }
+
+    &::after {
+      content: '\201D';
+      color: var(--accent);
+      font-size: 1.25rem;
+      line-height: 0;
+      vertical-align: -0.3em;
+      margin-left: 0.1em;
+    }
+  }
+
+  footer {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    font-style: normal;
+  }
+}
+
 // Dark mode: cards use dark surfaces to match theme
 @media (prefers-color-scheme: dark) {
   .hero-card {

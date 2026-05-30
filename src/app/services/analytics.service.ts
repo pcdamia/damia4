@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { analyticsConfig } from '../../environments/analytics.config';
 
 export interface AnalyticsData {
@@ -28,12 +29,16 @@ export class AnalyticsService {
   private isLoaded = signal(false);
   private analyticsData = signal<AnalyticsData | null>(null);
   private isLoading = signal(false);
+  private platformId = inject(PLATFORM_ID);
 
   constructor() {
-    this.loadGoogleAnalytics();
+    if (isPlatformBrowser(this.platformId)) {
+      this.loadGoogleAnalytics();
+    }
   }
 
   private async loadGoogleAnalytics() {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
       // Load Google Identity Services (GIS) script
       const gisScript = document.createElement('script');
@@ -59,6 +64,7 @@ export class AnalyticsService {
   }
 
   private initializeGoogleIdentityServices() {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
       if (!window.google) {
         console.error('Google Identity Services not loaded');
@@ -88,6 +94,7 @@ export class AnalyticsService {
   }
 
   private async initializeGapiClient() {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
       if (!this.gapi) {
         console.error('gapi is not available');
@@ -113,6 +120,7 @@ export class AnalyticsService {
   }
 
   private async requestAccessToken(): Promise<boolean> {
+    if (!isPlatformBrowser(this.platformId)) return false;
     return new Promise((resolve) => {
       if (this.accessToken) {
         resolve(true);
@@ -156,6 +164,7 @@ export class AnalyticsService {
   }
 
   async fetchAnalyticsData(propertyId: string = analyticsConfig.propertyId, forceAuth: boolean = false): Promise<AnalyticsData | null> {
+    if (!isPlatformBrowser(this.platformId)) return null;
     this.isLoading.set(true);
 
     try {
@@ -228,6 +237,7 @@ export class AnalyticsService {
 
   // Real Google Analytics API implementation using GIS
   private async fetchRealAnalyticsData(propertyId: string): Promise<AnalyticsData | null> {
+    if (!isPlatformBrowser(this.platformId)) return null;
     try {
       if (!this.accessToken) {
         console.error('No access token available');

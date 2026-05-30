@@ -1,0 +1,32 @@
+<section class="hero wrap">
+  <span class="eyebrow">// Core Projects · quote only</span>
+  <h1>Transform a <span class="metal-text">system</span>.</h1>
+  <p class="lead">Scoped engagements for upgrades, net-new builds, and full modernizations. Every project is quoted to fit — no fixed tiers.</p>
+</section>
+
+<section class="wrap">
+  <div class="pgrid">
+    @for (p of projects; track p.id) {
+      <div class="proj">
+        <div class="tname">{{ p.name }}</div>
+        <p class="proj-lead">{{ p.lead }}</p>
+
+        <div class="plabel">What it looks like</div>
+        <ol class="phases">
+          @for (ph of p.phases; track ph.title) {
+            <li>{{ ph.title }}</li>
+          }
+        </ol>
+
+        <div class="plabel">You get</div>
+        <ul class="deliv">
+          @for (d of p.deliverables; track d) {
+            <li>{{ d }}</li>
+          }
+        </ul>
+
+        <app-damia-button href="/contact">Get a quote</app-damia-button>
+      </div>
+    }
+  </div>
+</section>

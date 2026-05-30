@@ -15,7 +15,7 @@ export const environment = {
   analytics: {
     apiKey: 'AIzaSyDKxkfszxxEMuZzX7-BFRqU5Xn5pt7h0w4',
     clientId: '790723569772-biqhlhh94shkbabllmkfsdqcrvrl1pnf.apps.googleusercontent.com',
-    measurementId: 'G-0CC1GJ4JJ7',
+    measurementId: 'G-NQ3ZTJ17RD',
     propertyId: '508442374'
   }
 };

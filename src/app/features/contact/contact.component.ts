@@ -1,4 +1,5 @@
-import { Component, signal, OnInit, OnDestroy } from '@angular/core';
+import { Component, signal, OnInit, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -7,9 +8,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBarModule, MatSnackBar } from '@angular/material/snack-bar';
 import { RouterModule } from '@angular/router';
-import { initializeApp } from 'firebase/app';
+import { initializeApp, getApp, getApps } from 'firebase/app';
 import { getFirestore, collection, addDoc } from 'firebase/firestore';
 import { firebaseConfig } from '../../../environments/firebase.config';
+import { GaTrackingService } from '../../services/ga-tracking.service';
 
 @Component({
   standalone: true,
@@ -26,10 +28,12 @@ export class ContactComponent implements OnInit, OnDestroy {
   private firestore: any;
   private correctAnswer = 5; // 2 + 3 = 5
   readonly form: any;
+  private platformId = inject(PLATFORM_ID);
 
   constructor(
     private readonly fb: FormBuilder,
-    private readonly snackBar: MatSnackBar
+    private readonly snackBar: MatSnackBar,
+    private readonly ga: GaTrackingService
   ) {
     this.form = this.fb.group({
       name: ['', [Validators.required]],
@@ -39,9 +43,12 @@ export class ContactComponent implements OnInit, OnDestroy {
       phone: [''],
       message: ['', [Validators.required, Validators.minLength(20)]]
     });
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    this.firestore = getFirestore(app);
+    
+    if (isPlatformBrowser(this.platformId)) {
+      // Initialize Firebase safely
+      const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+      this.firestore = getFirestore(app);
+    }
   }
 
   ngOnInit() {
@@ -122,6 +129,8 @@ export class ContactComponent implements OnInit, OnDestroy {
       // Save to contacts collection
       const contactsRef = collection(this.firestore, 'contacts');
       await addDoc(contactsRef, contactData);
+
+      this.ga.trackEvent('generate_lead', 'engagement', 'contact_form');
 
       this.submitSuccess.set(true);
       this.form.reset();

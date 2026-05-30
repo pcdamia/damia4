@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
+import { DamiaButtonComponent } from '../../shared/components/damia-button/damia-button.component';
 
 interface DiagnosticCard {
   title: string;
@@ -33,7 +34,7 @@ interface FeaturedInsight {
 @Component({
   standalone: true,
   selector: 'app-home',
-  imports: [CommonModule, RouterModule, MatButtonModule, MatIconModule],
+  imports: [CommonModule, RouterModule, MatButtonModule, MatIconModule, DamiaButtonComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
@@ -71,8 +72,22 @@ export class HomeComponent {
   ];
 
   readonly caseStudies: CaseStudy[] = [
-    { context: 'Single-site restaurant with recurring POS outages during peak hours', findings: 'Network segmentation + vendor handoff gap', change: 'Stabilized transaction flow + monitoring', outcome: 'Reduced outages; improved response time', timeframe: '3 weeks', scope: 'Network + workflow integration' },
-    { context: 'Multi-site school district with device and access inconsistency', findings: 'Mixed provisioning and no single ownership', change: 'Standardized imaging and documented handoffs', outcome: 'Fewer "who supports this?" incidents', timeframe: '6 weeks', scope: 'Device lifecycle + documentation' }
+    { 
+      context: 'Multi-site Brooklyn School Rollout', 
+      findings: 'Outdated projector/whiteboard setups were hindering instruction and causing support churn.', 
+      change: 'Deployed modern digital touch boards across all classrooms; financed cost over several fiscal years.', 
+      outcome: 'Maximized budget impact while securing steep hardware discounts and improving teacher engagement.', 
+      timeframe: 'Multi-year', 
+      scope: 'Procurement + Deployment + Financing' 
+    },
+    { 
+      context: 'Secure Infrastructure & Surveillance', 
+      findings: 'Client needed reliable remote interaction and locally controlled security data.', 
+      change: 'Installed personal servers for security systems, integrated cameras, and configured cloud NVR.', 
+      outcome: 'Full remote visibility with high-performance local storage and zero monthly data-leak risk.', 
+      timeframe: '4 weeks', 
+      scope: 'Infrastructure + Security + Cloud NVR' 
+    }
   ];
 
   readonly credibility: string[] = [

@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { SeoService } from '../../services/seo.service';
 
 interface DiagnosticCard {
   title: string;
@@ -27,7 +28,21 @@ interface FaqItem {
   templateUrl: './approach.component.html',
   styleUrls: ['./approach.component.scss']
 })
-export class ApproachComponent {
+export class ApproachComponent implements OnInit {
+  private readonly seo = inject(SeoService);
+
+  ngOnInit(): void {
+    this.seo.setStructuredData({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: this.faq.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    });
+  }
+
   readonly diagnosticProblems: DiagnosticCard[] = [
     { title: 'System ownership gaps', description: 'Who owns what, what\'s undocumented, and what breaks when one vendor changes something.', icon: 'account_tree' },
     { title: 'Workflow bottlenecks', description: 'Where the tech creates manual steps, delays, or reporting blind spots.', icon: 'hourglass_empty' },

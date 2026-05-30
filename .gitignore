@@ -52,3 +52,6 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Internal design handoff / mockups (kept local, not deployed)
+/public/assets/mockups/

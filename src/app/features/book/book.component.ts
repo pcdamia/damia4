@@ -1,14 +1,16 @@
-import { Component, signal, computed, OnInit, inject } from '@angular/core';
+import { Component, signal, computed, OnInit, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBarModule, MatSnackBar } from '@angular/material/snack-bar';
-import { getApp } from 'firebase/app';
+import { initializeApp, getApp, getApps } from 'firebase/app';
 import { getFirestore, collection, addDoc } from 'firebase/firestore';
 import { firebaseConfig } from '../../../environments/firebase.config';
 import { environment } from '../../../environments/environment';
 import { BookingService, type TimeSlot } from './booking.service';
+import { GaTrackingService } from '../../services/ga-tracking.service';
 
 declare global {
   interface Window {
@@ -46,6 +48,8 @@ export class BookComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly snackBar = inject(MatSnackBar);
   private readonly booking = inject(BookingService);
+  private readonly ga = inject(GaTrackingService);
+  private readonly platformId = inject(PLATFORM_ID);
   private recaptchaLoadPromise: Promise<void> | null = null;
 
   readonly next14Days = computed(() => {
@@ -59,7 +63,12 @@ export class BookComponent implements OnInit {
     return days;
   });
 
-  readonly userTz = computed(() => Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York');
+  readonly userTz = computed(() => {
+    if (isPlatformBrowser(this.platformId)) {
+      return Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York';
+    }
+    return 'America/New_York';
+  });
 
   /** Format YYYY-MM-DD for display (e.g. "Mon 3/2") */
   formatDay(day: string): string {
@@ -87,6 +96,7 @@ export class BookComponent implements OnInit {
   }
 
   private async loadRecaptcha(siteKey: string): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) return;
     if (this.recaptchaLoadPromise) {
       return this.recaptchaLoadPromise;
     }
@@ -111,6 +121,7 @@ export class BookComponent implements OnInit {
   }
 
   private async executeRecaptcha(action: string): Promise<string | null> {
+    if (!isPlatformBrowser(this.platformId)) return null;
     const siteKey = this.recaptchaSiteKey();
     if (!siteKey) {
       return null;
@@ -206,6 +217,7 @@ export class BookComponent implements OnInit {
   }
 
   async submitSlotBooking(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) return;
     const slot = this.selectedSlot();
     const name = this.form.get('name')?.value?.trim();
     const email = this.form.get('email')?.value?.trim();
@@ -237,6 +249,7 @@ export class BookComponent implements OnInit {
         industry: this.form.get('industry')?.value?.trim() || undefined,
         recaptchaToken,
       });
+      this.ga.trackEvent('generate_lead', 'engagement', 'book_slot');
       this.bookingResult.set({ bookingId: result.bookingId, googleEventId: result.googleEventId });
       this.submitted.set(true);
       this.step.set('confirm');
@@ -249,6 +262,7 @@ export class BookComponent implements OnInit {
   }
 
   async submit(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) return;
     if (this.useSlotFlow() && this.selectedSlot()) {
       await this.submitSlotBooking();
       return;
@@ -259,13 +273,14 @@ export class BookComponent implements OnInit {
     }
     this.isSubmitting.set(true);
     try {
-      const app = getApp();
+      const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
       const firestore = getFirestore(app);
       await addDoc(collection(firestore, 'book_requests'), {
         ...this.form.value,
         submittedAt: new Date(),
         status: 'new'
       });
+      this.ga.trackEvent('generate_lead', 'engagement', 'book_request');
       this.submitted.set(true);
       this.form.reset();
     } catch (err) {

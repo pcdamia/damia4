@@ -1,155 +1,96 @@
-<!-- Hero: professional, two-column layout -->
-<section class="hero hero--dark">
-  <div class="section-shell hero-layout">
-    <div class="hero-text">
-      <p class="eyebrow">We run your IT. We source your tech.</p>
-      <h1>
-        Professional IT support<br />
-        for teams without an IT department.
-      </h1>
-      <p class="lead">
-        Damia stabilizes your network, devices, and cloud tools so small businesses, schools, and local teams can focus
-        on their work instead of troubleshooting.
-      </p>
-
-      <ul class="hero-points">
-        <li>Designed for small businesses, schools, and local teams</li>
-        <li>Clear ownership when something breaks</li>
-        <li>Structured review before long‑term commitments</li>
-        <li>Hardware and software sourced at discounted rates — no overpaying</li>
-      </ul>
-
-      <p class="hero-meta">
-        NYC‑based · Friendly, senior-level support · Response within 1 business day
-      </p>
-    </div>
-
-    <aside class="hero-card hero-card--schedule glass-surface">
-      <h2>Schedule a 20‑minute call</h2>
-      <p class="hero-card-sub">
-        See if we’re a fit in one focused conversation. No pressure, no jargon.
-      </p>
-      <a routerLink="/book" class="glass-button hero-card-cta titanium">
-        Book a time
-      </a>
-      <p class="hero-card-meta">
-        Prefer email? <a href="mailto:contact@damiatech.com">contact@damiatech.com</a>
-      </p>
-    </aside>
+<!-- Homepage Sections based on DAMIA_BUILD_SPEC.md Part C1 -->
+<section class="hero wrap">
+  <span class="eyebrow">// Managed IT · Procurement · NYC</span>
+  <h1>The <span class="metal-text">infrastructure</span> beneath your operation.</h1>
+  <p class="lead">Senior-level IT for the schools and businesses that can't afford downtime.
+     We design it, deploy it, and stand behind it — with a response within one business day.</p>
+  <div class="cta-row">
+    <app-damia-button href="/marketplace">Explore the Marketplace</app-damia-button>
+    <app-damia-button href="/book">Book a fit call</app-damia-button>
   </div>
 </section>
 
-<!-- Light-weight “who we work with” -->
-<section class="section audiences">
-  <div class="section-shell">
-    <h2>Built for real‑world teams, not IT departments.</h2>
-    <div class="audience-grid">
-      <article class="audience-card glass-surface">
-        <h3>Small & local businesses</h3>
-        <p>Restaurants, studios, offices, and shops that can’t afford “down for the day.”</p>
-        <p class="tagline">We keep Wi‑Fi, POS, and back‑office tools talking to each other.</p>
-        <a routerLink="/industries/businesses" class="text-link">See how we support operators</a>
-      </article>
-      <article class="audience-card glass-surface">
-        <h3>Schools & programs</h3>
-        <p>Device‑heavy environments that need consistent access, safety, and planning.</p>
-        <p class="tagline">We standardize devices, access, and networks across classrooms and campuses.</p>
-        <a routerLink="/industries/schools" class="text-link">See our work with schools</a>
-      </article>
-      <article class="audience-card glass-surface">
-        <h3>Startups & creative teams</h3>
-        <p>Small teams that move fast and don’t want to babysit infrastructure.</p>
-        <p class="tagline">We make sure your stack scales without turning into a science project.</p>
-        <a routerLink="/contact" class="text-link">Talk through your setup</a>
-      </article>
+<section class="trust wrap">
+  <div>
+    <b>20+ yrs</b>
+    <span>Enterprise · Healthcare · Education</span>
+  </div>
+  <div>
+    <b>1 day</b>
+    <span>Response Commitment</span>
+  </div>
+  <div>
+    <b>E-Rate</b>
+    <span>Certified for K-12</span>
+  </div>
+  <div>
+    <b>NYC</b>
+    <span>On-site · Brooklyn based</span>
+  </div>
+</section>
+
+<section class="marketplace-doors wrap" style="padding-top: 62px;">
+  <span class="eyebrow">// Three doors</span>
+  <h2 style="font-family: 'IBM Plex Sans'; font-size: 32px; font-weight: 600; margin: 12px 0 32px;">Packs equip you. Projects transform you.</h2>
+  
+  <div class="grid3">
+    <div class="card">
+      <span class="k">Audience Packs</span>
+      <h3>Equip a team</h3>
+      <p>Students, employees, and companies — each in three tiers, bundled to save.</p>
+      <a routerLink="/marketplace/audience" class="more">Choose a tier &rarr;</a>
+    </div>
+    
+    <div class="card">
+      <span class="k">Solution Packs</span>
+      <h3>Solve a problem</h3>
+      <p>Security, development, managed services.</p>
+      <a routerLink="/marketplace/solutions" class="more">See solutions &rarr;</a>
+    </div>
+
+    <div class="card">
+      <span class="k">Core Projects</span>
+      <h3>Transform a system</h3>
+      <p>Upgrade, implementation, overhaul.</p>
+      <a routerLink="/marketplace/projects" class="more">Get a quote &rarr;</a>
     </div>
   </div>
 </section>
 
-<!-- Simple “what we actually do” strip -->
-<section class="section essentials">
-  <div class="section-shell">
-    <h2>Three things we obsess over.</h2>
-    <div class="essentials-grid">
-      <div class="essential">
-        <h3>Stability</h3>
-        <p>Wi‑Fi, devices, and apps that just work—so your team can do their real job.</p>
-      </div>
-      <div class="essential">
-        <h3>Clarity</h3>
-        <p>One clear map of vendors, tools, and responsibilities. No more “who do we even call?”</p>
-      </div>
-      <div class="essential">
-        <h3>Future‑proofing</h3>
-        <p>Basic lifecycle planning so you’re not surprised by outages, renewals, or big upgrades.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Social proof -->
-<section class="section testimonials">
-  <div class="section-shell">
-    <h2>What clients say.</h2>
-    <div class="testimonial-grid">
-      <blockquote class="testimonial glass-surface">
-        <p>"Damia sorted out our network in one visit and we haven't had a dropout since. Exactly what we needed."</p>
-        <footer>— Restaurant owner, Brooklyn</footer>
-      </blockquote>
-      <blockquote class="testimonial glass-surface">
-        <p>"Finally someone who explains what's actually wrong instead of just selling us the most expensive fix."</p>
-        <footer>— School administrator, NYC</footer>
-      </blockquote>
-      <blockquote class="testimonial glass-surface">
-        <p>"We got our whole office set up — hardware, network, Google Workspace — without any headaches. Would recommend."</p>
-        <footer>— Startup founder, Manhattan</footer>
-      </blockquote>
-    </div>
-  </div>
-</section>
-
-<!-- Friendly 3‑step process -->
-<section class="section process">
-  <div class="section-shell">
-    <h2>How we get you there.</h2>
-    <ol class="process-steps">
-      <li class="process-step">
-        <span class="step-num">1</span>
-        <div>
-          <h3>20‑Minute Operational Clarity Call</h3>
-          <p>A quick conversation to understand your environment, what’s breaking, and what “good” would feel like.</p>
-        </div>
-      </li>
-      <li class="process-step">
-        <span class="step-num">2</span>
-        <div>
-          <h3>Operational Infrastructure Review (optional)</h3>
-          <p>A focused diagnostic that turns “we know it’s messy” into a simple picture and a short, prioritized plan.</p>
-        </div>
-      </li>
-      <li class="process-step">
-        <span class="step-num">3</span>
-        <div>
-          <h3>Projects & ongoing care</h3>
-          <p>We implement fixes in calm phases and offer ongoing monitoring and vendor coordination if it’s a fit.</p>
-        </div>
-      </li>
-    </ol>
-    <a class="glass-button process-cta" routerLink="/book">
-      Start with the 20‑Minute Call
-    </a>
-  </div>
-</section>
-
-<!-- Final CTA -->
-<section class="section final-cta">
-  <div class="section-shell final-cta-inner">
+<section class="services-grid wrap">
+  <span class="eyebrow">// What we do</span>
+  <h2 style="font-family: 'IBM Plex Sans'; font-size: 32px; font-weight: 600; margin: 12px 0 32px;">Services at a glance.</h2>
+  
+  <div class="svc">
     <div>
-      <h2>Let’s make your tech feel boring—in a good way.</h2>
-      <p>One short call. No pressure. Just a clearer picture of what’s really going on and what to do next.</p>
+      <span class="num">01</span>
+      <h4>Managed IT</h4>
+      <p>Proactive care and helpdesk support.</p>
     </div>
-    <a class="glass-button titanium" routerLink="/book">
-      Book my 20‑Minute Call
-    </a>
+    <div>
+      <span class="num">02</span>
+      <h4>Procurement</h4>
+      <p>Discounted hardware and licensing.</p>
+    </div>
+    <div>
+      <span class="num">03</span>
+      <h4>Network & Infrastructure</h4>
+      <p>Stable, fast, and scalable networks.</p>
+    </div>
+    <div>
+      <span class="num">04</span>
+      <h4>Security & Surveillance</h4>
+      <p>Camera systems and access control.</p>
+    </div>
+    <div>
+      <span class="num">05</span>
+      <h4>Development & AI</h4>
+      <p>Custom apps and intelligent agents.</p>
+    </div>
+    <div>
+      <span class="num">06</span>
+      <h4>Cloud Services</h4>
+      <p>Seamless workspace administration.</p>
+    </div>
   </div>
 </section>

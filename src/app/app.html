@@ -1,54 +1,23 @@
-<!-- Header: glass island (desktop) / menu button + overlay (mobile) -->
-<header class="header">
-  <div class="header-inner">
-    <!-- Desktop: floating glass island with logo + nav -->
-    <div class="nav-island">
-      <a class="logo" routerLink="/">
-        <div class="logo-mobile">
-          <img src="assets/logos/damia_tech_head_logo.png" alt="Damia Technologies" class="logo-img" />
-        </div>
-        <div class="logo-desktop">
-          <img src="assets/logos/damia_tech_logo.png" alt="Damia Technologies" class="logo-img" />
-        </div>
-      </a>
-      <nav class="nav-menu nav-menu-desktop">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
-        <a routerLink="/approach" routerLinkActive="active">Approach</a>
-        <a routerLink="/services" routerLinkActive="active">Capabilities</a>
-        <a routerLink="/industries" routerLinkActive="active">Industries</a>
-        <a routerLink="/insights" routerLinkActive="active">Insights</a>
-        <a routerLink="/about" routerLinkActive="active">About</a>
-        <a routerLink="/book" class="nav-cta-icon" aria-label="Book the 20-Minute Call">
-          <mat-icon>event</mat-icon>
-        </a>
-      </nav>
-    </div>
-    <!-- Mobile: logo + menu button (nav hidden until opened) -->
-    <div class="nav-mobile-bar">
-      <a class="logo" routerLink="/">
-        <img src="assets/logos/damia_tech_head_logo.png" alt="Damia Technologies" class="logo-img" />
-      </a>
-      <button class="mobile-menu-toggle" type="button" (click)="toggleMobileMenu()" [attr.aria-expanded]="mobileMenuOpen()" aria-label="Open menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+<header>
+  <div class="wrap nav">
+    <a class="brand" routerLink="/">
+      <span class="shield">
+        <img class="s-gold" src="assets/logos/v3/damia_logo_3_gold.png" width="42" height="48" alt="Damia">
+        <img class="s-plat" src="assets/logos/v3/damia_logo_3_platinum.png" width="42" height="48" alt="" aria-hidden="true">
+      </span>
+      <span class="wordmark metal-text">DAMIA<small>SERVICES</small></span>
+    </a>
+    <nav class="nav-links">
+      <a routerLink="/approach">Approach</a>
+      <a routerLink="/services">Capabilities</a>
+      <a routerLink="/marketplace">Equip</a>
+      <a routerLink="/industries">Industries</a>
+    </nav>
+    <div class="toggle" role="switch" tabindex="0"
+         (click)="theme.toggle()" (keydown.enter)="theme.toggle()" (keydown.space)="theme.toggle()">
+      <span class="coin"></span>
     </div>
   </div>
-  <!-- Mobile menu overlay (glass) -->
-  <div class="nav-menu-overlay" [class.active]="mobileMenuOpen()" (click)="toggleMobileMenu()" aria-hidden="true"></div>
-  <nav class="nav-menu nav-menu-mobile" [class.active]="mobileMenuOpen()" aria-label="Main">
-    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMobileMenu()">Home</a>
-    <a routerLink="/approach" routerLinkActive="active" (click)="closeMobileMenu()">Approach</a>
-    <a routerLink="/services" routerLinkActive="active" (click)="closeMobileMenu()">Capabilities</a>
-    <a routerLink="/industries" routerLinkActive="active" (click)="closeMobileMenu()">Industries</a>
-    <a routerLink="/insights" routerLinkActive="active" (click)="closeMobileMenu()">Insights</a>
-    <a routerLink="/about" routerLinkActive="active" (click)="closeMobileMenu()">About</a>
-    <a routerLink="/book" class="nav-cta-icon" (click)="closeMobileMenu()">
-      <mat-icon>event</mat-icon>
-      Book the 20-Minute Call
-    </a>
-  </nav>
 </header>
 
 <!-- Main Content -->
@@ -68,7 +37,10 @@
     <div class="footer-content">
       <div class="footer-section">
         <div class="footer-logo">
-          <img src="assets/logos/damia_tech_worded_logo.png" alt="Damia Technologies" class="footer-logo-img" />
+          <span class="shield">
+            <img class="s-gold" src="assets/logos/v3/damia_logo_3_gold.png" width="42" height="48" alt="Damia Technologies">
+            <img class="s-plat" src="assets/logos/v3/damia_logo_3_platinum.png" width="42" height="48" alt="" aria-hidden="true">
+          </span>
         </div>
         <p>Damia Technologies designs, deploys, and manages operational technology infrastructure for organizations that depend on efficiency and continuity. NYC-based.</p>
         <div class="footer-badges">
@@ -80,6 +52,8 @@
       <div class="footer-section">
         <h4>Links</h4>
         <ul>
+          <li><a routerLink="/about">About Us</a></li>
+          <li><a routerLink="/marketplace">Equip (Solution Packs)</a></li>
           <li><a routerLink="/insights">Insights</a></li>
           <li><a routerLink="/privacy">Privacy Policy</a></li>
           <li><a routerLink="/terms">Terms of Service</a></li>
@@ -91,17 +65,17 @@
         <h4>Connect</h4>
         <div class="social-links">
           <a href="https://linkedin.com/company/damia-technologies" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <mat-icon>linkedin</mat-icon>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
           </a>
-          <a href="mailto:contact@damiatech.com" aria-label="Email">
+          <a [href]="'mailto:' + contact.email" aria-label="Email">
             <mat-icon>email</mat-icon>
           </a>
-          <a href="tel:+19292244099" aria-label="Phone">
+          <a [href]="'tel:' + contact.phoneE164" aria-label="Phone">
             <mat-icon>phone</mat-icon>
           </a>
         </div>
-        <p class="footer-contact-line"><a href="tel:+19292244099">(929) 224-4099</a></p>
-        <p class="footer-contact-line"><a href="mailto:contact@damiatech.com">contact@damiatech.com</a></p>
+        <p class="footer-contact-line"><a [href]="'tel:' + contact.phoneE164">{{ contact.phoneDisplay }}</a></p>
+        <p class="footer-contact-line"><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></p>
       </div>
     </div>
 
@@ -114,3 +88,4 @@
     </div>
   </div>
 </footer>
+

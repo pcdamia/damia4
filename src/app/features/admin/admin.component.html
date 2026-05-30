@@ -565,6 +565,41 @@
       </mat-card-content>
     </mat-card>
 
+    <!-- Marketplace Quotes Card -->
+    <mat-card class="dashboard-card marketplace-quotes-card" cdkDrag>
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>list_alt</mat-icon>
+          Project Scopes
+        </mat-card-title>
+        <mat-card-subtitle>{{quotesDataSource.length}} quote requests</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="entries-list">
+          <div *ngFor="let quote of quotesDataSource.slice(0, 5)" class="entry-item">
+            <div class="entry-info">
+              <span class="entry-name">{{quote.name}}</span>
+              <span class="entry-org">{{quote.organisation}}</span>
+            </div>
+            <div class="entry-meta">
+              <span class="entry-date">{{quote.submittedAt | date:'shortDate'}}</span>
+              <mat-chip color="primary" class="status-chip">{{quote.status | titlecase}}</mat-chip>
+            </div>
+          </div>
+          <div *ngIf="quotesDataSource.length === 0" class="no-entries">
+            <mat-icon>list_alt</mat-icon>
+            <span>No quote requests yet</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button mat-button color="primary" (click)="viewMarketplaceQuotes()" matTooltip="View All Project Scopes">
+            <mat-icon>visibility</mat-icon>
+            <span class="button-text">View All</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
     <!-- Settings Card -->
     <mat-card class="dashboard-card admin-settings-card" cdkDrag>
       <mat-card-header>
@@ -780,17 +815,85 @@
         <p>No companies in database yet</p>
       </div>
     </mat-card>
+
+    <!-- Marketplace Quotes Table -->
+    <mat-card class="table-card">
+      <mat-card-header>
+        <mat-card-title>Project Scope Requests ({{quotesDataSource.length}})</mat-card-title>
+      </mat-card-header>
+      
+      <div class="table-container">
+        <table mat-table [dataSource]="quotesDataSource" class="quotes-table">
+          <!-- Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Name</th>
+            <td mat-cell *matCellDef="let quote">{{quote.name}}</td>
+          </ng-container>
+
+          <!-- Organisation Column -->
+          <ng-container matColumnDef="organisation">
+            <th mat-header-cell *matHeaderCellDef>Organisation</th>
+            <td mat-cell *matCellDef="let quote">{{quote.organisation}}</td>
+          </ng-container>
+
+          <!-- Items Column -->
+          <ng-container matColumnDef="items">
+            <th mat-header-cell *matHeaderCellDef>Selected Bundles</th>
+            <td mat-cell *matCellDef="let quote">
+              {{quote.items?.length}} bundles
+            </td>
+          </ng-container>
+
+          <!-- Submitted At Column -->
+          <ng-container matColumnDef="submittedAt">
+            <th mat-header-cell *matHeaderCellDef>Submitted</th>
+            <td mat-cell *matCellDef="let quote">{{quote.submittedAt | date:'short'}}</td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let quote">
+              <mat-chip color="primary">{{quote.status | titlecase}}</mat-chip>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let quote">
+              <div class="action-buttons">
+                <button mat-icon-button color="primary" (click)="selectQuote(quote); $event.stopPropagation()" title="View Details">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="quoteColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: quoteColumns;" 
+              class="quote-row" 
+              [class.selected]="selectedQuote()?.id === row.id"
+              (click)="selectQuote(row)"></tr>
+        </table>
+      </div>
+
+      <div *ngIf="quotesDataSource.length === 0" class="no-data">
+        <mat-icon>list_alt</mat-icon>
+        <p>No project scope requests yet</p>
+      </div>
+    </mat-card>
   </div>
 
   <!-- Message Details Section -->
-  <div *ngIf="isAuthenticated() && (selectedSubmission() || selectedCompany())" class="message-details">
+  <div *ngIf="isAuthenticated() && (selectedSubmission() || selectedCompany() || selectedQuote())" class="message-details">
     <mat-card class="selected-section">
       <mat-card-header>
         <mat-card-title>
           <mat-icon>message</mat-icon>
-          {{selectedSubmission() ? 'Message Details' : 'Company Details'}}
+          {{selectedSubmission() ? 'Message Details' : selectedQuote() ? 'Project Scope Details' : 'Company Details'}}
         </mat-card-title>
-        <mat-card-subtitle>{{formatDate(selectedSubmission()?.submittedAt || selectedCompany()?.addedAt || getCurrentDate())}}</mat-card-subtitle>
+        <mat-card-subtitle>{{formatDate(selectedSubmission()?.submittedAt || selectedQuote()?.submittedAt || selectedCompany()?.addedAt || getCurrentDate())}}</mat-card-subtitle>
       </mat-card-header>
       
       <mat-card-content *ngIf="selectedSubmission()">
@@ -819,6 +922,37 @@
           <button mat-raised-button color="warn" (click)="updateStatus(selectedSubmission()!.id, 'contacted')" *ngIf="selectedSubmission()?.status === 'new'">
             <mat-icon>mark_email_read</mat-icon>
             Mark as Contacted
+          </button>
+        </div>
+      </mat-card-content>
+
+      <mat-card-content *ngIf="selectedQuote()">
+        <div class="message-content">
+          <h4>From: {{selectedQuote()?.name}}</h4>
+          <p><strong>Organisation:</strong> {{selectedQuote()?.organisation}}</p>
+          <p><strong>Email:</strong> <a href="mailto:{{selectedQuote()?.email}}">{{selectedQuote()?.email}}</a></p>
+          <p *ngIf="selectedQuote()?.phone"><strong>Phone:</strong> {{selectedQuote()?.phone}}</p>
+          
+          <div class="quote-items-detail" style="margin: 1.5rem 0; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px;">
+            <h4 style="margin-bottom: 0.5rem; color: var(--tertiary);">Selected Bundles:</h4>
+            <ul style="list-style: none; padding: 0;">
+              <li *ngFor="let item of selectedQuote()?.items" style="margin-bottom: 0.25rem;">
+                <mat-icon style="font-size: 16px; width: 16px; height: 16px; vertical-align: middle; margin-right: 0.5rem;">check_circle</mat-icon>
+                {{item.itemName}} (Qty: {{item.quantity}})
+              </li>
+            </ul>
+          </div>
+
+          <div class="message-text">
+            <h4>Project Notes:</h4>
+            <p>{{selectedQuote()?.message || 'No additional notes provided.'}}</p>
+          </div>
+        </div>
+        
+        <div class="actions">
+          <button mat-raised-button color="primary" (click)="generateEmail({ name: selectedQuote()!.name, organisation: selectedQuote()!.organisation, email: selectedQuote()!.email, title: '', message: '', id: selectedQuote()!.id, submittedAt: selectedQuote()!.submittedAt, status: 'new' })">
+            <mat-icon>email</mat-icon>
+            Send Quote Follow-up
           </button>
         </div>
       </mat-card-content>

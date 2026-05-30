@@ -1,0 +1,44 @@
+<section class="hero wrap">
+  <span class="eyebrow">// Solution Packs</span>
+  <h1>Solve a <span class="metal-text">problem</span>.</h1>
+  <p class="lead">Depth-of-coverage tiers for security, development, and managed services. Attach to any audience. Pick what you're solving.</p>
+</section>
+
+<section class="wrap">
+  <div class="tabs" role="tablist" aria-label="Solution">
+    @for (m of members; track m.id) {
+      <button
+        class="tab"
+        role="tab"
+        [attr.aria-selected]="selectedId() === m.id"
+        (click)="select(m.id)"
+      >
+        {{ m.name }}
+      </button>
+    }
+  </div>
+
+  <h2 class="fam-heading">{{ active().name }}</h2>
+  <p class="lead fam-lead">{{ active().lead }}</p>
+
+  <div class="tier-grid">
+    @for (t of active().tiers; track t.id) {
+      <div class="tier" [class.pop]="t.isPopular">
+        @if (t.isPopular) {
+          <div class="badge badge--solid">Most popular</div>
+        }
+        <div class="tname">{{ t.name }}</div>
+        @if (!(t.isPopular && t.sub === 'Most popular')) {
+          <div class="tsub">{{ t.sub }}</div>
+        }
+        <div class="tprice"><b>{{ t.price }}</b></div>
+        <ul class="rows">
+          @for (r of t.rows; track r.cat) {
+            <li><span class="cat">{{ r.cat }}</span><span class="val">{{ r.val }}</span></li>
+          }
+        </ul>
+        <app-damia-button href="/contact">Get this pack</app-damia-button>
+      </div>
+    }
+  </div>
+</section>

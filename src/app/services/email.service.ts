@@ -71,7 +71,7 @@ NEXT STEPS:
 ===========
 • Our team will review your inquiry within 24 hours
 • We'll contact you at ${formData.email} or ${formData.phone || 'the phone number you provided'}
-• If urgent, you can call us directly at +1 929 224 4009
+• If urgent, you can call us directly at +1 929 224 4099
 
 ABOUT DAMIA TECHNOLOGIES:
 ========================
@@ -87,7 +87,7 @@ We're a Brooklyn-based IT company specializing in:
 CONTACT INFORMATION:
 ===================
 📧 Email: contact@damiatech.com
-📞 Phone: +1 929 224 4009
+📞 Phone: +1 929 224 4099
 📍 Address: 1205 Atlantic Ave 160299, Brooklyn, NY 11216
 🌐 Website: https://damiatech.com
 
@@ -98,7 +98,7 @@ The Damia Technologies Team
 
 ---
 This is an automated receipt. Please do not reply to this email.
-For immediate assistance, call us at +1 929 224 4009.
+For immediate assistance, call us at +1 929 224 4099.
     `.trim();
   }
 }

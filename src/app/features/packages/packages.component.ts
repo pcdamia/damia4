@@ -1,11 +1,12 @@
-import { Component, signal, OnInit } from '@angular/core';
+import { Component, signal, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { initializeApp } from 'firebase/app';
+import { initializeApp, getApp, getApps } from 'firebase/app';
 import { getFirestore, collection, addDoc } from 'firebase/firestore';
 import { firebaseConfig } from '../../../environments/firebase.config';
 
@@ -36,6 +37,7 @@ export class PackagesComponent implements OnInit {
   selectedPackages = signal<Set<string>>(new Set());
   isSubmitting = signal(false);
   private firestore: any;
+  private platformId = inject(PLATFORM_ID);
 
   readonly categories: PackageCategory[] = [
     {
@@ -299,9 +301,11 @@ export class PackagesComponent implements OnInit {
   }
 
   constructor(private snackBar: MatSnackBar) {
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    this.firestore = getFirestore(app);
+    if (isPlatformBrowser(this.platformId)) {
+      // Initialize Firebase safely
+      const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+      this.firestore = getFirestore(app);
+    }
   }
 
   ngOnInit(): void {
@@ -309,6 +313,7 @@ export class PackagesComponent implements OnInit {
   }
 
   async submitPackages(): Promise<void> {
+    if (!isPlatformBrowser(this.platformId)) return;
     const selected = this.selectedPackages();
     
     if (selected.size === 0) {
@@ -371,4 +376,3 @@ export class PackagesComponent implements OnInit {
     }
   }
 }
-

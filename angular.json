@@ -23,6 +23,10 @@
             ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "allowedCommonJsDependencies": [
+              "@grpc/grpc-js",
+              "@grpc/proto-loader"
+            ],
             "assets": [
               {
                 "glob": "**/*",
@@ -41,7 +45,10 @@
                 "scripts": true,
                 "styles": true,
                 "fonts": false
-              }
+              },
+              "server": "src/main.server.ts",
+              "outputMode": "static",
+              "prerender": true
             },
             "development": {
               "optimization": false,

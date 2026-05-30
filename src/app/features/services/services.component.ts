@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { GaTrackingService } from '../../services/ga-tracking.service';
 
 interface Service {
   id: string;
@@ -63,6 +64,13 @@ export class ServicesComponent {
       icon: 'inventory_2',
       features: ['Laptops & workstations', 'Networking equipment', 'Peripherals & accessories', 'Software licensing', 'Lifecycle planning', 'Vendor management'],
       cta: 'Get a Quote'
+    },
+    {
+      id: 'pos-food-apps',
+      title: 'POS & Food App Setup',
+      description: 'Full setup and integration of point-of-sale systems and food ordering apps for restaurants — from hardware to configuration to staff training.',
+      icon: 'restaurant',
+      features: ['POS system selection & installation', 'Food delivery app integration (Toast, Square, Clover)', 'Online ordering & menu setup', 'Payment processor configuration', 'Kitchen display systems', 'Staff training & onboarding', 'Ongoing support & troubleshooting']
     }
   ];
 
@@ -112,6 +120,7 @@ export class ServicesComponent {
   quoteBudget = '';
   quoteNotes = '';
   quoteSubmitted = false;
+  private readonly ga = inject(GaTrackingService);
 
   toggleNeed(need: string): void {
     const idx = this.quoteNeeds.indexOf(need);
@@ -127,6 +136,7 @@ export class ServicesComponent {
   }
 
   submitQuote(): void {
+    this.ga.trackEvent('generate_lead', 'engagement', 'quote_request');
     this.quoteSubmitted = true;
   }
 }

@@ -14,7 +14,7 @@ export const analyticsConfig = {
   // For Universal Analytics (UA) - use View ID (number like 123456789)
   // For Google Analytics 4 (GA4) - use Measurement ID (starts with G-)
   viewId: 'YOUR_GOOGLE_ANALYTICS_VIEW_ID', // UA: View ID from Admin > View Settings
-  measurementId: 'G-0CC1GJ4JJ7', // GA4: Your actual Measurement ID
+  measurementId: 'G-NQ3ZTJ17RD', // GA4: Your actual Measurement ID
   propertyId: '508442374', // GA4: Your actual Property ID
   
   // Optional: Service Account (for server-side authentication)

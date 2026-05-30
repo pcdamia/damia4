@@ -1,4 +1,5 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -66,14 +67,17 @@ export class FinanceComponent implements OnInit {
   companyNeedForm: FormGroup;
 
   private firestore: any;
+  private platformId = inject(PLATFORM_ID);
 
   constructor(
     private fb: FormBuilder,
     private snackBar: MatSnackBar
   ) {
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    this.firestore = getFirestore(app);
+    if (isPlatformBrowser(this.platformId)) {
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      this.firestore = getFirestore(app);
+    }
 
     // Initialize forms
     this.quoteForm = this.fb.group({
@@ -109,10 +113,13 @@ export class FinanceComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.loadData();
+    if (isPlatformBrowser(this.platformId)) {
+      this.loadData();
+    }
   }
 
   loadData() {
+    if (!isPlatformBrowser(this.platformId)) return;
     // Load quotes
     const quotesRef = collection(this.firestore, 'quotes');
     const quotesQuery = query(quotesRef, orderBy('createdAt', 'desc'));
@@ -175,6 +182,7 @@ export class FinanceComponent implements OnInit {
   }
 
   async onSubmit(type: string) {
+    if (!isPlatformBrowser(this.platformId)) return;
     let form: FormGroup;
     let collectionName: string;
 
@@ -287,6 +295,8 @@ export class FinanceComponent implements OnInit {
   }
 
   goBackToAdmin(): void {
-    window.location.href = '/damtech/admin';
+    if (isPlatformBrowser(this.platformId)) {
+      window.location.href = '/damtech/admin';
+    }
   }
 }

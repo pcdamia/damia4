@@ -3,9 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <title>Damia Technologies | Managed IT Support & Procurement — NYC</title>
+    <script>try{var t=localStorage.getItem('damia-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     
     <!-- Content Security Policy for Firebase, Cloud Functions, Google Analytics, and reCAPTCHA -->
     <meta http-equiv="Content-Security-Policy" content="
@@ -34,14 +35,16 @@
     <meta property="og:description" content="Damia Technologies manages IT infrastructure and sources hardware and software for small businesses and schools in NYC. Senior-level support. Response within 1 business day." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://damiatech.com" />
-    <meta property="og:image" content="https://damiatech.com/assets/damia_tech_logo.png" />
+    <meta property="og:image" content="https://damiatech.com/assets/logos/v3/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Damia Technologies" />
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Damia Technologies | Managed IT Support & Procurement — NYC" />
     <meta name="twitter:description" content="Damia Technologies manages IT infrastructure and sources hardware and software for small businesses and schools in NYC. Senior-level support. Response within 1 business day." />
-    <meta name="twitter:image" content="https://damiatech.com/assets/damia_tech_logo.png" />
+    <meta name="twitter:image" content="https://damiatech.com/assets/logos/v3/og-card.png" />
     
     <!-- Favicon and Icons (public/ is copied to build root) -->
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" />
@@ -53,8 +56,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     
-    <!-- V2 fonts: Inter (body) + IBM Plex Sans (headings) -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+    <!-- V2 fonts: IBM Plex Sans, IBM Plex Mono, Hanken Grotesk -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" />
     
     <!-- Material Icons -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
@@ -67,7 +70,7 @@
       "name": "Damia Technologies",
       "description": "Professional IT solutions for small businesses and schools",
       "url": "https://damiatech.com",
-      "logo": "https://damiatech.com/assets/damia_tech_logo.png",
+      "logo": "https://damiatech.com/assets/logos/v3/damia_logo_3_gold.png",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Brooklyn",
@@ -91,7 +94,6 @@
       }
     }
     </script>
-    <!-- Google Analytics is loaded dynamically in the Angular app when the user accepts analytics cookies. -->
   </head>
   <body>
     <app-root></app-root>

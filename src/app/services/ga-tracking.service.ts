@@ -1,4 +1,5 @@
-import { Injectable, effect } from '@angular/core';
+import { Injectable, effect, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { CookieConsentService } from './cookie-consent.service';
@@ -15,10 +16,11 @@ declare global {
 })
 export class GaTrackingService {
   private initialized = false;
+  private platformId = inject(PLATFORM_ID);
 
   constructor(private readonly consent: CookieConsentService, private readonly router: Router) {
     effect(() => {
-      if (this.consent.hasAnalyticsConsent()) {
+      if (isPlatformBrowser(this.platformId) && this.consent.hasAnalyticsConsent()) {
         this.ensureInitialized();
         const url = this.router.url;
         this.trackPageView(url);
@@ -27,6 +29,7 @@ export class GaTrackingService {
   }
 
   private ensureInitialized(): void {
+    if (!isPlatformBrowser(this.platformId)) return;
     if (this.initialized) return;
     const measurementId = (environment as { analytics?: { measurementId?: string } }).analytics?.measurementId;
     if (!measurementId) return;
@@ -50,12 +53,24 @@ export class GaTrackingService {
   }
 
   trackPageView(url: string): void {
+    if (!isPlatformBrowser(this.platformId)) return;
     if (!this.consent.hasAnalyticsConsent()) return;
     const measurementId = (environment as { analytics?: { measurementId?: string } }).analytics?.measurementId;
     if (!measurementId) return;
     this.ensureInitialized();
     window.gtag?.('event', 'page_view', {
       page_path: url,
+    });
+  }
+
+  trackEvent(action: string, category: string, label?: string, value?: number): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+    if (!this.consent.hasAnalyticsConsent()) return;
+    this.ensureInitialized();
+    window.gtag?.('event', action, {
+      event_category: category,
+      event_label: label,
+      value: value,
     });
   }
 }

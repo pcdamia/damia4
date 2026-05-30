@@ -1,218 +1,108 @@
-<!-- Marketplace Hero -->
-<section class="marketplace-hero">
-  <div class="section-shell">
-    <div class="hero-content">
-      <p class="eyebrow">Marketplace</p>
-      <h1>IT Equipment & Solutions</h1>
-      <p class="lead">
-        Browse our selection of professional IT equipment, hardware, and solutions. 
-        Add items to your cart and request a custom quote tailored to your needs.
-      </p>
+<section class="hero wrap">
+  <span class="eyebrow">// The Marketplace</span>
+  <h1>Three doors. Everything you need to <span class="metal-text">stand up and scale</span>.</h1>
+  <p class="lead">Select a path below to see pre-configured equipment bundles and solution tiers tailored to your organization's specific lifecycle stage.</p>
+</section>
+
+<section class="wrap">
+  <div class="axes">
+    <div>
+      <span class="k">Audience</span>
+      <b>Who you are</b>
+      <p style="font-size: 13px; color: var(--muted); margin: 0;">Equipping individuals & teams</p>
+    </div>
+    <div>
+      <span class="k">Solution</span>
+      <b>What you're solving</b>
+      <p style="font-size: 13px; color: var(--muted); margin: 0;">Addressing specific gaps</p>
+    </div>
+    <div>
+      <span class="k">Core Projects</span>
+      <b>How big the lift</b>
+      <p style="font-size: 13px; color: var(--muted); margin: 0;">Transforming infrastructure</p>
     </div>
   </div>
 </section>
 
-<!-- Cart Summary (Fixed) -->
-@if (getCartTotal() > 0) {
-  <section class="cart-summary-fixed">
-    <div class="section-shell">
-      <div class="cart-summary-content">
-        <div class="cart-info">
-          <mat-icon>shopping_cart</mat-icon>
-          <span>{{ getCartTotal() }} item(s) in cart</span>
-        </div>
-        <div class="cart-actions">
-          <button class="glass-button" (click)="toggleQuoteForm()">
-            <mat-icon>request_quote</mat-icon>
-            Request Quote
-          </button>
-          <button class="glass-button" (click)="clearCart()">
-            <mat-icon>clear</mat-icon>
-            Clear Cart
-          </button>
-        </div>
-      </div>
+<section class="fam wrap" id="audience">
+  <span class="eyebrow">// Door One</span>
+  <h2 style="font-family: 'IBM Plex Sans'; font-size: 28px; font-weight: 600; margin: 12px 0 32px;">Audience Packs</h2>
+  
+  <div class="grid3">
+    <div class="mcard">
+      <h3>Students</h3>
+      <p>1:1 device programs, E-Rate eligible. Bundled to save.</p>
+      <div class="tiers">Tiers: <b>Essentials · Classroom · Campus</b></div>
+      <a routerLink="/marketplace/audience" class="more">Choose a tier &rarr;</a>
     </div>
-  </section>
-}
 
-<!-- Quote Request Form -->
-@if (showQuoteForm()) {
-  <section class="quote-form-section">
-    <div class="section-shell">
-      <div class="quote-form-card glass-surface">
-        <h2>Request a Quote</h2>
-        <p class="form-description">Please provide your contact information and we'll send you a custom quote for the items in your cart.</p>
-        
-        <form [formGroup]="quoteForm" (ngSubmit)="submitQuoteRequest()">
-          <div class="form-row">
-            <div class="form-field">
-              <label>Name *</label>
-              <input type="text" formControlName="name" placeholder="Your full name" required />
-              @if (name?.invalid && name?.touched) {
-                <div class="error-message">Name is required</div>
-              }
-            </div>
-            
-            <div class="form-field">
-              <label>Email *</label>
-              <input type="email" formControlName="email" placeholder="your.email@example.com" required />
-              @if (email?.invalid && email?.touched) {
-                <div class="error-message">Valid email is required</div>
-              }
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label>Phone</label>
-              <input type="tel" formControlName="phone" placeholder="(555) 123-4567" />
-            </div>
-            
-            <div class="form-field">
-              <label>Organisation *</label>
-              <input type="text" formControlName="organisation" placeholder="Your company or school" required />
-              @if (organisation?.invalid && organisation?.touched) {
-                <div class="error-message">Organisation is required</div>
-              }
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label>Additional Notes</label>
-            <textarea formControlName="message" placeholder="Any special requirements or questions..." rows="4"></textarea>
-          </div>
-
-          <!-- Cart Items Summary -->
-          <div class="cart-items-summary">
-            <h3>Items in Your Cart:</h3>
-            <div class="cart-items-list">
-              @for (cartItem of getCartItems(); track cartItem.item.id) {
-                <div class="cart-item-summary">
-                  <span class="item-name">{{ cartItem.item.name }}</span>
-                  <span class="item-quantity">Qty: {{ cartItem.quantity }}</span>
-                </div>
-              }
-            </div>
-          </div>
-
-          <!-- CAPTCHA Verification -->
-          <div class="form-field verification-field">
-            <label>Security Verification *</label>
-            <div class="verification-container">
-              <div class="verification-question">
-                <span>What is 3 + 4?</span>
-              </div>
-              <input 
-                type="number" 
-                [(ngModel)]="verificationAnswer"
-                [ngModelOptions]="{standalone: true}"
-                placeholder="Enter your answer"
-                class="verification-input"
-                (input)="checkVerification()"
-              />
-              @if (verificationAnswer && !isVerificationCorrect()) {
-                <div class="verification-error">Incorrect answer. Please try again.</div>
-              }
-              @if (isVerificationCorrect()) {
-                <div class="verification-success">
-                  <mat-icon>check_circle</mat-icon>
-                  <span>Verification complete!</span>
-                </div>
-              }
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button 
-              type="button"
-              class="glass-button" 
-              (click)="showQuoteForm.set(false)">
-              Cancel
-            </button>
-            <button 
-              type="submit"
-              class="glass-button titanium" 
-              [disabled]="isSubmitting() || !recaptchaVerified()">
-              <mat-icon>{{ isSubmitting() ? 'hourglass_empty' : 'send' }}</mat-icon>
-              {{ isSubmitting() ? 'Submitting...' : 'Submit Quote Request' }}
-            </button>
-          </div>
-        </form>
-      </div>
+    <div class="mcard pop">
+      <div class="badge" style="position: absolute; top: 0; right: 0; font-size: 9px; padding: 4px 10px;">Most chosen</div>
+      <h3>Employees</h3>
+      <p>Standardized per-seat office setups for every role.</p>
+      <div class="tiers">Tiers: <b>Employee · Management · Executive</b></div>
+      <a routerLink="/marketplace/audience" class="more">Choose a tier &rarr;</a>
     </div>
-  </section>
-}
 
-<!-- Marketplace Items Grid -->
-<section class="marketplace-items-section">
-  <div class="section-shell">
-    <div class="marketplace-grid">
-      @for (item of items; track item.id) {
-        <article class="marketplace-item glass-surface">
-          <div class="item-image">
-            <img [src]="item.image" [alt]="item.name" />
-            <div class="item-category">{{ item.category }}</div>
-          </div>
-          <div class="item-content">
-            <h3>{{ item.name }}</h3>
-            <p class="item-description">{{ item.description }}</p>
-            @if (item.specifications && item.specifications.length > 0) {
-              <ul class="item-specs">
-                @for (spec of item.specifications; track spec) {
-                  <li>{{ spec }}</li>
-                }
-              </ul>
-            }
-            @if (item.price) {
-              <div class="item-price">{{ item.price }}</div>
-            }
-            <div class="item-actions">
-              <div class="cart-controls">
-                @if (getCartQuantity(item.id) > 0) {
-                  <button class="cart-btn remove" (click)="removeFromCart(item.id)">
-                    <mat-icon>remove</mat-icon>
-                  </button>
-                  <span class="cart-quantity">{{ getCartQuantity(item.id) }}</span>
-                  <button class="cart-btn add" (click)="addToCart(item.id)">
-                    <mat-icon>add</mat-icon>
-                  </button>
-                } @else {
-                  <button class="glass-button" (click)="addToCart(item.id)">
-                    <mat-icon>add_shopping_cart</mat-icon>
-                    Add to Cart
-                  </button>
-                }
-              </div>
-            </div>
-          </div>
-        </article>
-      }
+    <div class="mcard">
+      <h3>Companies</h3>
+      <p>Full office infrastructure based on team headcount.</p>
+      <div class="tiers">Tiers: <b>Business · Company · Enterprise</b></div>
+      <a routerLink="/marketplace/audience" class="more">Choose a tier &rarr;</a>
     </div>
   </div>
 </section>
 
-<!-- CTA Section -->
-<section class="marketplace-cta">
-  <div class="section-shell">
-    <div class="cta-card glass-surface">
-      <div class="cta-content">
-        <h2>Need Help Choosing the Right Equipment?</h2>
-        <p>
-          Our IT experts can help you select the perfect hardware and solutions for your organization's needs.
-        </p>
-        <div class="cta-actions">
-          <a class="glass-button titanium" routerLink="/contact">
-            <mat-icon>phone</mat-icon>
-            Contact Us
-          </a>
-          <a class="glass-button" routerLink="/services">
-            <mat-icon>info</mat-icon>
-            View Services
-          </a>
-        </div>
-      </div>
+<section class="fam wrap" id="solutions">
+  <span class="eyebrow">// Door Two</span>
+  <h2 style="font-family: 'IBM Plex Sans'; font-size: 28px; font-weight: 600; margin: 12px 0 32px;">Solution Packs</h2>
+  
+  <div class="grid3">
+    <div class="mcard">
+      <h3>Security</h3>
+      <p>Endpoint protection, surveillance, and disaster recovery.</p>
+      <div class="tiers">Tiers: <b>Essential · Advanced · Complete</b></div>
+      <a routerLink="/marketplace/solutions" class="more">See solutions &rarr;</a>
+    </div>
+
+    <div class="mcard pop">
+      <div class="badge" style="position: absolute; top: 0; right: 0; font-size: 9px; padding: 4px 10px;">Our edge</div>
+      <h3>Development</h3>
+      <p>Web design, custom applications, and AI integration.</p>
+      <div class="tiers">Tiers: <b>Launch · Custom · Intelligent</b></div>
+      <a routerLink="/marketplace/solutions" class="more">See solutions &rarr;</a>
+    </div>
+
+    <div class="mcard">
+      <h3>Services</h3>
+      <p>Managed IT, help desk, and cloud workspace admin.</p>
+      <div class="tiers">Tiers: <b>Essential · Managed · Complete</b></div>
+      <a routerLink="/marketplace/solutions" class="more">See solutions &rarr;</a>
     </div>
   </div>
 </section>
 
+<section class="fam wrap" id="projects">
+  <span class="eyebrow">// Door Three</span>
+  <h2 style="font-family: 'IBM Plex Sans'; font-size: 28px; font-weight: 600; margin: 12px 0 32px;">Core Projects</h2>
+  
+  <div class="grid3">
+    <div class="mcard">
+      <h3>Upgrade</h3>
+      <p>Targeted improvements for working setups.</p>
+      <a routerLink="/marketplace/projects" class="more">Get a quote &rarr;</a>
+    </div>
+
+    <div class="mcard">
+      <h3>Implementation</h3>
+      <p>Greenfield build for new offices or wings.</p>
+      <a routerLink="/marketplace/projects" class="more">Get a quote &rarr;</a>
+    </div>
+
+    <div class="mcard">
+      <h3>Overhaul</h3>
+      <p>Full modernization of legacy infrastructure.</p>
+      <a routerLink="/marketplace/projects" class="more">Get a quote &rarr;</a>
+    </div>
+  </div>
+</section>

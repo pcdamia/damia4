@@ -1,4 +1,5 @@
-import { Component, OnInit, OnDestroy, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
@@ -23,7 +24,9 @@ import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration, ChartType, Chart, registerables } from 'chart.js';
 
 // Register Chart.js components
-Chart.register(...registerables);
+if (typeof window !== 'undefined') {
+  Chart.register(...registerables);
+}
 
 export interface ContactSubmission {
   id: string;
@@ -46,6 +49,18 @@ export interface Company {
   phone?: string;
   addedAt: Date;
   source: string;
+  status: string;
+}
+
+export interface MarketplaceQuote {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  organisation: string;
+  message?: string;
+  items: Array<{ itemName: string; quantity: number }>;
+  submittedAt: Date;
   status: string;
 }
 
@@ -80,6 +95,11 @@ export class AdminComponent implements OnInit, OnDestroy {
   companyColumns: string[] = ['name', 'contactPerson', 'contactTitle', 'email', 'phone', 'addedAt', 'status', 'actions'];
   companiesDataSource: Company[] = [];
   selectedCompany = signal<Company | null>(null);
+
+  // Marketplace Quotes table
+  quoteColumns: string[] = ['name', 'organisation', 'items', 'submittedAt', 'status', 'actions'];
+  quotesDataSource: MarketplaceQuote[] = [];
+  selectedQuote = signal<MarketplaceQuote | null>(null);
   
   user = signal<User | null>(null);
   isLoading = signal(false);
@@ -109,6 +129,7 @@ export class AdminComponent implements OnInit, OnDestroy {
     'email-templates-card',
     'active-users-card',
     'finance-card',
+    'marketplace-quotes-card',
     'admin-settings-card'
   ]);
   
@@ -283,19 +304,24 @@ export class AdminComponent implements OnInit, OnDestroy {
   private firestore: any;
   private auth: any;
   private unsubscribe: (() => void) | null = null;
+  private platformId = inject(PLATFORM_ID);
 
   constructor(
     private snackBar: MatSnackBar, 
     private dialog: MatDialog,
     private analyticsService: AnalyticsService
   ) {
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    this.firestore = getFirestore(app);
-    this.auth = getAuth(app);
+    if (isPlatformBrowser(this.platformId)) {
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      this.firestore = getFirestore(app);
+      this.auth = getAuth(app);
+    }
   }
 
   ngOnInit() {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     // Listen for auth state changes
     onAuthStateChanged(this.auth, (user) => {
       this.user.set(user);
@@ -304,14 +330,17 @@ export class AdminComponent implements OnInit, OnDestroy {
       if (user) {
         this.loadSubmissions();
         this.loadCompanies();
+        this.loadMarketplaceQuotes();
         // Don't auto-load analytics - user must click button to authenticate
         // this.loadAnalyticsData();
       } else {
         this.dataSource = [];
         this.companiesDataSource = [];
+        this.quotesDataSource = [];
         this.analyticsData.set(null);
         this.selectedSubmission.set(null);
         this.selectedCompany.set(null);
+        this.selectedQuote.set(null);
       }
     });
   }
@@ -323,6 +352,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   async signInWithGoogle() {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
       this.isLoading.set(true);
       const provider = new GoogleAuthProvider();
@@ -337,6 +367,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   async signOut() {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
       await signOut(this.auth);
       this.snackBar.open('Signed out successfully', 'Close', { duration: 3000 });
@@ -346,6 +377,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   private loadSubmissions() {
+    if (!isPlatformBrowser(this.platformId)) return;
     this.isLoading.set(true);
     
     const contactsRef = collection(this.firestore, 'contacts');
@@ -367,6 +399,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   private loadCompanies() {
+    if (!isPlatformBrowser(this.platformId)) return;
     const companiesRef = collection(this.firestore, 'companies');
     const q = query(companiesRef, orderBy('addedAt', 'desc'));
     
@@ -382,7 +415,24 @@ export class AdminComponent implements OnInit, OnDestroy {
     });
   }
 
+  private loadMarketplaceQuotes() {
+    if (!isPlatformBrowser(this.platformId)) return;
+    const quotesRef = collection(this.firestore, 'marketplace_quotes');
+    const q = query(quotesRef, orderBy('submittedAt', 'desc'));
+    
+    onSnapshot(q, (snapshot) => {
+      this.quotesDataSource = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data(),
+        submittedAt: doc.data()['submittedAt']?.toDate() || new Date()
+      })) as MarketplaceQuote[];
+    }, (error) => {
+      console.error('Error loading marketplace quotes:', error);
+    });
+  }
+
   async loadAnalyticsData() {
+    if (!isPlatformBrowser(this.platformId)) return;
     this.isAnalyticsLoading.set(true);
     try {
       // Force authentication when user clicks the button
@@ -414,6 +464,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
   
   private updateCharts(data: AnalyticsData) {
+    if (!isPlatformBrowser(this.platformId)) return;
     // Update site visits line chart with mock time series data for multiple metrics
     const basePageViews = data.pageViews;
     const baseSessions = data.sessions;
@@ -496,6 +547,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   async updateStatus(id: string, status: 'new' | 'contacted' | 'completed') {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
       const docRef = doc(this.firestore, 'contacts', id);
       await updateDoc(docRef, { status });
@@ -554,6 +606,12 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.selectedCompany.set(company);
   }
 
+  selectQuote(quote: MarketplaceQuote) {
+    this.selectedQuote.set(quote);
+    this.selectedSubmission.set(null);
+    this.selectedCompany.set(null);
+  }
+
   getCurrentDate(): Date {
     return new Date();
   }
@@ -561,7 +619,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   // Email generation methods
   generateEmail(submission: ContactSubmission) {
     this.emailSubject.set(`Re: Your inquiry to Damia Technologies`);
-    this.emailBody.set(`Dear ${submission.name},\n\nThank you for your interest in Damia Technologies. We have reviewed your inquiry and would like to discuss how we can help your organization.\n\nBased on your message:\n"${submission.message}"\n\nWe believe our services can provide significant value to ${submission.organisation}. We would like to schedule a brief call to discuss your specific needs and how we can assist you.\n\nPlease let us know your availability for a 15-30 minute conversation this week.\n\nBest regards,\nThe Damia Technologies Team\n\n---\nDamia Technologies\n1205 Atlantic Ave, Brooklyn, NY 11216\nPhone: +1 929 224 4009\nEmail: contact@damiatech.com`);
+    this.emailBody.set(`Dear ${submission.name},\n\nThank you for your interest in Damia Technologies. We have reviewed your inquiry and would like to discuss how we can help your organization.\n\nBased on your message:\n"${submission.message}"\n\nWe believe our services can provide significant value to ${submission.organisation}. We would like to schedule a brief call to discuss your specific needs and how we can assist you.\n\nPlease let us know your availability for a 15-30 minute conversation this week.\n\nBest regards,\nThe Damia Technologies Team\n\n---\nDamia Technologies\n1205 Atlantic Ave, Brooklyn, NY 11216\nPhone: +1 929 224 4099\nEmail: contact@damiatech.com`);
     
     this.openEmailDialog(submission);
   }
@@ -584,6 +642,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   async sendEmail(submission: ContactSubmission | { name: string; organisation: string; email: string; }, subject: string, body: string) {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
       this.isGeneratingEmail.set(true);
       
@@ -616,7 +675,7 @@ export class AdminComponent implements OnInit, OnDestroy {
                 </div>
                 <div class="footer">
                   <p>Damia Technologies | 1205 Atlantic Ave, Brooklyn, NY 11216</p>
-                  <p>Phone: +1 929 224 4009 | Email: contact@damiatech.com</p>
+                  <p>Phone: +1 929 224 4099 | Email: contact@damiatech.com</p>
                 </div>
               </div>
             </body>
@@ -641,6 +700,7 @@ export class AdminComponent implements OnInit, OnDestroy {
 
   // Company management methods
   async addToCompanies(submission: ContactSubmission) {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
       const companyData = {
         name: submission.organisation,
@@ -665,7 +725,7 @@ export class AdminComponent implements OnInit, OnDestroy {
 
   generateCompanyEmail(company: Company) {
     this.emailSubject.set(`Follow-up from Damia Technologies`);
-    this.emailBody.set(`Dear ${company.contactPerson},\n\nI hope this message finds you well. I wanted to follow up on our previous conversation regarding IT services for ${company.name}.\n\nAt Damia Technologies, we specialize in providing comprehensive IT solutions that can help streamline your operations and enhance your business efficiency.\n\nWe would love to schedule a brief call to discuss how our services can benefit ${company.name} and answer any questions you may have.\n\nPlease let us know your availability for a 15-30 minute conversation this week.\n\nBest regards,\nThe Damia Technologies Team\n\n---\nDamia Technologies\n1205 Atlantic Ave, Brooklyn, NY 11216\nPhone: +1 929 224 4009\nEmail: contact@damiatech.com`);
+    this.emailBody.set(`Dear ${company.contactPerson},\n\nI hope this message finds you well. I wanted to follow up on our previous conversation regarding IT services for ${company.name}.\n\nAt Damia Technologies, we specialize in providing comprehensive IT solutions that can help streamline your operations and enhance your business efficiency.\n\nWe would love to schedule a brief call to discuss how our services can benefit ${company.name} and answer any questions you may have.\n\nPlease let us know your availability for a 15-30 minute conversation this week.\n\nBest regards,\nThe Damia Technologies Team\n\n---\nDamia Technologies\n1205 Atlantic Ave, Brooklyn, NY 11216\nPhone: +1 929 224 4099\nEmail: contact@damiatech.com`);
     
     const companySubmission = {
       name: company.contactPerson,
@@ -677,6 +737,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   async deleteCompany(company: Company) {
+    if (!isPlatformBrowser(this.platformId)) return;
     if (confirm(`Are you sure you want to delete ${company.name} from the companies database?`)) {
       try {
         const docRef = doc(this.firestore, 'companies', company.id);
@@ -692,6 +753,7 @@ export class AdminComponent implements OnInit, OnDestroy {
 
   // Dashboard card methods
   viewFormEntries() {
+    if (!isPlatformBrowser(this.platformId)) return;
     this.snackBar.open('Opening form entries view...', 'Close', { duration: 2000 });
     // Scroll to form entries table
     const element = document.querySelector('.table-card');
@@ -701,6 +763,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   async exportToCSV() {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
       const csvContent = this.generateCSV();
       const blob = new Blob([csvContent], { type: 'text/csv' });
@@ -739,6 +802,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   viewContacts() {
+    if (!isPlatformBrowser(this.platformId)) return;
     this.snackBar.open('Opening contacts view...', 'Close', { duration: 2000 });
     // Scroll to companies table
     const element = document.querySelector('.companies-table');
@@ -748,9 +812,19 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   viewLeads() {
+    if (!isPlatformBrowser(this.platformId)) return;
     this.snackBar.open('Opening leads view...', 'Close', { duration: 2000 });
     // Filter companies by status
     this.snackBar.open('Leads view coming soon!', 'Close', { duration: 2000 });
+  }
+
+  viewMarketplaceQuotes() {
+    if (!isPlatformBrowser(this.platformId)) return;
+    this.snackBar.open('Opening project scope requests...', 'Close', { duration: 2000 });
+    const element = document.querySelector('.quotes-table');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 
   viewUsers() {
@@ -766,6 +840,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   viewFAQs() {
+    if (!isPlatformBrowser(this.platformId)) return;
     this.snackBar.open('Opening FAQs...', 'Close', { duration: 2000 });
     // Navigate to FAQ page
     window.open('/faq', '_blank');
@@ -865,6 +940,7 @@ export class AdminComponent implements OnInit, OnDestroy {
 
   // Finance methods
   openFinancePage() {
+    if (!isPlatformBrowser(this.platformId)) return;
     this.snackBar.open('Opening Finance Dashboard...', 'Close', { duration: 2000 });
     // Navigate to finance page
     window.location.href = '/damtech/admin/finance';
@@ -884,6 +960,7 @@ export class AdminComponent implements OnInit, OnDestroy {
   }
 
   async saveNewItem(item: any) {
+    if (!isPlatformBrowser(this.platformId)) return;
     try {
       const collectionName = this.getCollectionName(item.type);
       const itemData = {

@@ -15,7 +15,7 @@ import { CONTACT } from './shared/contact.config';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, MatButtonModule, MatIconModule, ChatbotComponent, CookieBannerComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, ChatbotComponent, CookieBannerComponent],
   templateUrl: './app.html',
   styleUrls: ['./app.scss']
 })

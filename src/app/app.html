@@ -7,15 +7,22 @@
       </span>
       <span class="wordmark metal-text">DAMIA<small>SERVICES</small></span>
     </a>
-    <nav class="nav-links">
-      <a routerLink="/approach">Approach</a>
-      <a routerLink="/services">Capabilities</a>
-      <a routerLink="/marketplace">Equip</a>
-      <a routerLink="/industries">Industries</a>
+    <nav class="nav-links" id="primary-nav" [class.open]="mobileMenuOpen()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMobileMenu()">Home</a>
+      <a routerLink="/approach" routerLinkActive="active" (click)="closeMobileMenu()">Approach</a>
+      <a routerLink="/services" routerLinkActive="active" (click)="closeMobileMenu()">Capabilities</a>
+      <a routerLink="/marketplace" routerLinkActive="active" (click)="closeMobileMenu()">Equip</a>
+      <a routerLink="/industries" routerLinkActive="active" (click)="closeMobileMenu()">Industries</a>
     </nav>
-    <div class="toggle" role="switch" tabindex="0"
-         (click)="theme.toggle()" (keydown.enter)="theme.toggle()" (keydown.space)="theme.toggle()">
-      <span class="coin"></span>
+    <div class="nav-actions">
+      <div class="toggle" role="switch" tabindex="0" aria-label="Toggle light or dark theme"
+           (click)="theme.toggle()" (keydown.enter)="theme.toggle()" (keydown.space)="theme.toggle()">
+        <span class="coin"></span>
+      </div>
+      <button class="nav-toggle" type="button" (click)="toggleMobileMenu()"
+              [attr.aria-expanded]="mobileMenuOpen()" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
 </header>

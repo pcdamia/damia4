@@ -1,7 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { DamiaButtonComponent } from '../../shared/components/damia-button/damia-button.component';
 import { SeoService } from '../../services/seo.service';
 import { CONTACT } from '../../shared/contact.config';
 import { AUDIENCE_DATA, SOLUTION_DATA, PROJECTS_DATA } from './marketplace.data';
@@ -9,7 +8,7 @@ import { AUDIENCE_DATA, SOLUTION_DATA, PROJECTS_DATA } from './marketplace.data'
 @Component({
   standalone: true,
   selector: 'app-marketplace',
-  imports: [CommonModule, RouterModule, DamiaButtonComponent],
+  imports: [CommonModule, RouterModule],
   templateUrl: './marketplace.component.html',
   styleUrls: ['./marketplace.component.scss']
 })

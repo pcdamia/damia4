@@ -87,7 +87,8 @@ export class BookComponent implements OnInit {
       phone: [''],
       message: [''],
       company: [''],
-      industry: ['']
+      industry: [''],
+      acknowledgePolicy: [false, Validators.requiredTrue]
     });
   }
 
@@ -225,6 +226,11 @@ export class BookComponent implements OnInit {
       this.form.get('name')?.markAsTouched();
       this.form.get('email')?.markAsTouched();
       this.snackBar.open('Please enter your name and email.', 'Close', { duration: 3000 });
+      return;
+    }
+    if (!this.form.get('acknowledgePolicy')?.value) {
+      this.form.get('acknowledgePolicy')?.markAsTouched();
+      this.snackBar.open('Please acknowledge the Refund & Return Policy to continue.', 'Close', { duration: 3000 });
       return;
     }
     this.isSubmitting.set(true);

@@ -155,7 +155,15 @@
             <label>{{ selectedSlot() ? 'Anything we should know?' : 'Anything we should know?' }}</label>
             <textarea formControlName="message" placeholder="Optional" rows="3"></textarea>
           </div>
-          <button type="submit" class="glass-button titanium" [disabled]="isSubmitting()">
+          <div class="form-field policy-consent">
+            <label class="consent-label">
+              <input type="checkbox" formControlName="acknowledgePolicy" required />
+              <span>I have read and understood Damia's
+                <a href="/faq#refund-return-policy" target="_blank" rel="noopener">Refund &amp; Return Policy</a>
+                and agree to its terms.</span>
+            </label>
+          </div>
+          <button type="submit" class="glass-button titanium" [disabled]="isSubmitting() || !form.get('acknowledgePolicy')?.value">
             @if (isSubmitting()) { Sending... } @else { <mat-icon>send</mat-icon> {{ selectedSlot() ? 'Confirm booking' : 'Request call' }} }
           </button>
         </form>

@@ -314,3 +314,31 @@
     text-decoration: underline;
   }
 }
+
+.policy-consent {
+  margin-top: 4px;
+
+  .consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--muted);
+    cursor: pointer;
+
+    input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      flex: none;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+  }
+}

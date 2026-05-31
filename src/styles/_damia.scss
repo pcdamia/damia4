@@ -14,6 +14,21 @@
   --lattice:rgba(182,180,176,.10); --shadow:0 26px 60px -28px rgba(0,0,0,.8);
 }
 
+/* ===== LEGACY TOKEN ALIASES =====
+   Compatibility shim for pages not yet migrated off the old/intermediate token
+   names. These reference the canonical tokens above, so they stay theme-aware
+   (resolve per data-theme at use time). Remove once all pages use the new names. */
+:root{
+  --text: var(--ink);
+  --neutral: var(--ink);
+  --background: var(--bg);
+  --on-accent: var(--accent-ink);
+  --primary: var(--m2);
+  --tertiary: var(--m2);
+  --accent-2: var(--emerald);
+  --transition-smooth: all .3s cubic-bezier(.4, 0, .2, 1);
+}
+
 /* ===== BASE ===== */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}

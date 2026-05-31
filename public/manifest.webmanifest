@@ -4,7 +4,7 @@
   "description": "Professional IT solutions for small businesses and schools",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbfbfa",
+  "background_color": "#0e1310",
   "theme_color": "#c5a059",
   "orientation": "portrait-primary",
   "icons": [

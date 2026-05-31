@@ -40,7 +40,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 header{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);
   background:color-mix(in srgb,var(--bg) 78%,transparent);
   border-bottom:1px solid var(--border);transition:background .6s,border-color .6s}
-.nav{display:flex;align-items:center;gap:22px;height:74px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:22px;height:74px}
 .brand{display:flex;align-items:center;gap:13px;text-decoration:none}
 .shield{position:relative;width:42px;height:48px;flex:none}
 .shield img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
@@ -53,7 +53,7 @@ header{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);
 .wordmark{font-family:"IBM Plex Sans";font-weight:700;font-size:20px;letter-spacing:.14em;line-height:1}
 .wordmark small{display:block;font-family:"IBM Plex Mono";font-weight:400;font-size:9px;
   letter-spacing:.34em;color:var(--muted);margin-top:3px;-webkit-text-fill-color:initial}
-.nav-links{display:flex;gap:24px;margin-left:auto}
+.nav-links{display:flex;gap:24px;margin:0}
 .nav-links a{color:var(--metal-text);text-decoration:none;font-size:14.5px;font-weight:500;
   opacity:.92;position:relative;transition:color .3s,opacity .3s}
 .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;
@@ -64,7 +64,7 @@ header{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);
 .nav-links a.active::after{right:0}
 
 /* right-side actions: theme toggle + mobile hamburger */
-.nav-actions{display:flex;align-items:center;gap:14px;margin-left:18px}
+.nav-actions{display:flex;align-items:center;gap:12px}
 .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;
   width:42px;height:38px;padding:0 9px;background:transparent;border:1px solid var(--border-strong);
   border-radius:2px;cursor:pointer}
@@ -86,12 +86,12 @@ header{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);
 @media(prefers-reduced-motion:reduce){.nav-links{transition:none}}
 
 /* theme toggle (stays a pill — it's a switch) */
-.toggle{width:62px;height:32px;border-radius:20px;cursor:pointer;border:1px solid var(--border-strong);
+.toggle{width:46px;height:24px;border-radius:13px;cursor:pointer;border:1px solid var(--border-strong);
   background:var(--surface-2);position:relative;flex:none}
-.toggle .coin{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;
+.toggle .coin{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,var(--m3),var(--m2) 45%,var(--m1));
   box-shadow:0 2px 6px rgba(0,0,0,.4);transition:left .45s cubic-bezier(.6,1.5,.5,1)}
-:root[data-theme='dark'] .toggle .coin{left:34px}
+:root[data-theme='dark'] .toggle .coin{left:25px}
 
 /* ===== BUTTON (#21 stroke-draw, retract-to-segment on hover, no fill) ===== */
 .btn{font-family:"IBM Plex Sans";font-weight:600;font-size:14.5px;letter-spacing:.04em;

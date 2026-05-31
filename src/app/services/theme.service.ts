@@ -6,13 +6,13 @@ export type Theme = 'light' | 'dark';
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private platformId = inject(PLATFORM_ID);
-  readonly theme = signal<Theme>('light');
+  readonly theme = signal<Theme>('dark');
 
   init(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     const saved = localStorage.getItem('damia-theme') as Theme | null;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    this.set(saved ?? (prefersDark ? 'dark' : 'light'));
+    // Dark is the default scheme; only honor an explicit saved choice.
+    this.set(saved ?? 'dark');
   }
 
   set(t: Theme): void {

@@ -25,7 +25,7 @@
     
     .lead {
       font-size: 1.2rem;
-      color: rgba(251, 254, 251, 0.8);
+      color: var(--ink);
       line-height: 1.6;
     }
   }
@@ -66,7 +66,7 @@
         background: rgba(255, 255, 255, 0.1);
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 8px;
-        color: rgba(251, 254, 251, 0.9);
+        color: var(--ink);
         cursor: pointer;
         transition: all 0.3s ease;
         
@@ -105,7 +105,7 @@
         
         .selected-name {
           font-size: 0.9rem;
-          color: rgba(251, 254, 251, 0.9);
+          color: var(--ink);
         }
       }
     }
@@ -172,7 +172,7 @@
         
         .category-overview {
           font-size: 1.1rem;
-          color: rgba(251, 254, 251, 0.8);
+          color: var(--ink);
           line-height: 1.6;
         }
       }
@@ -212,7 +212,7 @@
         
         .tier-description {
           font-size: 1rem;
-          color: rgba(251, 254, 251, 0.8);
+          color: var(--ink);
           margin-bottom: 24px;
           line-height: 1.6;
         }
@@ -250,7 +250,7 @@
               
               span {
                 font-size: 0.95rem;
-                color: rgba(251, 254, 251, 0.9);
+                color: var(--ink);
                 line-height: 1.5;
               }
             }
@@ -298,7 +298,7 @@
       
       p {
         font-size: 1.1rem;
-        color: rgba(251, 254, 251, 0.8);
+        color: var(--ink);
         margin-bottom: 32px;
         line-height: 1.6;
       }

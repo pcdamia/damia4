@@ -448,7 +448,7 @@
   gap: 12px;
   
   p {
-    color: rgba(251, 254, 251, 0.7);
+    color: var(--muted);
     font-size: 0.85rem;
     margin: 0;
   }
@@ -472,7 +472,7 @@
   }
   
   p {
-    color: rgba(251, 254, 251, 0.8);
+    color: var(--ink);
     font-size: 0.9rem;
     margin: 0 0 16px 0;
   }
@@ -508,13 +508,13 @@
     width: 36px;
     height: 36px;
     margin-bottom: 8px;
-    color: rgba(251, 254, 251, 0.4);
+    color: var(--muted);
   }
   
   p {
     font-size: 0.85rem;
     margin: 0;
-    color: rgba(251, 254, 251, 0.6);
+    color: var(--muted);
   }
 }
 
@@ -928,7 +928,7 @@
         
         .overview-label {
           font-size: 0.7rem;
-          color: rgba(251, 254, 251, 0.7);
+          color: var(--muted);
           line-height: 1.2;
         }
       }
@@ -1115,7 +1115,7 @@ mat-chip {
       
       .stat-label {
         font-size: 0.55rem;
-        color: rgba(251, 254, 251, 0.7);
+        color: var(--muted);
         line-height: 1;
       }
     }
@@ -1175,13 +1175,13 @@ mat-chip {
           font-size: 14px;
           width: 14px;
           height: 14px;
-          color: rgba(251, 254, 251, 0.6);
+          color: var(--muted);
           flex-shrink: 0;
         }
         
         .source-name {
           font-size: 0.75rem;
-          color: rgba(251, 254, 251, 0.9);
+          color: var(--ink);
           font-weight: 500;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -1204,7 +1204,7 @@ mat-chip {
         
         .source-label {
           font-size: 0.6rem;
-          color: rgba(251, 254, 251, 0.6);
+          color: var(--muted);
           line-height: 1.1;
         }
       }
@@ -1266,13 +1266,13 @@ mat-chip {
           font-size: 14px;
           width: 14px;
           height: 14px;
-          color: rgba(251, 254, 251, 0.6);
+          color: var(--muted);
           flex-shrink: 0;
         }
         
         .page-path {
           font-size: 0.75rem;
-          color: rgba(251, 254, 251, 0.9);
+          color: var(--ink);
           font-weight: 500;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -1295,7 +1295,7 @@ mat-chip {
         
         .page-label {
           font-size: 0.6rem;
-          color: rgba(251, 254, 251, 0.6);
+          color: var(--muted);
           line-height: 1.1;
         }
       }
@@ -1378,7 +1378,7 @@ mat-chip {
         
         .engagement-label {
           font-size: 0.7rem;
-          color: rgba(251, 254, 251, 0.7);
+          color: var(--muted);
           line-height: 1.1;
         }
       }

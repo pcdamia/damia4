@@ -1,86 +1,192 @@
 .page-hero {
-  padding: 4rem 0 2rem;
-  background: var(--bg);
+  padding: 80px 0 40px;
 
   h1 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    margin-bottom: 0.5rem;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 12px 0 20px;
+    letter-spacing: -0.02em;
   }
 
   .lead {
-    font-size: 0.9375rem;
+    font-size: 18px;
     color: var(--muted);
-    margin: 0;
+    max-width: 60ch;
   }
 }
 
-.content {
-  padding: 2rem 0 4rem;
+.terms-content {
+  padding: 40px 0 100px;
+}
 
-  h2 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+}
 
-    &:first-child {
-      margin-top: 0;
-    }
+/* Override global card hover/overflow for accordion behavior */
+.accordion-card {
+  overflow: visible;
+  cursor: default;
+  padding: 20px 22px;
+
+  &:hover {
+    transform: none;
   }
 
-  p {
-    max-width: 65ch;
-    margin-bottom: 1rem;
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    color: var(--muted);
+  &.featured {
+    border-color: color-mix(in srgb, var(--m2) 70%, var(--border));
   }
+}
 
-  a {
-    color: var(--accent);
-    text-decoration: none;
+.accordion-trigger {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
 
-    &:hover {
-      text-decoration: underline;
-    }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+.trigger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.trigger-meta {
+  .k {
+    display: block;
   }
 
   h3 {
-    font-size: 1rem;
+    margin: 6px 0 0;
+    font-size: 17px;
+  }
+}
+
+.chevron {
+  color: var(--metal-text);
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), color 0.25s;
+}
+
+.accordion-trigger:hover .chevron {
+  color: var(--m2);
+}
+
+.accordion-card.open .chevron {
+  transform: rotate(180deg);
+}
+
+/* Body slide open/close */
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-card.open .accordion-body {
+  max-height: 1800px;
+}
+
+/* Paragraphs inside the body — global .card p applies; override margin-top for first para */
+.accordion-body > p:first-child,
+.accordion-body > .subsection:first-child p:first-child {
+  margin-top: 14px;
+}
+
+/* Sub-sections (refund policy) */
+.subsection {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+
+  h4 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--metal-text);
+    margin: 0 0 10px;
     font-weight: 600;
-    color: var(--text);
-    margin: 1.5rem 0 0.5rem;
+  }
+}
+
+/* Tables */
+.policy-table {
+  width: 100%;
+  max-width: 540px;
+  border-collapse: collapse;
+  margin: 0 0 4px;
+  border: 1px solid var(--border);
+  font-size: 0.875rem;
+
+  th, td {
+    text-align: left;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
   }
 
-  .policy-table {
-    width: 100%;
-    max-width: 560px;
-    border-collapse: collapse;
-    margin: 0.5rem 0 1rem;
-    border: 1px solid var(--border);
-    font-size: 0.9rem;
-
-    th, td {
-      text-align: left;
-      padding: 0.6rem 0.85rem;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    thead th {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--metal-text);
-      background: var(--surface-2);
-    }
-
-    tbody tr:last-child td { border-bottom: 0; }
+  thead th {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--metal-text);
+    background: var(--surface-2);
   }
 
-  .glass-button {
-    margin-top: 1rem;
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+
+/* Contact details */
+.contact-details {
+  margin-top: 14px;
+
+  p {
+    margin-bottom: 4px;
+  }
+
+  strong {
+    color: var(--ink);
+    -webkit-text-fill-color: var(--ink);
+  }
+}
+
+.actions {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .page-hero h1 {
+    font-size: 3rem;
+  }
+
+  .accordion-list {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-body,
+  .chevron {
+    transition: none;
   }
 }

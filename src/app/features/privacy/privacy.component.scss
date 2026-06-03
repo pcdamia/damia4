@@ -1,72 +1,74 @@
 .page-hero {
-  padding: 4rem 0 2rem;
-  background: var(--bg);
+  padding: 80px 0 40px;
+  text-align: left;
 
   h1 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    margin-bottom: 0.5rem;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 12px 0 20px;
+    letter-spacing: -0.02em;
   }
 
   .lead {
-    font-size: 0.9375rem;
+    font-size: 18px;
     color: var(--muted);
-    margin: 0;
+    max-width: 60ch;
   }
 }
 
-.content {
-  padding: 2rem 0 4rem;
+.privacy-content {
+  padding: 40px 0 100px;
+}
 
-  h2 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
+.privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+}
 
-    &:first-child {
-      margin-top: 0;
-    }
-  }
+.privacy-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 
   h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--text);
-    margin-top: 1.25rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 12px;
   }
 
   p {
-    max-width: 65ch;
-    margin-bottom: 1rem;
-    font-size: 0.9375rem;
+    flex-grow: 1;
     line-height: 1.6;
-    color: var(--muted);
+    margin-bottom: 0;
   }
+}
 
-  ul {
-    margin: 0 0 1rem 1.25rem;
-    padding: 0;
-
-    li {
-      margin-bottom: 0.35rem;
-      font-size: 0.9375rem;
-      color: var(--muted);
-      line-height: 1.5;
+.contact-card {
+  .contact-details {
+    p {
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+    
+    strong {
+      color: var(--ink);
     }
   }
+}
 
-  a {
-    color: var(--accent);
-    text-decoration: none;
+.actions {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+}
 
-    &:hover {
-      text-decoration: underline;
-    }
+@media (max-width: 600px) {
+  .privacy-grid {
+    grid-template-columns: 1fr;
   }
 
-  .glass-button {
-    margin-top: 1rem;
+  .page-hero h1 {
+    font-size: 3rem;
   }
 }

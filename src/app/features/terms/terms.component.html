@@ -1,71 +1,131 @@
 <section class="page-hero">
-  <div class="section-shell">
-    <h1>Terms &amp; Conditions</h1>
-    <p class="lead">Effective Date: 2025.</p>
+  <div class="wrap">
+    <p class="eyebrow">Legal &amp; Compliance</p>
+    <h1 class="metal-text">Terms &amp; Conditions</h1>
+    <p class="lead">Effective Date: 2025 · Damia Technologies · New York.</p>
   </div>
 </section>
-<section class="section-shell content">
-  <h2>1. Acceptance of Terms</h2>
-  <p>By accessing this website, you agree to be bound by these Terms and Conditions. If you do not agree, please discontinue use.</p>
 
-  <h2>2. Website Purpose</h2>
-  <p>This website provides general informational content regarding Damia Technologies and its services. Content is provided for informational purposes only and does not constitute professional, technical, or legal advice.</p>
+<section class="terms-content">
+  <div class="wrap">
+    <div class="accordion-list">
 
-  <h2>3. No Service Agreement</h2>
-  <p>Submitting a contact request or scheduling a consultation does not create a contractual relationship. Services are provided only pursuant to a separate written agreement.</p>
+      @for (section of sections; track section.id) {
+        <div class="card accordion-card" [class.open]="section.open">
+          <div class="topline"></div>
+          <button class="accordion-trigger" (click)="section.open = !section.open" [attr.aria-expanded]="section.open">
+            <div class="trigger-row">
+              <div class="trigger-meta">
+                <span class="k">{{ section.id }}</span>
+                <h3>{{ section.title }}</h3>
+              </div>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </button>
+          <div class="accordion-body">
+            <p>{{ section.content }}</p>
+          </div>
+        </div>
+      }
 
-  <h2>4. Intellectual Property</h2>
-  <p>All content on this website, including text, graphics, layout, branding, and design elements, is the property of Damia Technologies and may not be copied or reproduced without written permission.</p>
+      <!-- Section 09: Refund & Return Policy -->
+      <div class="card accordion-card featured" [class.open]="refundOpen" id="refund-return-policy">
+        <div class="topline"></div>
+        <button class="accordion-trigger" (click)="refundOpen = !refundOpen" [attr.aria-expanded]="refundOpen">
+          <div class="trigger-row">
+            <div class="trigger-meta">
+              <span class="k">09</span>
+              <h3>Refund &amp; Return Policy</h3>
+            </div>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <p>By requesting a quote, accepting a quote, or submitting payment, you acknowledge that you have read, understood, and agree to this Refund &amp; Return Policy. Doing business with Damia Technologies constitutes acceptance of these terms.</p>
 
-  <h2>5. Limitation of Liability</h2>
-  <p>To the fullest extent permitted by law, Damia Technologies shall not be liable for any damages arising from use of this website, inability to access this website, or reliance on website content.</p>
+          <div class="subsection">
+            <h4>9.1 &mdash; When the return window starts</h4>
+            <p>The day count for all refund and restocking tiers below begins on the date the client returns the accepted quote to Damia Technologies — the point at which payment terms and funds have been agreed. It does not begin on the later date that payment is transmitted or that hardware is delivered. The window does not reset for any reason, and Damia Technologies reserves the right to reject any return.</p>
+          </div>
 
-  <h2>6. Third-Party Services</h2>
-  <p>This website may integrate third-party services, including Google Analytics and scheduling platforms. Damia Technologies is not responsible for the content or privacy practices of third-party services.</p>
+          <div class="subsection">
+            <h4>9.2 &mdash; Hardware that has shipped</h4>
+            <table class="policy-table">
+              <thead>
+                <tr><th>Window (from accepted-quote date)</th><th>Refund</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Within 14 days</td><td>Full refund</td></tr>
+                <tr><td>Within 30 days</td><td>25% restocking fee + shipping</td></tr>
+                <tr><td>Within 45 days</td><td>50% restocking fee + shipping</td></tr>
+                <tr><td>60 days or later</td><td>No refund</td></tr>
+              </tbody>
+            </table>
+          </div>
 
-  <h2>7. Website Availability</h2>
-  <p>We do not guarantee uninterrupted or error-free operation of the website.</p>
+          <div class="subsection">
+            <h4>9.3 &mdash; Hardware that has not shipped</h4>
+            <table class="policy-table">
+              <thead>
+                <tr><th>Window (from accepted-quote date)</th><th>Refund</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Within 14 days</td><td>Full refund</td></tr>
+                <tr><td>Within 30 days</td><td>50% restocking fee</td></tr>
+                <tr><td>Within 45 days</td><td>75% restocking fee</td></tr>
+                <tr><td>60 days or later</td><td>No refund</td></tr>
+              </tbody>
+            </table>
+          </div>
 
-  <h2>8. Governing Law</h2>
-  <p>These Terms are governed by the laws of the State of New York.</p>
+          <div class="subsection">
+            <h4>9.4 &mdash; Processing &amp; declined shipments</h4>
+            <p>Hardware is purchased and processed immediately after payment. If the client declines shipment, they have 14 days to reschedule delivery. If delivery is not rescheduled within that period, the items are returned to the warehouse and the client is responsible for the cost of shipping and processing, in addition to any applicable restocking fees.</p>
+          </div>
 
-  <h2 id="refund-return-policy">9. Refund &amp; Return Policy</h2>
-  <p>By requesting a quote, accepting a quote, or submitting payment, you acknowledge that you have read, understood, and agree to this Refund &amp; Return Policy. Doing business with Damia Technologies constitutes acceptance of these terms.</p>
+          <div class="subsection">
+            <h4>9.5 &mdash; Warranties</h4>
+            <p>Optional warranty plans are available for 12, 24, or 36 months.</p>
+            <p>Implied warranties: Damia Technologies does not waive the implied warranty of merchantability where it applies by law. Hardware purchased without a Damia warranty plan carries no extended or express warranty from Damia; where an implied warranty applies, its duration is limited to the term of any purchased warranty plan to the extent permitted by law. Sales to commercial and business customers are made &ldquo;as is&rdquo; to the fullest extent permitted under the New York Uniform Commercial Code. Nothing in this policy limits any non-waivable rights you may have under applicable New York or federal law. A written copy of this policy is available on request.</p>
+          </div>
+        </div>
+      </div>
 
-  <h3>9.1 When the return window starts</h3>
-  <p>The day count for all refund and restocking tiers below begins on the date the client returns the accepted quote to Damia Technologies — the point at which payment terms and funds have been agreed. It does not begin on the later date that payment is transmitted or that hardware is delivered. The window does not reset for any reason, and Damia Technologies reserves the right to reject any return.</p>
+      <!-- Section 10: Contact -->
+      <div class="card accordion-card" [class.open]="contactOpen">
+        <div class="topline"></div>
+        <button class="accordion-trigger" (click)="contactOpen = !contactOpen" [attr.aria-expanded]="contactOpen">
+          <div class="trigger-row">
+            <div class="trigger-meta">
+              <span class="k">10</span>
+              <h3>Contact</h3>
+            </div>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </button>
+        <div class="accordion-body">
+          <div class="contact-details">
+            <p><strong>Damia Technologies</strong></p>
+            <p>1205 Atlantic Ave</p>
+            <p><a href="mailto:contact@damiatech.com" class="accent">contact&#64;damiatech.com</a></p>
+            <p><a href="tel:+19292244099" class="accent">+1 929 224 4099</a></p>
+          </div>
+        </div>
+      </div>
 
-  <h3>9.2 Hardware that has shipped</h3>
-  <table class="policy-table">
-    <thead><tr><th>Window (from accepted-quote date)</th><th>Refund</th></tr></thead>
-    <tbody>
-      <tr><td>Within 14 days</td><td>Full refund</td></tr>
-      <tr><td>Within 30 days</td><td>25% restocking fee + shipping</td></tr>
-      <tr><td>Within 45 days</td><td>50% restocking fee + shipping</td></tr>
-      <tr><td>60 days or later</td><td>No refund</td></tr>
-    </tbody>
-  </table>
+    </div>
 
-  <h3>9.3 Hardware that has not shipped</h3>
-  <table class="policy-table">
-    <thead><tr><th>Window (from accepted-quote date)</th><th>Refund</th></tr></thead>
-    <tbody>
-      <tr><td>Within 14 days</td><td>Full refund</td></tr>
-      <tr><td>Within 30 days</td><td>50% restocking fee</td></tr>
-      <tr><td>Within 45 days</td><td>75% restocking fee</td></tr>
-      <tr><td>60 days or later</td><td>No refund</td></tr>
-    </tbody>
-  </table>
-
-  <h3>9.4 Processing &amp; declined shipments</h3>
-  <p>Hardware is purchased and processed immediately after payment. If the client declines shipment, they have 14 days to reschedule delivery. If delivery is not rescheduled within that period, the items are returned to the warehouse and the client is responsible for the cost of shipping and processing, in addition to any applicable restocking fees.</p>
-
-  <h3>9.5 Warranties</h3>
-  <p>Optional warranty plans are available for 12, 24, or 36 months.</p>
-  <p>Implied warranties: Damia Technologies does not waive the implied warranty of merchantability where it applies by law. Hardware purchased without a Damia warranty plan carries no extended or express warranty from Damia; where an implied warranty applies, its duration is limited to the term of any purchased warranty plan to the extent permitted by law. Sales to commercial and business customers are made &ldquo;as is&rdquo; to the fullest extent permitted under the New York Uniform Commercial Code. Nothing in this policy limits any non-waivable rights you may have under applicable New York or federal law. A written copy of this policy is available on request.</p>
-
-  <h2>10. Contact</h2>
-  <p>Damia Technologies<br>1205 Atlantic Ave<br><a href="mailto:contact@damiatech.com">contact@damiatech.com</a><br><a href="tel:+19292244099">+1 929 224 4099</a></p>
-
-  <a class="glass-button" routerLink="/">Back to Home</a>
+    <div class="actions">
+      <a class="btn" routerLink="/">
+        <svg class="btn-svg"><rect class="r-base" x="1" y="1" width="98%" height="96%" rx="2"></rect></svg>
+        <span>Back to Home</span>
+      </a>
+    </div>
+  </div>
 </section>

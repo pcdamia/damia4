@@ -1,39 +1,21 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { MatIconModule } from '@angular/material/icon';
-import { RouterModule } from '@angular/router';
+import { Meta, Title } from '@angular/platform-browser';
 
 @Component({
   standalone: true,
   selector: 'app-iot-security',
-  imports: [CommonModule, MatIconModule, RouterModule],
   templateUrl: './iot-security.component.html',
   styleUrls: ['./iot-security.component.scss']
 })
 export class IotSecurityComponent {
-  readonly content = {
-    title: 'IoT Security: Protecting Connected Devices',
-    category: 'Security',
-    date: '2025-06-18',
-    readTime: '8 min read',
-    image: 'assets/insights/network-security.png',
-    sections: [
-      {
-        title: 'Introduction',
-        content: `This article explores iot security: protecting connected devices and provides practical guidance for implementation.`
-      },
-      {
-        title: 'Key Concepts',
-        content: `Understanding the fundamental concepts is crucial for successful implementation.`
-      },
-      {
-        title: 'Best Practices',
-        content: `Following industry best practices ensures optimal results and reduces common pitfalls.`
-      },
-      {
-        title: 'Implementation Guide',
-        content: `A step-by-step approach helps organizations successfully adopt these strategies.`
-      }
-    ]
-  };
+  constructor(private metaService: Meta, private titleService: Title) {
+    this.titleService.setTitle('IoT Security | Damia Technologies');
+    this.metaService.updateTag({ name: 'description', content: 'Protect your IoT devices and networks with our security solutions.' });
+    this.metaService.addTags([
+      { name: 'keywords', content: 'iot security, protection, devices' },
+      { property: 'og:title', content: 'IoT Security | Damia Technologies' },
+      { property: 'og:description', content: 'Protect your IoT devices and networks with our security solutions.' },
+      { property: 'og:image', content: 'https://example.com/assets/insights/iot-security.png' }
+    ]);
+  }
 }

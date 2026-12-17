@@ -1,0 +1,96 @@
+<svg viewBox="0 0 120 80" role="img" [attr.aria-label]="kind() + ' illustration'" aria-hidden="true" focusable="false">
+  @switch (kind()) {
+    @case ('switches') {
+      <rect class="soft" x="8" y="26" width="104" height="30" rx="3" />
+      <rect x="14" y="33" width="9" height="7" rx="1" /><rect x="26" y="33" width="9" height="7" rx="1" />
+      <rect x="38" y="33" width="9" height="7" rx="1" /><rect x="50" y="33" width="9" height="7" rx="1" />
+      <rect x="62" y="33" width="9" height="7" rx="1" /><rect x="74" y="33" width="9" height="7" rx="1" />
+      <rect x="14" y="43" width="9" height="7" rx="1" /><rect x="26" y="43" width="9" height="7" rx="1" />
+      <rect x="38" y="43" width="9" height="7" rx="1" /><rect x="50" y="43" width="9" height="7" rx="1" />
+      <rect x="62" y="43" width="9" height="7" rx="1" /><rect x="74" y="43" width="9" height="7" rx="1" />
+      <rect x="90" y="33" width="16" height="7" rx="1" class="thin" />
+      <circle class="dot" cx="98" cy="47" r="1.8" /><circle class="dot" cx="104" cy="47" r="1.8" />
+    }
+    @case ('wireless') {
+      <g transform="translate(0 8)">
+      <ellipse class="soft" cx="60" cy="56" rx="30" ry="9" />
+      <path d="M30 56v-4c0-5 13-9 30-9s30 4 30 9v4" />
+      <circle class="dot" cx="60" cy="58" r="2" />
+      <path class="thin" d="M44 33a22 22 0 0 1 32 0" /><path d="M36 25a34 34 0 0 1 48 0" /><path class="thin" d="M28 17a46 46 0 0 1 64 0" />
+      </g>
+    }
+    @case ('routers-firewalls') {
+      <rect class="soft" x="10" y="38" width="100" height="26" rx="3" />
+      <path d="M32 38 22 22M88 38l10-16" />
+      <path d="M60 14l13 5v10c0 8-6 12-13 15-7-3-13-7-13-15V19z" />
+      <path class="thin" d="M54 29l4 4 8-8" />
+      <rect x="18" y="47" width="8" height="6" rx="1" /><rect x="30" y="47" width="8" height="6" rx="1" />
+      <rect x="42" y="47" width="8" height="6" rx="1" /><rect x="54" y="47" width="8" height="6" rx="1" />
+      <circle class="dot" cx="94" cy="50" r="2" /><circle class="dot" cx="102" cy="50" r="2" />
+    }
+    @case ('racks-cabling-power') {
+      <rect class="soft" x="22" y="8" width="42" height="64" rx="2" />
+      <path d="M26 20h34M26 32h34M26 44h34M26 56h34" class="thin" />
+      <circle class="dot" cx="56" cy="14" r="1.6" /><circle class="dot" cx="56" cy="26" r="1.6" /><circle class="dot" cx="56" cy="38" r="1.6" />
+      <path d="M64 50c20 0 12 20 30 20h14" /><path class="thin" d="M64 38c24 0 16 14 34 14" />
+      <rect x="100" y="64" width="12" height="12" rx="2" class="soft" />
+    }
+    @case ('networking-other') {
+      <circle class="soft" cx="60" cy="40" r="11" />
+      <circle cx="22" cy="18" r="7" /><circle cx="98" cy="18" r="7" /><circle cx="22" cy="62" r="7" /><circle cx="98" cy="62" r="7" />
+      <path d="M28 22l22 12M92 22L70 34M28 58l22-12M92 58L70 46" />
+      <circle class="dot" cx="60" cy="40" r="3" />
+    }
+    @case ('surveillance') {
+      <path d="M44 10h32" /><path d="M60 10v10" />
+      <path class="soft" d="M34 40a26 26 0 0 1 52 0z" />
+      <path d="M30 40h60v6H30z" />
+      <circle cx="60" cy="52" r="9" /><circle class="dot" cx="60" cy="52" r="3" />
+      <path class="thin" d="M46 70c4 4 24 4 28 0" />
+    }
+    @case ('laptops-chromebooks') {
+      <rect class="soft" x="26" y="12" width="68" height="44" rx="3" />
+      <path d="M12 62h96l-6 8H18z" />
+      <path class="thin" d="M52 64h16" />
+    }
+    @case ('computers') {
+      <rect class="soft" x="14" y="10" width="34" height="60" rx="3" />
+      <circle cx="31" cy="22" r="4" /><path class="thin" d="M20 38h22M20 44h22" />
+      <circle class="dot" cx="31" cy="60" r="2" />
+      <rect x="58" y="16" width="48" height="32" rx="2" /><path d="M82 48v10M72 58h20" />
+    }
+    @case ('displays') {
+      <rect class="soft" x="14" y="10" width="92" height="50" rx="3" />
+      <path d="M60 60v10M44 70h32" />
+      <path class="thin" d="M24 22l26 28" />
+    }
+    @case ('storage') {
+      <rect class="soft" x="22" y="10" width="76" height="16" rx="3" />
+      <rect x="22" y="32" width="76" height="16" rx="3" />
+      <rect x="22" y="54" width="76" height="16" rx="3" />
+      <circle class="dot" cx="32" cy="18" r="2" /><circle class="dot" cx="32" cy="40" r="2" /><circle class="dot" cx="32" cy="62" r="2" />
+      <path class="thin" d="M50 18h38M50 40h38M50 62h38" />
+    }
+    @case ('printers') {
+      <path class="soft" d="M34 8h52v18H34z" />
+      <rect x="16" y="26" width="88" height="30" rx="4" />
+      <path d="M34 46h52v22H34z" /><path class="thin" d="M42 54h36M42 60h24" />
+      <circle class="dot" cx="94" cy="34" r="2" />
+    }
+    @case ('accessories') {
+      <rect class="soft" x="10" y="30" width="68" height="30" rx="3" />
+      <path class="thin" d="M18 38h4M28 38h4M38 38h4M48 38h4M58 38h4M68 38h4M18 46h4M28 46h4M38 46h24M68 46h4M18 54h52" />
+      <rect x="88" y="26" width="22" height="34" rx="11" /><path d="M99 26v14M88 40h22" />
+    }
+    @case ('licensing') {
+      <path class="soft" d="M32 8h38l18 18v46H32z" />
+      <path d="M70 8v18h18" />
+      <path class="thin" d="M42 38h36M42 46h36" />
+      <circle cx="56" cy="62" r="7" /><path d="M63 62h14M71 62v5" />
+    }
+    @default {
+      <path class="soft" d="M60 8l38 16v32L60 72 22 56V24z" />
+      <path d="M22 24l38 16 38-16M60 40v32" />
+    }
+  }
+</svg>

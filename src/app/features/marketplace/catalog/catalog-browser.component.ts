@@ -1,5 +1,6 @@
 import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { CONTACT } from '../../../shared/contact.config';
+import { ProductArtComponent } from './product-art.component';
 import { CatalogProduct, CatalogSection, CatalogService, matchesQuery } from './catalog.service';
 import { QuoteListService } from './quote-list.service';
 
@@ -8,6 +9,7 @@ const PAGE_SIZE = 24;
 @Component({
   standalone: true,
   selector: 'app-catalog-browser',
+  imports: [ProductArtComponent],
   templateUrl: './catalog-browser.component.html',
   styleUrls: ['./catalog-browser.component.scss'],
 })
@@ -24,6 +26,10 @@ export class CatalogBrowserComponent {
   protected readonly loading = signal(true);
   protected readonly visibleCount = signal(PAGE_SIZE);
   private readonly products = signal<CatalogProduct[]>([]);
+
+  protected artFor(p: CatalogProduct): string {
+    return p.sectionId ?? this.activeId();
+  }
 
   protected readonly active = computed(() => this.sections().find((s) => s.id === this.activeId()));
   protected readonly matches = computed(() => this.products().filter((p) => matchesQuery(p, this.query())));

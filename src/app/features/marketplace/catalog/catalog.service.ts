@@ -16,6 +16,7 @@ export interface CatalogProduct {
   manufacturer: string;
   /** Set only on results from an all-equipment search. */
   section?: string;
+  sectionId?: string;
 }
 
 interface CatalogIndex {
@@ -57,7 +58,7 @@ export class CatalogService {
   async loadAll(): Promise<CatalogProduct[]> {
     const sections = this.index()?.sections ?? [];
     const lists = await Promise.all(
-      sections.map(async (s) => (await this.loadSection(s)).map((p) => ({ ...p, section: s.label }))),
+      sections.map(async (s) => (await this.loadSection(s)).map((p) => ({ ...p, section: s.label, sectionId: s.id }))),
     );
     return lists.flat();
   }

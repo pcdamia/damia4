@@ -50,6 +50,7 @@
       <ul class="grid">
         @for (p of shown(); track p.partNumber) {
           <li class="prod">
+            <app-product-art class="art" [kind]="artFor(p)" />
             <span class="mfr">{{ p.manufacturer || 'Manufacturer' }}@if (p.section) { · {{ p.section }} }</span>
             <h3>{{ p.title }}</h3>
             <span class="pn">{{ p.partNumber }}</span>

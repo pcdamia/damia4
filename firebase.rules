@@ -14,27 +14,6 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
-    // Marketplace quote requests: public create with a strict shape, never readable by clients.
-    match /marketplace_quotes/{document} {
-      allow create: if request.resource.data.keys().hasOnly(
-          ['name', 'organisation', 'title', 'email', 'phone', 'notes', 'items', 'submittedAt', 'status', 'source'])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 120
-        && request.resource.data.organisation is string
-        && request.resource.data.organisation.size() > 0 && request.resource.data.organisation.size() <= 160
-        && request.resource.data.email is string
-        && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
-        && request.resource.data.email.size() <= 200
-        && request.resource.data.title is string && request.resource.data.title.size() <= 120
-        && request.resource.data.phone is string && request.resource.data.phone.size() <= 40
-        && request.resource.data.notes is string && request.resource.data.notes.size() <= 2000
-        && request.resource.data.items is list
-        && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 50
-        && request.resource.data.status == 'new'
-        && request.resource.data.source == 'marketplace';
-      allow read, update, delete: if false;
-    }
-
     // Everything else is server-only (Admin SDK in Cloud Functions).
     match /{document=**} {
       allow read, write: if false;

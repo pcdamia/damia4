@@ -3,74 +3,41 @@
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="quote-title">
     <button type="button" class="x" (click)="close()" aria-label="Close quote list">×</button>
 
-    @if (status() === 'sent') {
-      <div class="done">
-        <span class="eyebrow">// Request received</span>
-        <h2 id="quote-title">Thanks. We're on it.</h2>
-        <p>Expect itemized pricing within 72 hours. A confirmation is on its way to your inbox. Anything urgent? Call {{ contact.phoneDisplay }}.</p>
-        <button type="button" class="btn-primary" (click)="close()">Back to the marketplace</button>
-      </div>
+    <span class="eyebrow">// Your quote</span>
+    <h2 id="quote-title">Review &amp; email your list</h2>
+
+    @if (!quote.lines().length) {
+      <p class="empty">Your quote list is empty. Add equipment from the catalog.</p>
     } @else {
-      <span class="eyebrow">// Your quote</span>
-      <h2 id="quote-title">Review &amp; request pricing</h2>
+      <ul class="lines">
+        @for (line of quote.lines(); track line.partNumber) {
+          <li>
+            <div class="what">
+              <b>{{ line.title }}</b>
+              <span>{{ line.manufacturer }} · {{ line.partNumber }}</span>
+            </div>
+            <input class="qty" type="number" min="1" [max]="maxQty" [value]="line.qty"
+                   [attr.aria-label]="'Quantity for ' + line.title" (change)="changeQty(line.partNumber, $any($event.target).value)" />
+            <button type="button" class="rm" (click)="quote.remove(line.partNumber)" [attr.aria-label]="'Remove ' + line.title">Remove</button>
+          </li>
+        }
+      </ul>
 
-      @if (!quote.lines().length) {
-        <p class="empty">Your quote list is empty. Add equipment from the catalog.</p>
-      } @else {
-        <ul class="lines">
-          @for (line of quote.lines(); track line.partNumber) {
-            <li>
-              <div class="what">
-                <b>{{ line.title }}</b>
-                <span>{{ line.manufacturer }} · {{ line.partNumber }}</span>
-              </div>
-              <input class="qty" type="number" min="1" [max]="maxQty" [value]="line.qty"
-                     [attr.aria-label]="'Quantity for ' + line.title" (change)="changeQty(line.partNumber, $any($event.target).value)" />
-              <button type="button" class="rm" (click)="quote.remove(line.partNumber)" [attr.aria-label]="'Remove ' + line.title">Remove</button>
-            </li>
-          }
-        </ul>
-
-        <form [formGroup]="form" (ngSubmit)="send()" novalidate>
-          <div class="row">
-            <label>Your name
-              <input formControlName="name" autocomplete="name" required />
-              @if (form.controls.name.touched && form.controls.name.invalid) { <small>Required.</small> }
-            </label>
-            <label>School or company
-              <input formControlName="organisation" autocomplete="organization" required />
-              @if (form.controls.organisation.touched && form.controls.organisation.invalid) { <small>Required.</small> }
-            </label>
-          </div>
-          <div class="row">
-            <label>Email
-              <input type="email" formControlName="email" autocomplete="email" required />
-              @if (form.controls.email.touched && form.controls.email.invalid) { <small>Enter a valid email.</small> }
-            </label>
-            <label><span>Phone <span class="opt">(optional)</span></span>
-              <input type="tel" formControlName="phone" autocomplete="tel" />
-            </label>
-          </div>
-          <label><span>Role <span class="opt">(optional)</span></span>
-            <input formControlName="title" autocomplete="organization-title" />
-          </label>
-          <label><span>Anything we should know? <span class="opt">(optional)</span></span>
-            <textarea formControlName="notes" rows="3" placeholder="E-Rate funding year, site count, timeline…"></textarea>
-          </label>
-          <input class="hp" type="text" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-          @if (status() === 'failed') {
-            <p class="err" role="alert">That didn't send. Try again, or email {{ contact.email }} / call {{ contact.phoneDisplay }}.</p>
-          }
-          <div class="actions">
-            <button type="button" class="btn-ghost" (click)="close()">Keep browsing</button>
-            <button type="submit" class="btn-primary" [disabled]="status() === 'sending'">
-              {{ status() === 'sending' ? 'Sending…' : 'Request quote' }}
-            </button>
-          </div>
-          <p class="fine">No payment is taken. We reply with itemized pricing, and nothing is ordered until you approve it.</p>
-        </form>
-      }
+      <div class="actions">
+        <button type="button" class="btn-ghost" (click)="close()">Keep browsing</button>
+        <a class="btn-primary" [href]="mailto()" (click)="emailOpened()">Email quote request</a>
+      </div>
+      <p class="fine">
+        This opens your email app with the list filled in, addressed to {{ contact.email }}. Add your name and school or company, then send.
+        We reply with itemized pricing within 72 hours. Nothing is ordered until you approve it.
+      </p>
+      <p class="fine">
+        No email app?
+        <button type="button" class="linklike" (click)="copy()">Copy the list</button>
+        and send it to {{ contact.email }}.
+        @if (copyState() === 'copied') { <b class="ok">Copied.</b> }
+        @if (copyState() === 'failed') { <b class="bad">Couldn't copy. Select the items above instead.</b> }
+      </p>
     }
   </div>
 }

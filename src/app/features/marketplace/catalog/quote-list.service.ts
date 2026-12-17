@@ -9,7 +9,7 @@ export interface QuoteLine {
   qty: number;
 }
 
-export const MAX_QUOTE_LINES = 50;
+export const MAX_QUOTE_LINES = 25;
 export const MAX_QTY = 9999;
 const STORAGE_KEY = 'damia.quote';
 

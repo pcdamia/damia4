@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Damia Technologies · Home redesign mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied from src/styles/_damia.scss so the mockup matches the live theme */
+:root[data-theme='light']{
+  --bg:#fdfaf2; --bg-2:#f7f1e3; --ink:#1a1810; --muted:#6b6453;
+  --surface:#ffffff; --surface-2:#fcf9f0; --border:#e2d9c8; --border-strong:#cbb894;
+  --m1:#b8860b; --m2:#d4af37; --m3:#f9e4b7; --metal-text:#8b6e41;
+  --accent:#aa8a3e; --accent-ink:#ffffff;
+  --lattice:rgba(212,175,55,.12); --shadow:0 20px 50px -15px rgba(139,110,65,.3);
+  --band:#1a1810; --band-ink:#f9e4b7; --band-muted:#cbb894;
+}
+:root[data-theme='dark']{
+  --bg:#121416; --bg-2:#0d0f11; --ink:#f2f2f2; --muted:#a0a0a0;
+  --surface:#1c1e22; --surface-2:#25282d; --border:#383c42; --border-strong:#5a6069;
+  --m1:#7f8c8d; --m2:#bdc3c7; --m3:#ecf0f1; --metal-text:#ced4da;
+  --accent:#ffffff; --accent-ink:#121416;
+  --lattice:rgba(189,195,199,.08); --shadow:0 30px 70px -20px rgba(0,0,0,.9);
+  --band:#0d0f11; --band-ink:#ecf0f1; --band-muted:#a0a0a0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.6;
+  transition:background .5s,color .5s}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--metal-text);font-weight:500}
+.metal{background:linear-gradient(100deg,var(--m1),var(--m2) 55%,var(--m1));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3,h4{font-family:"IBM Plex Sans",sans-serif;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.015em;font-weight:700}
+section{padding:84px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px;flex-wrap:wrap}
+.sec-head p{max-width:52ch;color:var(--muted);margin:10px 0 0;font-size:17px}
+
+/* buttons: solid primary + quiet secondary (replaces the animated outline-only pair) */
+.btn{font-family:"IBM Plex Sans";font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+  padding:16px 28px;border-radius:2px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(100deg,var(--m1),var(--m2));color:#1a1810;box-shadow:0 10px 28px -10px color-mix(in srgb,var(--m1) 70%,transparent)}
+:root[data-theme='dark'] .btn-primary{background:linear-gradient(100deg,#9aa5a6,#ecf0f1);color:#121416}
+.btn-ghost{border-color:var(--border-strong);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--m2)}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.arrow{transition:transform .2s}.btn:hover .arrow,.link:hover .arrow{transform:translateX(4px)}
+.link{color:var(--accent);text-decoration:none;font-weight:600;font-size:14.5px;display:inline-flex;gap:8px}
+:root[data-theme='light'] .link{color:#8b6e41}
+
+/* ===== announcement bar ===== */
+.announce{background:var(--band);color:var(--band-ink);font-size:13.5px}
+.announce .wrap{display:flex;justify-content:center;align-items:center;gap:14px;padding:10px 28px;flex-wrap:wrap;text-align:center}
+.pulse{width:8px;height:8px;border-radius:50%;background:#e0a526;box-shadow:0 0 0 0 rgba(224,165,38,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(224,165,38,0)}100%{box-shadow:0 0 0 0 rgba(224,165,38,0)}}
+.announce a{color:var(--band-ink);font-weight:700;text-underline-offset:3px}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.wordmark{font-family:"IBM Plex Sans";font-weight:700;font-size:21px;letter-spacing:.18em;line-height:1}
+.wordmark small{display:block;font-family:"IBM Plex Mono";font-weight:600;font-size:9.5px;letter-spacing:.25em;color:var(--metal-text);margin-top:5px}
+.links{display:flex;gap:26px;align-items:center}
+.links a{font-size:14.5px;font-weight:500;color:var(--metal-text);text-decoration:none}
+.links a:hover{color:var(--m2)}
+.links .pill{background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:2px;font-weight:600}
+.links .hot{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:600}
+.links .hot i{font-style:normal;font-family:"IBM Plex Mono";font-size:9.5px;letter-spacing:.14em;background:var(--accent);color:var(--accent-ink);padding:2px 6px;border-radius:2px}
+.toggle{width:46px;height:24px;border-radius:13px;border:1px solid var(--border-strong);background:var(--surface-2);position:relative;cursor:pointer;padding:0}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--m3),var(--m2) 45%,var(--m1));transition:left .35s}
+:root[data-theme='dark'] .toggle::after{left:25px}
+@media(max-width:900px){.links a:not(.pill){display:none}.links{gap:14px}}
+
+/* ===== hero ===== */
+.hero{padding:72px 0 88px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--m2) 22%,transparent),transparent 62%),
+  linear-gradient(60deg,var(--lattice) 1px,transparent 1px),linear-gradient(-60deg,var(--lattice) 1px,transparent 1px);
+  background-size:auto,46px 80px,46px 80px;mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center}
+.tagrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tag{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:2px;border:1px solid var(--border-strong);color:var(--metal-text);background:var(--surface)}
+.tag.solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.02;letter-spacing:-.03em;font-weight:700;margin:0}
+.hero .lead{font-size:19px;color:var(--muted);max-width:52ch;margin:24px 0 34px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.proof{display:flex;gap:30px;margin-top:44px;padding-top:26px;border-top:1px solid var(--border);flex-wrap:wrap}
+.proof b{display:block;font-family:"IBM Plex Sans";font-size:26px;font-weight:700;line-height:1.1}
+.proof span{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--metal-text)}
+
+/* E-Rate path card */
+.path{background:var(--surface);border:1px solid color-mix(in srgb,var(--m2) 50%,var(--border));border-radius:2px;box-shadow:var(--shadow);padding:30px;position:relative}
+.path .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.path h3{font-size:22px;font-weight:700}
+.path .sub{color:var(--muted);font-size:14.5px;margin:0 0 22px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--border);align-items:start}
+.step .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:"IBM Plex Mono";font-size:12px;font-weight:600;
+  border:1.5px solid var(--m2);color:var(--metal-text)}
+.step.us .n{background:linear-gradient(135deg,var(--m1),var(--m2));color:#1a1810;border-color:transparent}
+:root[data-theme='dark'] .step.us .n{background:linear-gradient(135deg,#9aa5a6,#ecf0f1);color:#121416}
+.step b{display:block;font-size:15.5px}
+.step span{font-size:13.5px;color:var(--muted)}
+.step em{font-style:normal;font-family:"IBM Plex Mono";font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-left:6px}
+:root[data-theme='light'] .step em{color:#8b6e41}
+.path .foot{margin-top:6px;padding-top:18px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.path .foot small{color:var(--muted);font-size:13px}
+
+/* ===== E-Rate band ===== */
+.erate{background:var(--band);color:var(--band-ink);position:relative;overflow:hidden}
+.erate::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background:linear-gradient(60deg,rgba(212,175,55,.09) 1px,transparent 1px),linear-gradient(-60deg,rgba(212,175,55,.09) 1px,transparent 1px);background-size:46px 80px}
+.erate .wrap{position:relative}
+.erate .eyebrow{color:var(--band-muted)}
+.erate .sec-head p{color:var(--band-muted)}
+.erate .cat .link,:root[data-theme='light'] .erate .cat .link{color:var(--band-ink);font-weight:700}
+.erate .sec-head h2{color:#fff}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cat{border:1px solid rgba(249,228,183,.22);background:rgba(255,255,255,.04);border-radius:2px;padding:32px;display:flex;flex-direction:column}
+.cat.feature{border-color:var(--m2);background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(255,255,255,.03))}
+:root[data-theme='dark'] .cat.feature{border-color:#bdc3c7;background:linear-gradient(160deg,rgba(189,195,199,.14),rgba(255,255,255,.03))}
+.cat .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cat .code{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--band-muted)}
+.cat .flag{font-family:"IBM Plex Mono";font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--m2);color:#1a1810;padding:4px 9px;border-radius:2px;font-weight:600}
+:root[data-theme='dark'] .cat .flag{background:#ecf0f1}
+.cat h3{font-size:26px;color:#fff;font-weight:700;margin-bottom:8px}
+.cat p{color:var(--band-muted);margin:0 0 20px;font-size:15.5px}
+.cat ul{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.cat li{font-size:14.5px;display:flex;gap:9px;align-items:center}
+.cat li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--m2);flex:none}
+.cat .link{margin-top:auto;color:var(--band-ink)}
+.discount{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(249,228,183,.22);border-radius:2px}
+.discount div{padding:26px 28px;border-right:1px solid rgba(249,228,183,.22)}
+.discount div:last-child{border:0}
+.discount b{display:block;font-family:"IBM Plex Sans";font-size:40px;line-height:1;color:#fff;letter-spacing:-.02em}
+.discount span{font-size:14px;color:var(--band-muted);display:block;margin-top:8px}
+
+/* ===== marketplace ===== */
+.mkt{background:var(--bg-2)}
+.mkt-lead{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:stretch;margin-bottom:28px}
+.mkt-banner{background:var(--surface);border:1px solid color-mix(in srgb,var(--m2) 50%,var(--border));border-radius:2px;padding:38px;box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.mkt-banner::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--m2) 28%,transparent),transparent 70%)}
+.mkt-banner h2{margin:12px 0 12px;position:relative}
+.mkt-banner p{color:var(--muted);margin:0 0 26px;font-size:17px;max-width:46ch;position:relative}
+.mkt-banner .cta-row{position:relative}
+.mkt-points{display:grid;gap:14px}
+.mkt-points>div{display:grid;grid-template-columns:48px 1fr;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:20px 22px;align-items:center}
+.ico{width:48px;height:48px;border-radius:2px;display:grid;place-items:center;background:color-mix(in srgb,var(--m2) 18%,var(--surface));color:var(--metal-text)}
+.ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mkt-points b{display:block;font-size:16px}
+.mkt-points span{font-size:14px;color:var(--muted)}
+
+.shelf-label{display:flex;align-items:center;gap:16px;margin:36px 0 18px}
+.shelf-label span{white-space:nowrap}
+.shelf-label::after{content:"";flex:1;height:1px;background:var(--border-strong)}
+.hw{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:24px;display:flex;flex-direction:column;position:relative;transition:transform .25s,border-color .25s,box-shadow .25s;text-decoration:none}
+.prod:hover{transform:translateY(-5px);border-color:var(--m2);box-shadow:var(--shadow)}
+.prod .ico{width:56px;height:56px;margin-bottom:18px}
+.prod .ico svg{width:32px;height:32px}
+.prod h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.prod p{color:var(--muted);font-size:14px;margin:0 0 18px;flex:1}
+.prod .meta{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border);font-size:13px}
+.prod .meta .badge{font-family:"IBM Plex Mono";font-size:9px;letter-spacing:.13em;text-transform:uppercase;padding:4px 8px;border-radius:2px;background:color-mix(in srgb,var(--m2) 22%,transparent);color:var(--metal-text);font-weight:600}
+:root[data-theme='dark'] .prod .meta .badge{background:rgba(236,240,241,.12);color:#ecf0f1}
+.prod .rank{position:absolute;top:14px;right:16px;font-family:"IBM Plex Mono";font-size:11px;color:var(--border-strong)}
+.more-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prod.slim{padding:18px 20px;flex-direction:row;align-items:center;gap:14px}
+.prod.slim .ico{width:40px;height:40px;margin:0;flex:none}
+.prod.slim .ico svg{width:22px;height:22px}
+.prod.slim b{font-size:15px;display:block;font-weight:600}
+.prod.slim span{font-size:12.5px;color:var(--muted)}
+
+/* ===== solutions / doors ===== */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.door{background:var(--surface);border:1px solid var(--border);border-radius:2px;padding:30px;display:flex;flex-direction:column;transition:border-color .25s,transform .25s;text-decoration:none}
+.door:hover{border-color:var(--m2);transform:translateY(-4px)}
+.door .k{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--metal-text)}
+.door h3{font-size:24px;font-weight:700;margin:10px 0}
+.door p{color:var(--muted);margin:0 0 22px;font-size:15.5px;flex:1}
+
+/* ===== pillars ===== */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border);border-radius:2px;overflow:hidden;background:var(--surface)}
+.pillar{padding:30px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.pillar:nth-child(3n){border-right:0}.pillar:nth-last-child(-n+3){border-bottom:0}
+.pillar .ico{margin-bottom:16px}
+.pillar h4{font-size:18px;font-weight:600;margin-bottom:6px}
+.pillar p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* ===== final CTA ===== */
+.final{padding:0 0 96px}
+.final-card{background:var(--band);color:var(--band-ink);border-radius:2px;padding:64px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.final-card::before{content:"";position:absolute;inset:0;opacity:.5;background:linear-gradient(60deg,rgba(212,175,55,.1) 1px,transparent 1px),linear-gradient(-60deg,rgba(212,175,55,.1) 1px,transparent 1px);background-size:46px 80px}
+.final-card>*{position:relative}
+.final-card h2{color:#fff;font-size:clamp(28px,3.6vw,44px)}
+.final-card p{color:var(--band-muted);margin:14px 0 0;font-size:17px;max-width:48ch}
+.final-card .cta-col{display:grid;gap:12px}
+.final-card .btn-ghost{color:var(--band-ink);border-color:rgba(249,228,183,.4)}
+.final-card .btn{justify-content:center}
+
+.note{background:#fff7d6;border:1px dashed #b8860b;color:#4a3a05;font-size:13px;padding:10px 16px;text-align:center}
+:root[data-theme='dark'] .note{background:#2b2a1a;color:#e6dca8}
+
+@media(max-width:1000px){
+  .hero-grid,.mkt-lead,.cats,.final-card{grid-template-columns:minmax(0,1fr)}
+  .hw,.more-row{grid-template-columns:repeat(2,1fr)}
+  .doors,.pillars{grid-template-columns:1fr}
+  .pillar{border-right:0!important;border-bottom:1px solid var(--border)!important}
+  .discount{grid-template-columns:1fr}.discount div{border-right:0;border-bottom:1px solid rgba(249,228,183,.22)}
+  .final-card{padding:36px 28px}
+  section{padding:60px 0}
+}
+@media(max-width:560px){.hw,.more-row,.cat ul{grid-template-columns:minmax(0,1fr)}.hero{padding-top:44px}.wrap{padding:0 18px}.wordmark{font-size:18px}.brand img{height:38px}.path,.mkt-banner,.cat{padding:22px}.discount b{font-size:32px}.sec-head{margin-bottom:28px}}
+</style>
+</head>
+<body>
+
+<div class="note">Design mockup, not the live site. Dates and funding figures are placeholders until confirmed against USAC.</div>
+
+<div class="announce">
+  <div class="wrap">
+    <span class="pulse"></span>
+    <span><b>E-Rate FY2027 is open.</b> Schools and libraries are filing now. Get your network hardware scoped and quoted before the window closes.</span>
+    <a href="#erate">See how it works →</a>
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <img src="../../public/assets/logos/v3/damia_logo_3_gold_main.png" alt="" onerror="this.style.display='none'">
+      <span class="wordmark">DAMIA<small>Technologies</small></span>
+    </a>
+    <nav class="links">
+      <a href="#">Services</a>
+      <a href="#">Schools</a>
+      <a href="#erate" class="hot">E-Rate <i>NEW</i></a>
+      <a href="#marketplace" class="hot">Marketplace</a>
+      <a href="#">Insights</a>
+      <button class="toggle" aria-label="Toggle theme" onclick="const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light'"></button>
+      <a href="#" class="pill">Book a consult</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tagrow">
+        <span class="tag solid">E-Rate certified</span>
+        <span class="tag">FY2027 filing season</span>
+        <span class="tag">Brooklyn · NYC schools</span>
+      </div>
+      <h1>Let E-Rate pay for your <span class="metal">school network.</span></h1>
+      <p class="lead">Switches, routers and wireless access points, funded at 20–90% through E-Rate. We handle the eligibility check, the paperwork and the install, so your network gets built and your budget stays intact.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#erate">Check E-Rate eligibility <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#marketplace">Shop network hardware</a>
+      </div>
+      <div class="proof">
+        <div><b>20–90%</b><span>E-Rate discount range</span></div>
+        <div><b>20+ yrs</b><span>Enterprise IT</span></div>
+        <div><b>1 day</b><span>Response commitment</span></div>
+      </div>
+    </div>
+
+    <aside class="path" aria-label="E-Rate process">
+      <div class="head"><h3>Your E-Rate path</h3><span class="tag">4 steps</span></div>
+      <p class="sub">We run the technical side at every step.</p>
+      <div class="step us"><div class="n">01</div><div><b>Scope your needs <em>Free</em></b><span>Site walk, wireless survey and an eligible-equipment list.</span></div></div>
+      <div class="step"><div class="n">02</div><div><b>File Form 470 → 471</b><span>Competitive bidding, then your funding request.</span></div></div>
+      <div class="step"><div class="n">03</div><div><b>Funding approved</b><span>USAC issues your commitment letter.</span></div></div>
+      <div class="step us"><div class="n">04</div><div><b>We install &amp; invoice</b><span>Hardware, cabling, config and documentation.</span></div></div>
+      <div class="foot"><small>No cost to find out what you qualify for.</small><a class="link" href="#">Start the free review <span class="arrow">→</span></a></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== E-RATE ===== -->
+<section class="erate" id="erate">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">// E-Rate for schools &amp; libraries</span>
+        <h2 style="margin-top:12px">Know what E-Rate covers.</h2>
+      </div>
+      <p>The federal program discounts the connectivity and internal network gear schools need. Most of what we install falls under Category 2.</p>
+    </div>
+
+    <div class="cats">
+      <div class="cat">
+        <div class="top"><span class="code">Category 1</span></div>
+        <h3>Internet &amp; connectivity</h3>
+        <p>Getting bandwidth to the building.</p>
+        <ul>
+          <li>Fiber &amp; broadband</li>
+          <li>Internet access</li>
+          <li>Data transmission</li>
+          <li>WAN circuits</li>
+        </ul>
+        <a class="link" href="#">Talk to us about C1 <span class="arrow">→</span></a>
+      </div>
+      <div class="cat feature">
+        <div class="top"><span class="code">Category 2</span><span class="flag">Our specialty</span></div>
+        <h3>Internal network equipment</h3>
+        <p>Everything that moves data inside the building, and where we do most of our work.</p>
+        <ul>
+          <li>Network switches</li>
+          <li>Routers &amp; firewalls</li>
+          <li>Wireless access points</li>
+          <li>Structured cabling</li>
+          <li>Racks &amp; cabinets</li>
+          <li>Managed Wi-Fi</li>
+        </ul>
+        <a class="link" href="#marketplace">Shop Category 2 hardware <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="discount">
+      <div><b>20–90%</b><span>Discount on eligible services, set by your district's poverty level and urban/rural status.</span></div>
+      <div><b>5-year</b><span>Category 2 budget cycle per school, so you can plan upgrades ahead.</span></div>
+      <div><b>$0</b><span>To find out whether your school qualifies and what to ask for.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARKETPLACE ===== -->
+<section class="mkt" id="marketplace">
+  <div class="wrap">
+    <div class="mkt-lead">
+      <div class="mkt-banner">
+        <span class="eyebrow">// The Damia Marketplace</span>
+        <h2>Network hardware, <span class="metal">quoted fast.</span></h2>
+        <p>Pre-vetted switches, routers and access points, sized for your building and priced for E-Rate. Pick a category, tell us your site, and get a quote within a day.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#">Browse the marketplace <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#">Request a bulk quote</a>
+        </div>
+      </div>
+      <div class="mkt-points">
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/></svg></div>
+          <p style="margin:0"><b>E-Rate eligibility flagged</b><span>Every item shows whether it qualifies as Category 2.</span></p>
+        </div>
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h13v10H3z"/><path d="M16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div>
+          <p style="margin:0"><b>Sourced, delivered, installed</b><span>Procurement through rack-and-stack by one team.</span></p>
+        </div>
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          <p style="margin:0"><b>Itemized quotes</b><span>No hidden line items, ready to attach to a Form 471.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shelf-label"><span class="eyebrow">// Network hardware · E-Rate Category 2</span></div>
+    <div class="hw">
+      <a class="prod" href="#">
+        <span class="rank">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="9" width="20" height="7" rx="1"/><path d="M6 12.5h.01M9 12.5h.01M12 12.5h.01M15 12.5h.01M18 12.5h.01"/></svg></div>
+        <h3>Switches</h3>
+        <p>PoE+ access and 10G aggregation, from classroom closets to core.</p>
+        <div class="meta"><span class="badge">E-Rate Cat 2</span><span class="link">Quote →</span></div>
+      </a>
+      <a class="prod" href="#">
+        <span class="rank">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="18" height="6" rx="1"/><path d="M7 15h.01M11 15h.01"/><path d="M8 9a6 6 0 018 0M10.5 6.5a2.6 2.6 0 013 0"/></svg></div>
+        <h3>Routers &amp; Firewalls</h3>
+        <p>Content filtering and CIPA-ready security at the edge.</p>
+        <div class="meta"><span class="badge">E-Rate Cat 2</span><span class="link">Quote →</span></div>
+      </a>
+      <a class="prod" href="#">
+        <span class="rank">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="2"/><path d="M7.5 9.5a6.4 6.4 0 019 0M4.5 6.5a10.6 10.6 0 0115 0M9.7 11.7a3.2 3.2 0 014.6 0"/></svg></div>
+        <h3>Wireless Access Points</h3>
+        <p>Wi-Fi 6/6E for dense classrooms, gyms and cafeterias.</p>
+        <div class="meta"><span class="badge">E-Rate Cat 2</span><span class="link">Quote →</span></div>
+      </a>
+      <a class="prod" href="#">
+        <span class="rank">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="1"/><path d="M5 8h14M5 14h14M9 5h.01M9 11h.01M9 17h.01"/></svg></div>
+        <h3>Racks, Cabling &amp; Power</h3>
+        <p>Cat6/6A, fiber, patch panels, cabinets and UPS backup.</p>
+        <div class="meta"><span class="badge">E-Rate Cat 2</span><span class="link">Quote →</span></div>
+      </a>
+    </div>
+
+    <div class="shelf-label"><span class="eyebrow">// Also in the marketplace</span></div>
+    <div class="more-row">
+      <a class="prod slim" href="#"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8"/></svg></div><p style="margin:0"><b>Student devices</b><span>Chromebooks &amp; carts</span></p></a>
+      <a class="prod slim" href="#"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5v2H3zM5 11v7M12 11v7M19 11v7M3 20h18"/></svg></div><p style="margin:0"><b>Security &amp; cameras</b><span>Surveillance, access</span></p></a>
+      <a class="prod slim" href="#"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><p style="margin:0"><b>Licensing</b><span>Software &amp; subscriptions</span></p></a>
+      <a class="prod slim" href="#"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></div><p style="margin:0"><b>Managed services</b><span>Help desk &amp; monitoring</span></p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOORS ===== -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">// Ways to buy</span><h2 style="margin-top:12px">Packs equip you. Projects transform you.</h2></div>
+      <p>Start with a bundle, or scope a full build with us.</p>
+    </div>
+    <div class="doors">
+      <a class="door" href="#"><span class="k">Audience packs</span><h3>Equip the team</h3><p>Precision-bundled hardware for students, staff and offices, in three tiers.</p><span class="link">Access tiers <span class="arrow">→</span></span></a>
+      <a class="door" href="#"><span class="k">Solution packs</span><h3>Solve the problem</h3><p>Rapid-deployment security, development and managed-service bundles.</p><span class="link">View solutions <span class="arrow">→</span></span></a>
+      <a class="door" href="#"><span class="k">Core projects</span><h3>Transform the system</h3><p>Full overhauls and bespoke builds for high-stakes environments.</p><span class="link">Request a quote <span class="arrow">→</span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PILLARS ===== -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">// What we do</span><h2 style="margin-top:12px">One senior team, end to end.</h2></div>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div><h4>Vendor management</h4><p>Discounted procurement, licensing and hardware sourcing.</p></div>
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h4>Precision installation</h4><p>Stable, fast, scalable networks deployed correctly the first time.</p></div>
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></div><h4>Professional services</h4><p>Managed IT, AI integration and custom software.</p></div>
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/></svg></div><h4>Security &amp; surveillance</h4><p>Camera systems and biometric access control.</p></div>
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.6 1.5A3.3 3.3 0 0117 18z"/></svg></div><h4>Cloud architecture</h4><p>Workspace administration and hybrid cloud strategy.</p></div>
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7H4V5h9"/></svg></div><h4>Operational review</h4><p>Audits that protect continuity and peak performance.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final">
+  <div class="wrap">
+    <div class="final-card">
+      <div>
+        <span class="eyebrow" style="color:var(--band-muted)">// Don't miss the window</span>
+        <h2 style="margin-top:12px">Find out what E-Rate can fund for your school.</h2>
+        <p>A free 30-minute review covers eligibility, a draft equipment list and the filing timeline.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-primary" href="#">Book the free review <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="#marketplace">Browse the marketplace</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

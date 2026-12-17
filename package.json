@@ -2,6 +2,8 @@
   "name": "damia4",
   "version": "3.0.0",
   "scripts": {
+    "catalog": "node scripts/catalog/build-catalog.mjs",
+    "catalog:test": "node --test scripts/catalog/catalog.test.mjs",
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build && cp dist/damia4/browser/index.html dist/damia4/browser/404.html",

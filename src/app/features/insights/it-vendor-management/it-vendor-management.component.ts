@@ -1,21 +1,39 @@
 import { Component } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'app-it-vendor-management',
+  imports: [CommonModule, MatIconModule, RouterModule],
   templateUrl: './it-vendor-management.component.html',
   styleUrls: ['./it-vendor-management.component.scss']
 })
 export class ItVendorManagementComponent {
-  constructor(private metaService: Meta, private titleService: Title) {
-    this.titleService.setTitle('IT Vendor Management | Damia Technologies');
-    this.metaService.updateTag({ name: 'description', content: 'Build strong partnerships with our IT vendor management solutions.' });
-    this.metaService.addTags([
-      { name: 'keywords', content: 'it vendor management, partnerships, solutions' },
-      { property: 'og:title', content: 'IT Vendor Management | Damia Technologies' },
-      { property: 'og:description', content: 'Build strong partnerships with our IT vendor management solutions.' },
-      { property: 'og:image', content: 'https://example.com/assets/insights/it-vendor-management.png' }
-    ]);
-  }
+  readonly content = {
+    title: 'IT Vendor Management: Building Strong Partnerships',
+    category: 'Planning',
+    date: '2025-07-09',
+    readTime: '6 min read',
+    image: 'assets/insights/budget-planning.png',
+    sections: [
+      {
+        title: 'Introduction',
+        content: `This article explores it vendor management: building strong partnerships and provides practical guidance for implementation.`
+      },
+      {
+        title: 'Key Concepts',
+        content: `Understanding the fundamental concepts is crucial for successful implementation.`
+      },
+      {
+        title: 'Best Practices',
+        content: `Following industry best practices ensures optimal results and reduces common pitfalls.`
+      },
+      {
+        title: 'Implementation Guide',
+        content: `A step-by-step approach helps organizations successfully adopt these strategies.`
+      }
+    ]
+  };
 }

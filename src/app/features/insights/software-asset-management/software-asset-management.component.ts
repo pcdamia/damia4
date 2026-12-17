@@ -1,21 +1,39 @@
 import { Component } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'app-software-asset-management',
+  imports: [CommonModule, MatIconModule, RouterModule],
   templateUrl: './software-asset-management.component.html',
   styleUrls: ['./software-asset-management.component.scss']
 })
 export class SoftwareAssetManagementComponent {
-  constructor(private metaService: Meta, private titleService: Title) {
-    this.titleService.setTitle('Software Asset Management | Damia Technologies');
-    this.metaService.updateTag({ name: 'description', content: 'Manage your software assets effectively with our best practices.' });
-    this.metaService.addTags([
-      { name: 'keywords', content: 'software asset management, best practices, effectiveness' },
-      { property: 'og:title', content: 'Software Asset Management | Damia Technologies' },
-      { property: 'og:description', content: 'Manage your software assets effectively with our best practices.' },
-      { property: 'og:image', content: 'https://example.com/assets/insights/software-asset-management.png' }
-    ]);
-  }
+  readonly content = {
+    title: 'Software Asset Management Best Practices',
+    category: 'Planning',
+    date: '2025-06-04',
+    readTime: '7 min read',
+    image: 'assets/insights/budget-planning.png',
+    sections: [
+      {
+        title: 'Introduction',
+        content: `This article explores software asset management best practices and provides practical guidance for implementation.`
+      },
+      {
+        title: 'Key Concepts',
+        content: `Understanding the fundamental concepts is crucial for successful implementation.`
+      },
+      {
+        title: 'Best Practices',
+        content: `Following industry best practices ensures optimal results and reduces common pitfalls.`
+      },
+      {
+        title: 'Implementation Guide',
+        content: `A step-by-step approach helps organizations successfully adopt these strategies.`
+      }
+    ]
+  };
 }

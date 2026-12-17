@@ -1,21 +1,39 @@
 import { Component } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'app-identity-access-management',
+  imports: [CommonModule, MatIconModule, RouterModule],
   templateUrl: './identity-access-management.component.html',
   styleUrls: ['./identity-access-management.component.scss']
 })
 export class IdentityAccessManagementComponent {
-  constructor(private metaService: Meta, private titleService: Title) {
-    this.titleService.setTitle('Identity & Access Management | Damia Technologies');
-    this.metaService.updateTag({ name: 'description', content: 'Enhance your organization's security with our identity and access management solutions.' });
-    this.metaService.addTags([
-      { name: 'keywords', content: 'identity management, access control, security' },
-      { property: 'og:title', content: 'Identity & Access Management | Damia Technologies' },
-      { property: 'og:description', content: 'Enhance your organization's security with our identity and access management solutions.' },
-      { property: 'og:image', content: 'https://example.com/assets/insights/identity-access-management.png' }
-    ]);
-  }
+  readonly content = {
+    title: 'Identity and Access Management (IAM) Fundamentals',
+    category: 'Security',
+    date: '2025-07-23',
+    readTime: '7 min read',
+    image: 'assets/insights/network-security.png',
+    sections: [
+      {
+        title: 'Introduction',
+        content: `This article explores identity and access management (iam) fundamentals and provides practical guidance for implementation.`
+      },
+      {
+        title: 'Key Concepts',
+        content: `Understanding the fundamental concepts is crucial for successful implementation.`
+      },
+      {
+        title: 'Best Practices',
+        content: `Following industry best practices ensures optimal results and reduces common pitfalls.`
+      },
+      {
+        title: 'Implementation Guide',
+        content: `A step-by-step approach helps organizations successfully adopt these strategies.`
+      }
+    ]
+  };
 }

@@ -1,21 +1,39 @@
 import { Component } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'app-it-compliance-education',
+  imports: [CommonModule, MatIconModule, RouterModule],
   templateUrl: './it-compliance-education.component.html',
   styleUrls: ['./it-compliance-education.component.scss']
 })
 export class ItComplianceEducationComponent {
-  constructor(private metaService: Meta, private titleService: Title) {
-    this.titleService.setTitle('IT Compliance Education | Damia Technologies');
-    this.metaService.updateTag({ name: 'description', content: 'Stay compliant with our IT compliance education programs.' });
-    this.metaService.addTags([
-      { name: 'keywords', content: 'it compliance, education, training' },
-      { property: 'og:title', content: 'IT Compliance Education | Damia Technologies' },
-      { property: 'og:description', content: 'Stay compliant with our IT compliance education programs.' },
-      { property: 'og:image', content: 'https://example.com/assets/insights/it-compliance-education.png' }
-    ]);
-  }
+  readonly content = {
+    title: 'IT Compliance for Educational Institutions',
+    category: 'Compliance',
+    date: '2025-05-21',
+    readTime: '8 min read',
+    image: 'assets/insights/budget-planning.png',
+    sections: [
+      {
+        title: 'Introduction',
+        content: `This article explores it compliance for educational institutions and provides practical guidance for implementation.`
+      },
+      {
+        title: 'Key Concepts',
+        content: `Understanding the fundamental concepts is crucial for successful implementation.`
+      },
+      {
+        title: 'Best Practices',
+        content: `Following industry best practices ensures optimal results and reduces common pitfalls.`
+      },
+      {
+        title: 'Implementation Guide',
+        content: `A step-by-step approach helps organizations successfully adopt these strategies.`
+      }
+    ]
+  };
 }

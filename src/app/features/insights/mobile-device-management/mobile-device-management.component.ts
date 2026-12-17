@@ -1,21 +1,39 @@
 import { Component } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterModule } from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'app-mobile-device-management',
+  imports: [CommonModule, MatIconModule, RouterModule],
   templateUrl: './mobile-device-management.component.html',
   styleUrls: ['./mobile-device-management.component.scss']
 })
 export class MobileDeviceManagementComponent {
-  constructor(private metaService: Meta, private titleService: Title) {
-    this.titleService.setTitle('Mobile Device Management | Damia Technologies');
-    this.metaService.updateTag({ name: 'description', content: 'Manage your mobile devices effectively with our solutions.' });
-    this.metaService.addTags([
-      { name: 'keywords', content: 'mobile device management, solutions, effectiveness' },
-      { property: 'og:title', content: 'Mobile Device Management | Damia Technologies' },
-      { property: 'og:description', content: 'Manage your mobile devices effectively with our solutions.' },
-      { property: 'og:image', content: 'https://example.com/assets/insights/mobile-device-management.png' }
-    ]);
-  }
+  readonly content = {
+    title: 'Mobile Device Management for Schools',
+    category: 'Education',
+    date: '2025-04-23',
+    readTime: '7 min read',
+    image: 'assets/insights/remote-work.png',
+    sections: [
+      {
+        title: 'Introduction',
+        content: `This article explores mobile device management for schools and provides practical guidance for implementation.`
+      },
+      {
+        title: 'Key Concepts',
+        content: `Understanding the fundamental concepts is crucial for successful implementation.`
+      },
+      {
+        title: 'Best Practices',
+        content: `Following industry best practices ensures optimal results and reduces common pitfalls.`
+      },
+      {
+        title: 'Implementation Guide',
+        content: `A step-by-step approach helps organizations successfully adopt these strategies.`
+      }
+    ]
+  };
 }

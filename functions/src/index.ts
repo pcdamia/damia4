@@ -8,7 +8,7 @@ import {getFirestore} from "firebase-admin/firestore";
 import * as nodemailer from "nodemailer";
 import {queryFreeBusy, createCalendarEvent, isConfigured} from "./calendarClient.js";
 import {generateSlots, type EventType} from "./slots.js";
-import {buildQuoteEmails, type QuoteRequest} from "./quoteEmail.js";
+import {buildQuoteEmails, escapeHtml, type QuoteRequest} from "./quoteEmail.js";
 
 // Initialize Firebase Admin
 initializeApp();
@@ -466,12 +466,12 @@ export const bookSlot = onRequest(
         <p>New booking received.</p>
         <p><strong>${summary}</strong></p>
         <p><strong>When:</strong> ${startLocal} (Eastern)</p>
-        <p><strong>Name:</strong> ${(name as string).trim()}</p>
-        <p><strong>Email:</strong> ${(email as string).trim()}</p>
-        ${phone && String(phone).trim() ? `<p><strong>Phone:</strong> ${String(phone).trim()}</p>` : ""}
-        ${company && String(company).trim() ? `<p><strong>Company:</strong> ${String(company).trim()}</p>` : ""}
-        ${industry && String(industry).trim() ? `<p><strong>Industry:</strong> ${String(industry).trim()}</p>` : ""}
-        ${reason && String(reason).trim() ? `<p><strong>Reason:</strong> ${String(reason).trim()}</p>` : ""}
+        <p><strong>Name:</strong> ${escapeHtml((name as string).trim())}</p>
+        <p><strong>Email:</strong> ${escapeHtml((email as string).trim())}</p>
+        ${phone && String(phone).trim() ? `<p><strong>Phone:</strong> ${escapeHtml(String(phone).trim())}</p>` : ""}
+        ${company && String(company).trim() ? `<p><strong>Company:</strong> ${escapeHtml(String(company).trim())}</p>` : ""}
+        ${industry && String(industry).trim() ? `<p><strong>Industry:</strong> ${escapeHtml(String(industry).trim())}</p>` : ""}
+        ${reason && String(reason).trim() ? `<p><strong>Reason:</strong> ${escapeHtml(String(reason).trim())}</p>` : ""}
         <p><strong>Booking ID:</strong> ${bookingId}</p>
       `;
             await adminMailRef.set({

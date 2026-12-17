@@ -122,3 +122,16 @@ test('the vendor with the most products in a section is listed first', () => {
   ]);
   assert.deepEqual(items.map((i) => i.manufacturer), ['Zed', 'Zed', 'Acme']);
 });
+
+test('laptops the vendor filed under SURVEILLANCE are listed as laptops, not cameras', () => {
+  const surveillance = (title, manufacturer) => classify({ title, manufacturer, assignedCategory: 'SURVEILLANCE' });
+  assert.equal(surveillance('CC11260 11.6" N100 8G 64G CRM', 'Dell Commercial'), 'laptops-chromebooks');
+  assert.equal(surveillance('14 Z8G2i14 U5325 16G 512GB', 'HP Business'), 'laptops-chromebooks');
+});
+
+test('cabling and mounts in the vendor SURVEILLANCE bucket are accessories, real cameras stay', () => {
+  const surveillance = (title, manufacturer) => classify({ title, manufacturer, assignedCategory: 'SURVEILLANCE' });
+  assert.equal(surveillance('100m USB Extender for PTZ Cam', 'AVer Information'), 'accessories');
+  assert.equal(surveillance('G6 Pro Bullet White', 'Ubiquiti Inc'), 'surveillance');
+  assert.equal(surveillance('Mevo Start 3 Pack', 'Logitech Core'), 'surveillance');
+});

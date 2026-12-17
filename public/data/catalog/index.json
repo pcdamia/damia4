@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T01:16:44.942Z",
+  "generatedAt": "2026-12-17T05:24:20.583Z",
   "total": 16026,
   "pageSize": 250,
   "sections": [
@@ -42,14 +42,14 @@
       "id": "surveillance",
       "label": "Security Cameras",
       "eRateCat2": false,
-      "count": 218,
+      "count": 132,
       "pages": 1
     },
     {
       "id": "laptops-chromebooks",
       "label": "Laptops & Chromebooks",
       "eRateCat2": false,
-      "count": 679,
+      "count": 741,
       "pages": 3
     },
     {
@@ -84,7 +84,7 @@
       "id": "accessories",
       "label": "Accessories & Peripherals",
       "eRateCat2": false,
-      "count": 1541,
+      "count": 1565,
       "pages": 7
     },
     {

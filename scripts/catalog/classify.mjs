@@ -43,9 +43,17 @@ const ACCESSORY = /\b(keyboard|mouse|headset|headphones?|earbuds?|ear ?cushions?
 const CAMERA = /\b(camera|nvr|dvr|surveillance)\b/i;
 const LAPTOP = /\b(chromebook|laptop|notebook|ipad|tablet)\b/i;
 
+/** The vendor's SURVEILLANCE bucket also holds laptops, webcams and cabling, so it is sorted by what each item is. */
+const COMPUTER_MAKER = /\b(dell|hp|hewlett|acer|lenovo|asus)\b/i;
+const CAMERA_PART = /\b(extender|adaptr|adapter|mount|mt|usb|cable|webcam|headset)\b/i;
+
+function surveillanceSection(title, manufacturer) {
+  if (COMPUTER_MAKER.test(manufacturer)) return 'laptops-chromebooks';
+  return CAMERA_PART.test(title) ? 'accessories' : 'surveillance';
+}
+
 const BY_VENDOR_CATEGORY = {
   NETWORKING: 'networking-other',
-  SURVEILLANCE: 'surveillance',
   'BUSINESS LAPTOPS': 'laptops-chromebooks',
   'BUSINESS COMPUTERS': 'computers',
   'MONITORS & DISPLAYS': 'displays',
@@ -76,6 +84,7 @@ export function classify({ title = '', assignedCategory = '', manufacturer = '' 
   const hardware = hardwareSection(title);
   if (hardware) return hardware;
   if (WEAK_LICENSE.test(title) && vendorCategory !== 'NETWORKING') return 'licensing';
+  if (vendorCategory === 'SURVEILLANCE') return surveillanceSection(title, manufacturer);
   if (BY_VENDOR_CATEGORY[vendorCategory]) return BY_VENDOR_CATEGORY[vendorCategory];
   return ACCESSORY.test(title) ? 'accessories' : 'other';
 }

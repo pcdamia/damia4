@@ -49,8 +49,18 @@ test('wholesale price never reaches the public output', () => {
   const [{ items }] = buildCatalog([
     { product_code: 'S1', title: 'PoE Switch', category: 'NETWORKING', reseller_price: 412.5, price: '399', image_url: 'x.png' },
   ]);
-  assert.deepEqual(Object.keys(items[0]).sort(), ['description', 'imageUrl', 'manufacturer', 'partNumber', 'sku', 'title', 'upc']);
-  assert.equal(items[0].imageUrl, 'x.png');
+  assert.deepEqual(Object.keys(items[0]).sort(), ['manufacturer', 'partNumber', 'title']);
+});
+
+test('manufacturer spellings are merged and shouting names are tidied', () => {
+  const sections = buildCatalog([
+    { partNumber: 'A', title: 'PoE Switch', manufacturer: 'SonicWall' },
+    { partNumber: 'B', title: 'PoE Switch 2', manufacturer: 'SonicWALL' },
+    { partNumber: 'C', title: 'PoE Switch 3', manufacturer: 'SONICWALL' },
+    { partNumber: 'D', title: 'PoE Switch 4', manufacturer: 'HEWLETT PACKARD' },
+  ]);
+  const names = sections[0].items.map((i) => i.manufacturer);
+  assert.deepEqual(names.sort(), ['Hewlett Packard', 'SonicWall', 'SonicWall', 'SonicWall']);
 });
 
 // Titles below are taken from the real catalog export.
@@ -97,4 +107,18 @@ test('printers and surge protectors from the OFFICE EQUIPMENT bucket are sorted 
 
 test('a PoE injector is not a switch just because it mentions a port', () => {
   assert.equal(section('1-Port Gigabit PoE Injector', 'SOFTWARE'), 'networking-other');
+});
+
+test('data switches that are not network switches stay out of Switches', () => {
+  assert.equal(section('8PT II KM Switch'), 'networking-other');
+  assert.equal(section('CAT6 A B Switch Latching'), 'racks-cabling-power');
+});
+
+test('the vendor with the most products in a section is listed first', () => {
+  const [{ items }] = buildCatalog([
+    { partNumber: '1', title: 'A Switch', manufacturer: 'Zed', assignedCategory: 'NETWORKING' },
+    { partNumber: '2', title: 'B Switch', manufacturer: 'Acme', assignedCategory: 'NETWORKING' },
+    { partNumber: '3', title: 'C Switch', manufacturer: 'Zed', assignedCategory: 'NETWORKING' },
+  ]);
+  assert.deepEqual(items.map((i) => i.manufacturer), ['Zed', 'Zed', 'Acme']);
 });

@@ -30,7 +30,7 @@ const SERVICE_VENDOR = /services?\b/i;
 const WEAK_LICENSE = /\b\d\s?-?\s?(yr|year)s?\b|\bsupport\b/i;
 
 const SWITCH = /\bswitch(es)?\b|\b\d{1,2}[- ]?(port|pt)s?\b.*\b(poe|gig|gigabit|ge|sfp|10g)\b|\b(poe|gigabit|gig)\b.*\b\d{1,2}[- ]?(port|pt)s?\b/i;
-const SWITCH_NOT = /kvm|patch panel|keystone|cable|injector|extender|splitter|\b(hdmi|displayport|usb|video|audio|selector|toggle|hub)\b/i;
+const SWITCH_NOT = /kvm|\bkm\b|\ba b\b|patch panel|keystone|cable|injector|extender|splitter|\b(hdmi|displayport|usb|video|audio|selector|toggle|hub)\b/i;
 const WIRELESS = /\b(access point|wireless ap|wap)\b|\bap-?\d{2,3}[a-z]?\b|\bwi-?fi ?(6e?|7)\b|\b802\.11(ax|be)\b/i;
 const WIRELESS_NOT = /\b(adapter|dongle|usb|nic|extender|repeater|card|mouse|keyboard|headset|webcam)\b/i;
 const ROUTER_FIREWALL = /\b(router|firewall|utm|security appliance|sd-?wan|vpn gateway)\b|\b(tz|nsa|nsv|nssp)\s?-?\d{2,4}\b|\bmx\d{2,3}\b/i;

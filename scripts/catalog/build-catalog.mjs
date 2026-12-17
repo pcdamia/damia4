@@ -14,8 +14,6 @@ import { SECTIONS, classify } from './classify.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PAGE_SIZE = 250;
-const MAX_DESCRIPTION = 240;
-const GENERIC_IMAGE = /logo|placeholder/i;
 
 const text = (value) => (value == null ? '' : String(value).trim());
 
@@ -23,34 +21,55 @@ const text = (value) => (value == null ? '' : String(value).trim());
 function normalize(row) {
   return {
     partNumber: text(row.partNumber ?? row.product_code),
-    sku: text(row.synnexSku ?? row.sku),
-    upc: text(row.upc),
     title: text(row.title),
-    description: text(row.description).slice(0, MAX_DESCRIPTION),
     assignedCategory: text(row.assignedCategory ?? row.category),
     manufacturer: text(row.manufacturer),
-    imageUrl: text(row.imageUrl ?? row.image_url),
   };
 }
 
-/** Real product photos first, then logo/placeholder tiles, each alphabetical. */
-function byDisplayOrder(a, b) {
-  const rank = (p) => (p.imageUrl && !GENERIC_IMAGE.test(p.imageUrl) ? 0 : 1);
-  return rank(a) - rank(b) || a.title.localeCompare(b.title);
+const isAllCaps = (name) => name === name.toUpperCase();
+const titleCase = (name) => name.toLowerCase().replace(/(^|[\s/-])([a-z])/g, (_, gap, ch) => gap + ch.toUpperCase());
+
+/** "SonicWALL", "SONICWALL" and "SonicWall" become one name: the most common non-shouting spelling. */
+function manufacturerNames(rows) {
+  const variants = new Map();
+  for (const row of rows) {
+    const name = text(row.manufacturer);
+    if (!name) continue;
+    const spellings = variants.get(name.toLowerCase()) ?? new Map();
+    spellings.set(name, (spellings.get(name) ?? 0) + 1);
+    variants.set(name.toLowerCase(), spellings);
+  }
+  const canonical = new Map();
+  for (const [key, spellings] of variants) {
+    const ranked = [...spellings].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+    canonical.set(key, ranked.find((name) => !isAllCaps(name)) ?? titleCase(ranked[0]));
+  }
+  return canonical;
+}
+
+/** Vendors with the most products in a section lead it, so the first screen shows mainstream gear. */
+function sortSection(items) {
+  const depth = new Map();
+  for (const item of items) depth.set(item.manufacturer, (depth.get(item.manufacturer) ?? 0) + 1);
+  return items.sort((a, b) =>
+    depth.get(b.manufacturer) - depth.get(a.manufacturer) || a.manufacturer.localeCompare(b.manufacturer) || a.title.localeCompare(b.title));
 }
 
 export function buildCatalog(rows) {
   const seen = new Set();
   const bySection = new Map(SECTIONS.map((s) => [s.id, []]));
+  const names = manufacturerNames(rows);
   for (const raw of rows) {
     const product = normalize(raw);
     if (!product.partNumber || !product.title || seen.has(product.partNumber)) continue;
     seen.add(product.partNumber);
-    const { assignedCategory, ...publicFields } = product;
     const section = classify(product);
-    if (section) bySection.get(section).push(publicFields);
+    if (!section) continue;
+    const { assignedCategory, ...publicFields } = product;
+    bySection.get(section).push({ ...publicFields, manufacturer: names.get(product.manufacturer.toLowerCase()) ?? '' });
   }
-  return SECTIONS.map((section) => ({ ...section, items: bySection.get(section.id).sort(byDisplayOrder) }))
+  return SECTIONS.map((section) => ({ ...section, items: sortSection(bySection.get(section.id)) }))
     .filter((section) => section.items.length > 0);
 }
 

@@ -1,1 +1,4 @@
 @use './styles/damia';
+
+/* reCAPTCHA v3 badge (App Check): keep it clear of the chat button in the same corner. */
+.grecaptcha-badge{bottom:100px!important}

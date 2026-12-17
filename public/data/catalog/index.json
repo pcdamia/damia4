@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-12-17T01:06:08.066Z",
+  "total": 16026,
+  "pageSize": 250,
+  "sections": [
+    {
+      "id": "switches",
+      "label": "Switches",
+      "eRateCat2": true,
+      "count": 323,
+      "pages": 2
+    },
+    {
+      "id": "wireless",
+      "label": "Wireless Access Points",
+      "eRateCat2": true,
+      "count": 204,
+      "pages": 1
+    },
+    {
+      "id": "routers-firewalls",
+      "label": "Routers & Firewalls",
+      "eRateCat2": true,
+      "count": 162,
+      "pages": 1
+    },
+    {
+      "id": "racks-cabling-power",
+      "label": "Racks, Cabling & Power",
+      "eRateCat2": true,
+      "count": 1256,
+      "pages": 6
+    },
+    {
+      "id": "networking-other",
+      "label": "Other Networking",
+      "eRateCat2": false,
+      "count": 481,
+      "pages": 2
+    },
+    {
+      "id": "surveillance",
+      "label": "Security Cameras",
+      "eRateCat2": false,
+      "count": 218,
+      "pages": 1
+    },
+    {
+      "id": "laptops-chromebooks",
+      "label": "Laptops & Chromebooks",
+      "eRateCat2": false,
+      "count": 679,
+      "pages": 3
+    },
+    {
+      "id": "computers",
+      "label": "Desktops & Workstations",
+      "eRateCat2": false,
+      "count": 438,
+      "pages": 2
+    },
+    {
+      "id": "displays",
+      "label": "Monitors & Displays",
+      "eRateCat2": false,
+      "count": 1878,
+      "pages": 8
+    },
+    {
+      "id": "storage",
+      "label": "Storage",
+      "eRateCat2": false,
+      "count": 415,
+      "pages": 2
+    },
+    {
+      "id": "printers",
+      "label": "Printers & Supplies",
+      "eRateCat2": false,
+      "count": 2071,
+      "pages": 9
+    },
+    {
+      "id": "accessories",
+      "label": "Accessories & Peripherals",
+      "eRateCat2": false,
+      "count": 1541,
+      "pages": 7
+    },
+    {
+      "id": "other",
+      "label": "Other Equipment",
+      "eRateCat2": false,
+      "count": 2353,
+      "pages": 10
+    },
+    {
+      "id": "licensing",
+      "label": "Software, Licenses & Services",
+      "eRateCat2": false,
+      "count": 4007,
+      "pages": 17
+    }
+  ]
+}

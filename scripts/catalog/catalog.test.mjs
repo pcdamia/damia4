@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { buildCatalog } from './build-catalog.mjs';
 import { classify } from './classify.mjs';
 
-const section = (title, assignedCategory = 'NETWORKING') => classify({ title, assignedCategory });
+const section = (title, assignedCategory = 'NETWORKING', manufacturer = '') => classify({ title, assignedCategory, manufacturer });
 
 test('switches, access points and routers are told apart inside NETWORKING', () => {
   assert.equal(section('Aruba 2930F 24G PoE+ 4SFP+ Switch'), 'switches');
@@ -51,4 +51,50 @@ test('wholesale price never reaches the public output', () => {
   ]);
   assert.deepEqual(Object.keys(items[0]).sort(), ['description', 'imageUrl', 'manufacturer', 'partNumber', 'sku', 'title', 'upc']);
   assert.equal(items[0].imageUrl, 'x.png');
+});
+
+// Titles below are taken from the real catalog export.
+test('SonicWall service terms that name a firewall model are licensing, not routers', () => {
+  assert.equal(section('CONTENT FILTERING SERVICE PREMIUM BUSINESS EDITION FOR TZ680 5YR', 'CYBERSECURITY'), 'licensing');
+  assert.equal(section('CAPTURE ADVANCED THREAT PROTECTION FOR NSA 3800 4YR', 'CYBERSECURITY'), 'licensing');
+  assert.equal(section('SONICWALL SAAS 365 DAYS OF ADVANCED REPORTING AND ANALYTICS FOR TZ270/TZ270W 5YR', 'CYBERSECURITY'), 'licensing');
+  assert.equal(section('NSA 2800 Appliance Only', 'CYBERSECURITY'), 'routers-firewalls');
+});
+
+test('maintenance contracts and onsite services are not switches', () => {
+  assert.equal(section('1 YR Maintenance for Networking Cisco Switch C9500-48Y4C-A 51-500'), 'licensing');
+  assert.equal(section('24 Port Gig Web PoE Switch', 'NETWORKING', 'TD SYNNEX ONSITE SERVICES'), 'licensing');
+  assert.equal(section('JetStream 8-Port L2+ Switch', 'PRINTERS'), 'switches');
+});
+
+test('KVM switches stay out of the network switch section', () => {
+  assert.equal(section('2 ptDisplayptKVM Switch TAA', 'MONITORS & DISPLAYS'), 'displays');
+});
+
+test('rack power and network cards are found even when the vendor says OFFICE EQUIPMENT', () => {
+  assert.equal(section('Rack PDU Zero U 15A 120V', 'OFFICE EQUIPMENT'), 'racks-cabling-power');
+  assert.equal(section('Smart UPS SRT 1500VA RM 12', 'OFFICE EQUIPMENT'), 'racks-cabling-power');
+  assert.equal(section('4 Port 2.5G PCIe Network Card', 'OFFICE EQUIPMENT'), 'networking-other');
+  assert.equal(section('HP 730F 300ml Magenta Ink Cartridge', 'OFFICE EQUIPMENT'), 'printers');
+  assert.equal(section('1m HDMI to DVI Cable', 'OFFICE EQUIPMENT'), 'accessories');
+});
+
+test('port-count switches without the word switch are still switches', () => {
+  assert.equal(section('Catalyst 1300 24-port GE, Full PoE, 4x1G SFP'), 'switches');
+  assert.equal(section('24 Port Cat6 Patch Panel'), 'racks-cabling-power');
+});
+
+test('security upgrades are licensing and not-for-resale units are not listed', () => {
+  assert.equal(section('NSA 2800 Sec Upg Only', 'CYBERSECURITY'), 'licensing');
+  assert.equal(section('SONICWALL NSA 2800 NOT FOR RESALE WITH 2YR APSS', 'CYBERSECURITY'), null);
+  assert.equal(section('SONICWALL TZ370 WIRELESS-AC NFR', 'SOFTWARE'), null);
+});
+
+test('printers and surge protectors from the OFFICE EQUIPMENT bucket are sorted out', () => {
+  assert.equal(section('HP LaserJet Enterprise M507x Printer', 'OFFICE EQUIPMENT'), 'printers');
+  assert.equal(section('6-OUTLET SURGE 3 1FT OUTLET SA', 'OFFICE EQUIPMENT'), 'accessories');
+});
+
+test('a PoE injector is not a switch just because it mentions a port', () => {
+  assert.equal(section('1-Port Gigabit PoE Injector', 'SOFTWARE'), 'networking-other');
 });

@@ -47,7 +47,8 @@ export function buildCatalog(rows) {
     if (!product.partNumber || !product.title || seen.has(product.partNumber)) continue;
     seen.add(product.partNumber);
     const { assignedCategory, ...publicFields } = product;
-    bySection.get(classify(product)).push(publicFields);
+    const section = classify(product);
+    if (section) bySection.get(section).push(publicFields);
   }
   return SECTIONS.map((section) => ({ ...section, items: bySection.get(section.id).sort(byDisplayOrder) }))
     .filter((section) => section.items.length > 0);

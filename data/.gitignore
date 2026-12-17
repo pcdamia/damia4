@@ -1,0 +1,2 @@
+# Weekly export from Postgres; the generated JSON in public/data/catalog is what ships
+catalog-export.json

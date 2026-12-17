@@ -18,19 +18,28 @@ export const SECTIONS = [
   { id: 'displays', label: 'Monitors & Displays', eRateCat2: false },
   { id: 'storage', label: 'Storage', eRateCat2: false },
   { id: 'printers', label: 'Printers & Supplies', eRateCat2: false },
+  { id: 'accessories', label: 'Accessories & Peripherals', eRateCat2: false },
   { id: 'other', label: 'Other Equipment', eRateCat2: false },
-  { id: 'licensing', label: 'Software & Licensing', eRateCat2: false },
+  { id: 'licensing', label: 'Software, Licenses & Services', eRateCat2: false },
 ];
 
-const STRONG_LICENSE = /licen[sc]e|subscription|software|secure upgrade|service suite|protection service|care ?pack|extended warranty|support (plan|contract|renewal)/i;
+const STRONG_LICENSE = /licen[sc]e|subscription|software|secure upgrade|service suite|protection service|care ?pack|extended warranty|support (plan|contract|renewal)|\bmaintenance\b|sec(ure)? upg|content filtering|dns (security|filtering)|advanced reporting|threat protection/i;
+/** Vendors sell service terms as "... FOR NSA 3600 4YR": a trailing term is a subscription, not hardware. */
+const TERM_SUFFIX = /\b\d\s?-?\s?(yr|year)s?\s*$/i;
+const SERVICE_VENDOR = /services?\b/i;
 const WEAK_LICENSE = /\b\d\s?-?\s?(yr|year)s?\b|\bsupport\b/i;
 
-const SWITCH = /\bswitch(es)?\b/i;
-const SWITCH_NOT = /\b(kvm|hdmi|displayport|usb|video|audio|selector|toggle)\b/i;
+const SWITCH = /\bswitch(es)?\b|\b\d{1,2}[- ]?(port|pt)s?\b.*\b(poe|gig|gigabit|ge|sfp|10g)\b|\b(poe|gigabit|gig)\b.*\b\d{1,2}[- ]?(port|pt)s?\b/i;
+const SWITCH_NOT = /kvm|patch panel|keystone|cable|injector|extender|splitter|\b(hdmi|displayport|usb|video|audio|selector|toggle|hub)\b/i;
 const WIRELESS = /\b(access point|wireless ap|wap)\b|\bap-?\d{2,3}[a-z]?\b|\bwi-?fi ?(6e?|7)\b|\b802\.11(ax|be)\b/i;
 const WIRELESS_NOT = /\b(adapter|dongle|usb|nic|extender|repeater|card|mouse|keyboard|headset|webcam)\b/i;
 const ROUTER_FIREWALL = /\b(router|firewall|utm|security appliance|sd-?wan|vpn gateway)\b|\b(tz|nsa|nsv|nssp)\s?-?\d{2,4}\b|\bmx\d{2,3}\b/i;
 const RACK_CABLE_POWER = /\b(cat ?[56]e?a?|patch (cable|panel)|ethernet cable|network cable|fiber|sfp\+?|qsfp\+?|transceiver|rack|cabinet|keystone|ups|uninterruptible|pdu)\b/i;
+const NETWORK_OTHER = /\b(network (card|adapter)|ethernet (card|adapter)|nic|poe (injector|extender|splitter)|media converter)\b/i;
+const PRINT_SUPPLY = /\b(ink|toner|cartridge|printhead|print head|printer|laserjet|scanner|copier|mfp)\b/i;
+const NOT_FOR_SALE = /\bnfr\b|not for resale/i;
+const DISPLAY = /\b(monitor|projector|signage|interactive (panel|display)|display)\b/i;
+const ACCESSORY = /\b(keyboard|mouse|headset|headphones?|earbuds?|ear ?cushions?|webcam|docking|dock|hdmi|dvi|displayport|usb|adapter|adaptor|cable|cord|charger|power supply|case|sleeve|bag|stand|mount|bracket|battery|surge|outlet|transformer|charge station)\b/i;
 const CAMERA = /\b(camera|nvr|dvr|surveillance)\b/i;
 const LAPTOP = /\b(chromebook|laptop|notebook|ipad|tablet)\b/i;
 
@@ -46,21 +55,27 @@ const BY_VENDOR_CATEGORY = {
   SOFTWARE: 'licensing',
 };
 
-function hardwareSection(title, vendorCategory) {
+function hardwareSection(title) {
   if (SWITCH.test(title) && !SWITCH_NOT.test(title)) return 'switches';
   if (WIRELESS.test(title) && !WIRELESS_NOT.test(title)) return 'wireless';
   if (ROUTER_FIREWALL.test(title)) return 'routers-firewalls';
-  if (RACK_CABLE_POWER.test(title) && (vendorCategory === 'NETWORKING' || !vendorCategory)) return 'racks-cabling-power';
+  if (NETWORK_OTHER.test(title)) return 'networking-other';
+  if (RACK_CABLE_POWER.test(title)) return 'racks-cabling-power';
   if (CAMERA.test(title)) return 'surveillance';
   if (LAPTOP.test(title)) return 'laptops-chromebooks';
+  if (PRINT_SUPPLY.test(title)) return 'printers';
+  if (DISPLAY.test(title)) return 'displays';
   return null;
 }
 
-export function classify({ title = '', assignedCategory = '' }) {
+/** Returns a section id, or null for items that must not be listed (not-for-resale units). */
+export function classify({ title = '', assignedCategory = '', manufacturer = '' }) {
   const vendorCategory = assignedCategory.trim().toUpperCase();
-  if (STRONG_LICENSE.test(title)) return 'licensing';
-  const hardware = hardwareSection(title, vendorCategory);
+  if (NOT_FOR_SALE.test(title)) return null;
+  if (STRONG_LICENSE.test(title) || TERM_SUFFIX.test(title) || SERVICE_VENDOR.test(manufacturer)) return 'licensing';
+  const hardware = hardwareSection(title);
   if (hardware) return hardware;
   if (WEAK_LICENSE.test(title) && vendorCategory !== 'NETWORKING') return 'licensing';
-  return BY_VENDOR_CATEGORY[vendorCategory] ?? 'other';
+  if (BY_VENDOR_CATEGORY[vendorCategory]) return BY_VENDOR_CATEGORY[vendorCategory];
+  return ACCESSORY.test(title) ? 'accessories' : 'other';
 }

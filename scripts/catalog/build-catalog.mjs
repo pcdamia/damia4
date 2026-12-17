@@ -7,7 +7,7 @@
  * Input: data/catalog-export.json by default. Either a bare array of rows or the
  * unified-catalog response ({ data: [...] }). Output: public/data/catalog/.
  */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SECTIONS, classify } from './classify.mjs';
@@ -78,6 +78,10 @@ function writeCatalog(sections, outDir) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const input = resolve(process.argv[2] ?? join(root, 'data', 'catalog-export.json'));
+  if (!existsSync(input)) {
+    console.error(`No export found at ${input}\nExport unified_products from Postgres first (see scripts/catalog/export-catalog.sql).`);
+    process.exit(1);
+  }
   const { total, index } = writeCatalog(buildCatalog(readRows(input)), join(root, 'public', 'data', 'catalog'));
   console.log(`${total} products from ${input}`);
   for (const s of index) console.log(`  ${s.label.padEnd(26)} ${String(s.count).padStart(6)}  (${s.pages} file${s.pages > 1 ? 's' : ''})`);

@@ -3,12 +3,14 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { SeoService } from '../../services/seo.service';
 import { CONTACT } from '../../shared/contact.config';
+import { CatalogBrowserComponent } from './catalog/catalog-browser.component';
+import { QuotePanelComponent } from './catalog/quote-panel.component';
 import { AUDIENCE_DATA, SOLUTION_DATA, PROJECTS_DATA } from './marketplace.data';
 
 @Component({
   standalone: true,
   selector: 'app-marketplace',
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, CatalogBrowserComponent, QuotePanelComponent],
   templateUrl: './marketplace.component.html',
   styleUrls: ['./marketplace.component.scss']
 })

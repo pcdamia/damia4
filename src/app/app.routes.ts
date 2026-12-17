@@ -49,7 +49,7 @@ export const routes: Routes = [
   {
     path: 'marketplace',
     loadComponent: () => import('./features/marketplace/marketplace.component').then(m => m.MarketplaceComponent),
-    data: { title: 'Equip (Solution Gallery)', description: 'Browse pre-configured Audience Packs for students, employees, and companies. Request a custom procurement quote.' }
+    data: { title: 'Marketplace · Network Hardware', description: 'Switches, wireless access points, routers and firewalls for schools and businesses, plus pre-configured packs. E-Rate friendly. Quotes within 72 hours.' }
   },
   {
     path: 'marketplace/audience',

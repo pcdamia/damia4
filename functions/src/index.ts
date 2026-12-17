@@ -8,6 +8,7 @@ import {getFirestore} from "firebase-admin/firestore";
 import * as nodemailer from "nodemailer";
 import {queryFreeBusy, createCalendarEvent, isConfigured} from "./calendarClient.js";
 import {generateSlots, type EventType} from "./slots.js";
+import {buildQuoteEmails, type QuoteRequest} from "./quoteEmail.js";
 
 // Initialize Firebase Admin
 initializeApp();
@@ -513,5 +514,27 @@ export const bookSlot = onRequest(
         }
       }
     });
+  }
+);
+
+// ----- Marketplace quotes: email the team and the requester -----
+
+const QUOTE_ADMIN_EMAIL = process.env.QUOTE_ADMIN_EMAIL || "contact@damiatech.com";
+
+// Cloud Function that triggers when a visitor submits a quote request from the marketplace
+export const notifyMarketplaceQuote = onDocumentCreated(
+  "marketplace_quotes/{quoteId}",
+  async (event) => {
+    const quote = event.data?.data() as QuoteRequest | undefined;
+    if (!quote) {
+      logger.error("notifyMarketplaceQuote: no data", {quoteId: event.params.quoteId});
+      return;
+    }
+    for (const mail of buildQuoteEmails(quote, event.params.quoteId, QUOTE_ADMIN_EMAIL)) {
+      await db.collection("mail").add({
+        to: mail.to,
+        message: {subject: mail.subject, html: mail.html, text: mail.html.replace(/<[^>]*>/g, "")},
+      });
+    }
   }
 );

@@ -1,96 +1,201 @@
-<!-- Homepage Sections based on DAMIA_BUILD_SPEC.md Part C1 -->
-<section class="hero wrap">
-  <span class="eyebrow">// Managed IT · Procurement · NYC</span>
-  <h1>The <span class="metal-text">infrastructure</span> beneath your operation.</h1>
-  <p class="lead">Senior-level IT for the schools and businesses that can't afford downtime.
-     We design it, deploy it, and stand behind it — with a response within one business day.</p>
-  <div class="cta-row">
-    <app-damia-button href="/marketplace">Explore the Marketplace</app-damia-button>
-    <app-damia-button href="/book">Book a fit call</app-damia-button>
+<div class="announce">
+  <div class="wrap">
+    <span class="pulse" aria-hidden="true"></span>
+    <span><b>E-Rate FY2027 is open.</b> Schools and libraries are filing now. Get your network hardware scoped and quoted before the window closes.</span>
+    <a routerLink="/" fragment="erate">See how it works →</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tagrow">
+        <span class="tag solid">E-Rate certified</span>
+        <span class="tag">FY2027 filing season</span>
+        <span class="tag">Brooklyn · NYC schools</span>
+      </div>
+      <h1>Let E-Rate pay for your <span class="metal-text">school network.</span></h1>
+      <p class="lead">Switches, routers and wireless access points, funded at 20–90% through E-Rate. We handle the eligibility check, the paperwork and the install, so your network gets built and your budget stays intact.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" routerLink="/book">Check E-Rate eligibility <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" routerLink="/marketplace" fragment="catalog">Shop network hardware</a>
+      </div>
+      <div class="proof">
+        <div><b>20–90%</b><span>E-Rate discount range</span></div>
+        <div><b>20+ yrs</b><span>Enterprise IT</span></div>
+        <div><b>72 hrs</b><span>Quote turnaround</span></div>
+      </div>
+    </div>
+
+    <aside class="path" aria-label="E-Rate process">
+      <div class="path-head"><h2>Your E-Rate path</h2><span class="tag">4 steps</span></div>
+      <p class="sub">We run the technical side at every step.</p>
+      <div class="step us"><div class="n">01</div><div><b>Scope your needs <em>Free</em></b><span>Site walk, wireless survey and an eligible-equipment list.</span></div></div>
+      <div class="step"><div class="n">02</div><div><b>File Form 470 → 471</b><span>Competitive bidding, then your funding request.</span></div></div>
+      <div class="step"><div class="n">03</div><div><b>Funding approved</b><span>USAC issues your commitment letter.</span></div></div>
+      <div class="step us"><div class="n">04</div><div><b>We install &amp; invoice</b><span>Hardware, cabling, config and documentation.</span></div></div>
+      <div class="path-foot"><small>No cost to find out what you qualify for.</small><a class="link" routerLink="/book">Start the free review <span class="arrow">→</span></a></div>
+    </aside>
   </div>
 </section>
 
-<section class="trust wrap">
-  <div>
-    <b>20+ yrs</b>
-    <span>Enterprise · Healthcare · Education</span>
-  </div>
-  <div>
-    <b>1 day</b>
-    <span>Response Commitment</span>
-  </div>
-  <div>
-    <b>E-Rate</b>
-    <span>Certified for K-12</span>
-  </div>
-  <div>
-    <b>NYC</b>
-    <span>On-site · Brooklyn based</span>
+<section class="erate" id="erate">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">// E-Rate for schools &amp; libraries</span>
+        <h2>Know what E-Rate covers.</h2>
+      </div>
+      <p>The federal program discounts the connectivity and internal network gear schools need. Most of what we install falls under Category 2.</p>
+    </div>
+
+    <div class="cats">
+      <div class="cat">
+        <div class="top"><span class="code">Category 1</span></div>
+        <h3>Internet &amp; connectivity</h3>
+        <p>Getting bandwidth to the building.</p>
+        <ul>
+          <li>Fiber &amp; broadband</li>
+          <li>Internet access</li>
+          <li>Data transmission</li>
+          <li>WAN circuits</li>
+        </ul>
+        <a class="link" routerLink="/book">Talk to us about Category 1 <span class="arrow">→</span></a>
+      </div>
+      <div class="cat feature">
+        <div class="top"><span class="code">Category 2</span><span class="flag">Our specialty</span></div>
+        <h3>Internal network equipment</h3>
+        <p>Everything that moves data inside the building, and where we do most of our work.</p>
+        <ul>
+          <li>Network switches</li>
+          <li>Routers &amp; firewalls</li>
+          <li>Wireless access points</li>
+          <li>Structured cabling</li>
+          <li>Racks &amp; cabinets</li>
+          <li>Managed Wi-Fi</li>
+        </ul>
+        <a class="link" routerLink="/marketplace" fragment="catalog">Shop Category 2 hardware <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+    <div class="discount">
+      <div><b>20–90%</b><span>Discount on eligible services, set by your district's poverty level and urban/rural status.</span></div>
+      <div><b>5-year</b><span>Category 2 budget cycle per school, so you can plan upgrades ahead.</span></div>
+      <div><b>$0</b><span>To find out whether your school qualifies and what to ask for.</span></div>
+    </div>
   </div>
 </section>
 
-<section class="marketplace-doors wrap" style="padding-top: 62px;">
-  <span class="eyebrow">// Three doors</span>
-  <h2 style="font-family: 'IBM Plex Sans'; font-size: 32px; font-weight: 600; margin: 12px 0 32px;">Packs equip you. Projects transform you.</h2>
-  
-  <div class="grid3">
-    <div class="card">
-      <span class="k">Audience Packs</span>
-      <h3>Equip a team</h3>
-      <p>Students, employees, and companies — each in three tiers, bundled to save.</p>
-      <a routerLink="/marketplace/audience" class="more">Choose a tier &rarr;</a>
-    </div>
-    
-    <div class="card">
-      <span class="k">Solution Packs</span>
-      <h3>Solve a problem</h3>
-      <p>Security, development, managed services.</p>
-      <a routerLink="/marketplace/solutions" class="more">See solutions &rarr;</a>
+<section class="mkt">
+  <div class="wrap">
+    <div class="mkt-lead">
+      <div class="mkt-banner">
+        <span class="eyebrow">// The Damia Marketplace</span>
+        <h2>Network hardware, <span class="metal-text">quoted fast.</span></h2>
+        <p>Thousands of switches, routers, access points and more from our distributors. Pick a category, build a quote list, and get itemized pricing within 72 hours.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" routerLink="/marketplace">Browse the marketplace <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" routerLink="/contact">Request a bulk quote</a>
+        </div>
+      </div>
+      <div class="mkt-points">
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/></svg></div>
+          <p><b>E-Rate eligibility flagged</b><span>Equipment that is typically Category 2 eligible is marked, and we confirm before you file.</span></p>
+        </div>
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h13v10H3z"/><path d="M16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div>
+          <p><b>Sourced, delivered, installed</b><span>Procurement through rack-and-stack by one team.</span></p>
+        </div>
+        <div>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+          <p><b>Itemized quotes</b><span>Clear line items, ready to support your Form 471 bidding.</span></p>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <span class="k">Core Projects</span>
-      <h3>Transform a system</h3>
-      <p>Upgrade, implementation, overhaul.</p>
-      <a routerLink="/marketplace/projects" class="more">Get a quote &rarr;</a>
+    <div class="shelf-label"><span class="eyebrow">// Network hardware · E-Rate Category 2</span></div>
+    <div class="hw">
+      <a class="prod" routerLink="/marketplace" fragment="catalog">
+        <span class="rank" aria-hidden="true">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="9" width="20" height="7" rx="1"/><path d="M6 12.5h.01M9 12.5h.01M12 12.5h.01M15 12.5h.01M18 12.5h.01"/></svg></div>
+        <h3>Switches</h3>
+        <p>PoE+ access and 10G aggregation, from classroom closets to core.</p>
+        <div class="meta"><span class="badge">Typically E-Rate eligible</span></div>
+      </a>
+      <a class="prod" routerLink="/marketplace" fragment="catalog">
+        <span class="rank" aria-hidden="true">02</span>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="2"/><path d="M7.5 9.5a6.4 6.4 0 019 0M4.5 6.5a10.6 10.6 0 0115 0M9.7 11.7a3.2 3.2 0 014.6 0"/></svg></div>
+        <h3>Wireless Access Points</h3>
+        <p>Wi-Fi 6/6E for dense classrooms, gyms and cafeterias.</p>
+        <div class="meta"><span class="badge">Typically E-Rate eligible</span></div>
+      </a>
+      <a class="prod" routerLink="/marketplace" fragment="catalog">
+        <span class="rank" aria-hidden="true">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="18" height="6" rx="1"/><path d="M7 15h.01M11 15h.01"/><path d="M8 9a6 6 0 018 0M10.5 6.5a2.6 2.6 0 013 0"/></svg></div>
+        <h3>Routers &amp; Firewalls</h3>
+        <p>Content filtering and CIPA-ready security at the edge.</p>
+        <div class="meta"><span class="badge">Typically E-Rate eligible</span></div>
+      </a>
+      <a class="prod" routerLink="/marketplace" fragment="catalog">
+        <span class="rank" aria-hidden="true">04</span>
+        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="1"/><path d="M5 8h14M5 14h14M9 5h.01M9 11h.01M9 17h.01"/></svg></div>
+        <h3>Racks, Cabling &amp; Power</h3>
+        <p>Cat6/6A, fiber, patch panels, cabinets and UPS backup.</p>
+        <div class="meta"><span class="badge">Typically E-Rate eligible</span></div>
+      </a>
+    </div>
+
+    <div class="shelf-label"><span class="eyebrow">// Also in the marketplace</span></div>
+    <div class="more-row">
+      <a class="prod slim" routerLink="/marketplace" fragment="catalog"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8"/></svg></div><p><b>Laptops &amp; Chromebooks</b><span>Student and staff devices</span></p></a>
+      <a class="prod slim" routerLink="/marketplace" fragment="catalog"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5v2H3zM5 11v7M12 11v7M19 11v7M3 20h18"/></svg></div><p><b>Security cameras</b><span>Surveillance and access</span></p></a>
+      <a class="prod slim" routerLink="/marketplace" fragment="catalog"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><p><b>Software &amp; licensing</b><span>Subscriptions and services</span></p></a>
+      <a class="prod slim" routerLink="/marketplace" fragment="catalog"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div><p><b>Everything else</b><span>Displays, storage, printers</span></p></a>
     </div>
   </div>
 </section>
 
-<section class="services-grid wrap">
-  <span class="eyebrow">// What we do</span>
-  <h2 style="font-family: 'IBM Plex Sans'; font-size: 32px; font-weight: 600; margin: 12px 0 32px;">Services at a glance.</h2>
-  
-  <div class="svc">
-    <div>
-      <span class="num">01</span>
-      <h4>Managed IT</h4>
-      <p>Proactive care and helpdesk support.</p>
+<section class="doors-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">// Ways to buy</span><h2>Packs equip you. Projects transform you.</h2></div>
+      <p>Start with a bundle, or scope a full build with us.</p>
     </div>
-    <div>
-      <span class="num">02</span>
-      <h4>Procurement</h4>
-      <p>Discounted hardware and licensing.</p>
+    <div class="doors">
+      <a class="door" routerLink="/marketplace/audience"><span class="k">Audience packs</span><h3>Equip the team</h3><p>Precision-bundled hardware for students, staff and offices, in three tiers.</p><span class="link">Access tiers <span class="arrow">→</span></span></a>
+      <a class="door" routerLink="/marketplace/solutions"><span class="k">Solution packs</span><h3>Solve the problem</h3><p>Rapid-deployment security, development and managed-service bundles.</p><span class="link">View solutions <span class="arrow">→</span></span></a>
+      <a class="door" routerLink="/marketplace/projects"><span class="k">Core projects</span><h3>Transform the system</h3><p>Full overhauls and bespoke builds for high-stakes environments.</p><span class="link">Request a quote <span class="arrow">→</span></span></a>
     </div>
-    <div>
-      <span class="num">03</span>
-      <h4>Network & Infrastructure</h4>
-      <p>Stable, fast, and scalable networks.</p>
+  </div>
+</section>
+
+<section class="pillars-sec">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">// What we do</span><h2>One senior team, end to end.</h2></div></div>
+    <div class="pillars">
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div><h3>Vendor management</h3><p>Discounted procurement, licensing and hardware sourcing.</p></div>
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Precision installation</h3><p>Stable, fast, scalable networks deployed correctly the first time.</p></div>
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg></div><h3>Professional services</h3><p>Managed IT, AI integration and custom software.</p></div>
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/></svg></div><h3>Security &amp; surveillance</h3><p>Camera systems and biometric access control.</p></div>
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.6 1.5A3.3 3.3 0 0117 18z"/></svg></div><h3>Cloud architecture</h3><p>Workspace administration and hybrid cloud strategy.</p></div>
+      <div class="pillar"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8M20 12v7H4V5h9"/></svg></div><h3>Operational review</h3><p>Audits that protect continuity and peak performance.</p></div>
     </div>
-    <div>
-      <span class="num">04</span>
-      <h4>Security & Surveillance</h4>
-      <p>Camera systems and access control.</p>
-    </div>
-    <div>
-      <span class="num">05</span>
-      <h4>Development & AI</h4>
-      <p>Custom apps and intelligent agents.</p>
-    </div>
-    <div>
-      <span class="num">06</span>
-      <h4>Cloud Services</h4>
-      <p>Seamless workspace administration.</p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="final-card">
+      <div>
+        <span class="eyebrow">// Don't miss the window</span>
+        <h2>Find out what E-Rate can fund for your school.</h2>
+        <p>A free 20-minute review covers eligibility, a draft equipment list and the filing timeline.</p>
+      </div>
+      <div class="cta-col">
+        <a class="btn btn-primary" routerLink="/book">Book the free review <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" routerLink="/marketplace">Browse the marketplace</a>
+      </div>
     </div>
   </div>
 </section>

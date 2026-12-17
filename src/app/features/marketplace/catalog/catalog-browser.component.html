@@ -1,0 +1,75 @@
+<section class="catalog wrap" id="catalog">
+  <div class="head">
+    <div>
+      <span class="eyebrow">// Browse equipment</span>
+      <h2>Pick what you need. We'll quote it.</h2>
+    </div>
+    <p>Add items to a quote list. We reply with itemized pricing within 72 hours.</p>
+  </div>
+
+  @if (failed()) {
+    <div class="state" role="alert">
+      <b>The catalog didn't load.</b>
+      <span>Email <a [href]="'mailto:' + contact.email">{{ contact.email }}</a> or call {{ contact.phoneDisplay }} and we'll quote it directly.</span>
+    </div>
+  } @else {
+    <div class="chips" role="group" aria-label="Equipment category">
+      @for (section of sections(); track section.id) {
+        <button type="button" class="chip" [class.on]="section.id === activeId() && !searchAll()"
+                [attr.aria-pressed]="section.id === activeId() && !searchAll()" (click)="choose(section)">
+          {{ section.label }}
+          @if (section.eRateCat2) { <i class="erate" title="Typically E-Rate Category 2 eligible"></i> }
+        </button>
+      }
+    </div>
+
+    <div class="tools">
+      <label class="search">
+        <span class="sr">Search {{ searchAll() ? 'all equipment' : active()?.label }}</span>
+        <input type="search" [value]="query()" (input)="setQuery($any($event.target).value)"
+               [placeholder]="searchAll() ? 'Search all equipment' : 'Search ' + (active()?.label ?? '')" />
+      </label>
+      <button type="button" class="linklike" (click)="toggleSearchAll()">
+        {{ searchAll() ? 'Back to ' + (active()?.label ?? 'category') : 'Search all equipment' }}
+      </button>
+    </div>
+
+    @if (active()?.eRateCat2 && !searchAll()) {
+      <p class="note"><i class="erate"></i> Typically eligible under E-Rate Category 2. We confirm against the USAC Eligible Services List before you file.</p>
+    }
+
+    @if (loading()) {
+      <p class="state" aria-live="polite">Loading equipment…</p>
+    } @else if (!matches().length) {
+      <div class="state" aria-live="polite">
+        <b>No matches{{ query() ? ' for "' + query() + '"' : '' }}.</b>
+        <span>Try fewer words, or search all equipment. Can't find it? We source anything from our distributors.</span>
+      </div>
+    } @else {
+      <p class="count" aria-live="polite">{{ matches().length }} {{ matches().length === 1 ? 'item' : 'items' }}</p>
+      <ul class="grid">
+        @for (p of shown(); track p.partNumber) {
+          <li class="prod">
+            <span class="mfr">{{ p.manufacturer || 'Manufacturer' }}@if (p.section) { · {{ p.section }} }</span>
+            <h3>{{ p.title }}</h3>
+            <span class="pn">{{ p.partNumber }}</span>
+            <button type="button" class="add" [class.in]="quote.has(p.partNumber)"
+                    [disabled]="quote.full() && !quote.has(p.partNumber)" (click)="quote.add(p)">
+              @if (quote.has(p.partNumber)) { In quote ({{ quote.qtyOf(p.partNumber) }}) · add another } @else { Add to quote }
+            </button>
+          </li>
+        }
+      </ul>
+      @if (shown().length < matches().length) {
+        <div class="more"><button type="button" class="btn-ghost" (click)="showMore()">Show more ({{ matches().length - shown().length }} left)</button></div>
+      }
+    }
+  }
+</section>
+
+@if (quote.itemCount() > 0) {
+  <div class="tray" role="region" aria-label="Quote list">
+    <span><b>{{ quote.itemCount() }}</b> {{ quote.itemCount() === 1 ? 'item' : 'items' }} in your quote</span>
+    <button type="button" class="btn-primary" (click)="quote.panelOpen.set(true)">Review &amp; request quote</button>
+  </div>
+}

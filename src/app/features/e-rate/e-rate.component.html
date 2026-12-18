@@ -1,0 +1,76 @@
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">// E-Rate for schools &amp; libraries</span>
+    <h1>E-Rate network installation for <span class="metal-text">NYC schools.</span></h1>
+    <p class="lead">Switches, routers and wireless access points, funded at 20–90% through E-Rate. Damia Technologies is E-Rate certified. We handle the eligibility check, the paperwork and the install, so your network gets built and your budget stays intact.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" routerLink="/book">Check E-Rate eligibility <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" routerLink="/marketplace" fragment="catalog">Shop network hardware</a>
+    </div>
+  </div>
+</section>
+
+<section class="cats-section">
+  <div class="wrap">
+    <h2>What E-Rate covers</h2>
+    <p class="sub">The federal program discounts the connectivity and internal network gear schools need. Most of what we install falls under Category 2.</p>
+    <div class="cats">
+      <div class="cat">
+        <span class="code">Category 1</span>
+        <h3>Internet &amp; connectivity</h3>
+        <p>Getting bandwidth to the building.</p>
+        <ul>
+          @for (item of category1; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      <div class="cat feature">
+        <span class="code">Category 2 · our specialty</span>
+        <h3>Internal network equipment</h3>
+        <p>Everything that moves data inside the building.</p>
+        <ul>
+          @for (item of category2; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+        <a class="link" routerLink="/marketplace" fragment="catalog">Shop Category 2 hardware <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="stats">
+      <div><b>20–90%</b><span>Discount on eligible services, set by your district's poverty level and urban/rural status.</span></div>
+      <div><b>5-year</b><span>Category 2 budget cycle per school, so you can plan upgrades ahead.</span></div>
+      <div><b>$0</b><span>To find out whether your school qualifies and what to ask for.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <h2>Your E-Rate path</h2>
+    <p class="sub">We run the technical side at every step.</p>
+    <ol>
+      @for (step of steps; track step.title; let i = $index) {
+        <li [class.us]="step.byUs">
+          <span class="n">{{ '0' + (i + 1) }}</span>
+          <div><b>{{ step.title }}</b><span>{{ step.description }}</span></div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>E-Rate questions, answered</h2>
+    @for (item of faq; track item.question) {
+      <details>
+        <summary>{{ item.question }}</summary>
+        <p>{{ item.answer }}</p>
+      </details>
+    }
+    <div class="cta-row">
+      <a class="btn btn-primary" routerLink="/book">Start with a 20-minute call <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>

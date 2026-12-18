@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Damia Technologies | Managed IT Support & Procurement — NYC</title>
+    <title>Managed IT &amp; E-Rate Services in NYC | Damia Technologies</title>
     <script>try{var t=localStorage.getItem('damia-theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,14 +25,14 @@
     " />
     
     <!-- SEO Meta Tags --> 
-    <meta name="description" content="Damia Technologies manages IT infrastructure and sources hardware and software for small businesses and schools in NYC. Senior-level support. Response within 1 business day." />
+    <meta name="description" content="Managed IT, networks, security and hardware for NYC businesses of every size, plus E-Rate certified network installation for schools. Senior-level support from Brooklyn." />
     <meta name="keywords" content="IT services, small business IT, school technology, network infrastructure, smart installations, Brooklyn IT company, black-owned business, E-Rate certified" />
     <meta name="author" content="Damia Technologies" />
     <meta name="robots" content="index, follow" />
     
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="Damia Technologies | Managed IT Support & Procurement — NYC" />
-    <meta property="og:description" content="Damia Technologies manages IT infrastructure and sources hardware and software for small businesses and schools in NYC. Senior-level support. Response within 1 business day." />
+    <meta property="og:title" content="Managed IT &amp; E-Rate Services in NYC | Damia Technologies" />
+    <meta property="og:description" content="Managed IT, networks, security and hardware for NYC businesses of every size, plus E-Rate certified network installation for schools. Senior-level support from Brooklyn." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://damiatech.com" />
     <meta property="og:image" content="https://damiatech.com/assets/logos/v3/og-card.png" />
@@ -42,8 +42,8 @@
     
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Damia Technologies | Managed IT Support & Procurement — NYC" />
-    <meta name="twitter:description" content="Damia Technologies manages IT infrastructure and sources hardware and software for small businesses and schools in NYC. Senior-level support. Response within 1 business day." />
+    <meta name="twitter:title" content="Managed IT &amp; E-Rate Services in NYC | Damia Technologies" />
+    <meta name="twitter:description" content="Managed IT, networks, security and hardware for NYC businesses of every size, plus E-Rate certified network installation for schools. Senior-level support from Brooklyn." />
     <meta name="twitter:image" content="https://damiatech.com/assets/logos/v3/og-card.png" />
     
     <!-- Favicon and Icons (public/ is copied to build root) -->
@@ -66,32 +66,49 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Damia Technologies",
-      "description": "Professional IT solutions for small businesses and schools",
-      "url": "https://damiatech.com",
-      "logo": "https://damiatech.com/assets/logos/v3/damia_logo_3_gold.png",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Brooklyn",
-        "addressRegion": "NY",
-        "addressCountry": "US"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+1 929 224 4099",
-        "contactType": "customer service",
-        "email": "contact@damiatech.com"
-      },
-      "sameAs": [
-        "https://linkedin.com/company/damia-technologies",
-        "https://twitter.com/damiatech"
-      ],
-      "foundingDate": "2020",
-      "founder": {
-        "@type": "Person",
-        "name": "Damia Technologies Founder"
-      }
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://damiatech.com/#business",
+          "name": "Damia Technologies",
+          "description": "Managed IT services, network infrastructure, security and hardware procurement for businesses and schools in New York City. E-Rate certified.",
+          "url": "https://damiatech.com",
+          "logo": "https://damiatech.com/assets/logos/v3/damia_logo_3_gold.png",
+          "image": "https://damiatech.com/assets/logos/v3/og-card.png",
+          "telephone": "+1 929 224 4099",
+          "email": "contact@damiatech.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Brooklyn",
+            "addressRegion": "NY",
+            "addressCountry": "US"
+          },
+          "areaServed": { "@type": "City", "name": "New York" },
+          "foundingDate": "2020",
+          "sameAs": [
+            "https://linkedin.com/company/damia-technologies",
+            "https://twitter.com/damiatech"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "IT services",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Managed IT services and help desk", "url": "https://damiatech.com/msp-services" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Network, wireless and cabling installation", "url": "https://damiatech.com/infrastructure-services" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cybersecurity, backup and disaster recovery", "url": "https://damiatech.com/security-services" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hardware procurement and equipment leasing", "url": "https://damiatech.com/vendor-services" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-Rate network installation for schools and libraries", "url": "https://damiatech.com/e-rate" } }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://damiatech.com/#website",
+          "url": "https://damiatech.com",
+          "name": "Damia Technologies",
+          "publisher": { "@id": "https://damiatech.com/#business" }
+        }
+      ]
     }
     </script>
   </head>

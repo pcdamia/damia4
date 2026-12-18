@@ -56,3 +56,7 @@ Thumbs.db
 
 # Internal outreach drafts (not for deploy)
 /public/outreach/
+.aider*
+
+# n8n workflow export: contains endpoint layout and business logic, keep out of the repo
+Damia-2.json

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero mockup: all business types</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied from src/styles/_damia.scss so the mockup matches the live site */
+:root[data-theme='light']{
+  --bg:#fdfaf2; --ink:#1a1810; --muted:#6b6453; --surface:#ffffff; --surface-2:#fcf9f0;
+  --border:#e2d9c8; --border-strong:#cbb894; --m1:#b8860b; --m2:#d4af37; --m3:#f9e4b7;
+  --metal-text:#8b6e41; --accent:#aa8a3e; --accent-ink:#fff;
+  --lattice:rgba(212,175,55,.12); --shadow:0 20px 50px -15px rgba(139,110,65,.3);
+  --band:#1a1810; --band-ink:#f9e4b7;
+}
+:root[data-theme='dark']{
+  --bg:#121416; --ink:#f2f2f2; --muted:#a0a0a0; --surface:#1c1e22; --surface-2:#25282d;
+  --border:#383c42; --border-strong:#5a6069; --m1:#7f8c8d; --m2:#bdc3c7; --m3:#ecf0f1;
+  --metal-text:#ced4da; --accent:#fff; --accent-ink:#121416;
+  --lattice:rgba(189,195,199,.08); --shadow:0 30px 70px -20px rgba(0,0,0,.9);
+  --band:#0d0f11; --band-ink:#ecf0f1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.6;
+  background-image:radial-gradient(1200px 600px at 82% -8%,color-mix(in srgb,var(--m2) 15%,transparent),transparent 60%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.85;
+  background-image:linear-gradient(60deg,var(--lattice) 1px,transparent 1px),linear-gradient(-60deg,var(--lattice) 1px,transparent 1px);
+  background-size:46px 80px;mask-image:radial-gradient(circle at 50% 16%,#000,transparent 80%)}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 24px}
+.metal-text{background:linear-gradient(100deg,var(--m1),var(--m3),var(--m2),var(--m1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--metal-text);font-weight:500}
+
+/* mockup chrome (not part of the design) */
+.mock-bar{position:sticky;top:0;z-index:50;background:#111;color:#eee;font:13px/1 system-ui;padding:10px 16px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.mock-bar button{background:#333;color:#fff;border:0;border-radius:4px;padding:6px 12px;cursor:pointer}
+.stub{padding:56px 0;text-align:center;color:var(--muted);font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-top:1px dashed var(--border-strong)}
+
+/* buttons */
+.btn{font-family:"IBM Plex Sans";font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:2px;border:1.5px solid transparent;transition:transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(100deg,var(--m1),var(--m2));color:#1a1810;box-shadow:0 10px 28px -10px color-mix(in srgb,var(--m1) 70%,transparent)}
+:root[data-theme='dark'] .btn-primary{background:linear-gradient(100deg,#9aa5a6,#ecf0f1);color:#121416}
+.btn-ghost{border-color:var(--border-strong);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--m2)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+
+/* announcement bar: unchanged from the live site */
+.announce{background:var(--band);color:var(--band-ink);font-size:13.5px;position:relative;z-index:1}
+.announce .wrap{display:flex;justify-content:center;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;text-align:center}
+.pulse{width:8px;height:8px;border-radius:50%;background:#3fa066;animation:pulse 2s infinite}
+.announce a{color:var(--band-ink);font-weight:700;text-underline-offset:3px}
+
+/* ===== HERO ===== */
+.hero{padding:72px 0 64px;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.hero h1{font-family:"IBM Plex Sans";font-size:clamp(40px,5.6vw,66px);line-height:1.02;letter-spacing:-.03em;font-weight:700;margin:18px 0 0}
+.hero .lead{font-size:19px;color:var(--muted);max-width:52ch;margin:24px 0 30px}
+
+.who{margin-top:34px}
+.who-label{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--metal-text);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);
+  color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;transition:border-color .2s,transform .2s}
+.chip:hover{border-color:var(--m2);transform:translateY(-1px)}
+.chip svg{width:16px;height:16px;fill:none;stroke:var(--metal-text);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.proof{display:flex;gap:30px;margin-top:38px;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap}
+.proof b{display:block;font-family:"IBM Plex Sans";font-size:26px;font-weight:700;line-height:1.1}
+.proof span{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--metal-text)}
+
+/* right card: what we take off your plate */
+.panel{background:var(--surface);border:1px solid color-mix(in srgb,var(--m2) 50%,var(--border));border-radius:2px;box-shadow:var(--shadow);padding:30px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.panel-head h2{font-family:"IBM Plex Sans";font-size:22px;font-weight:700;margin:0}
+.live{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--metal-text);display:flex;align-items:center;gap:7px}
+.live i{width:7px;height:7px;border-radius:50%;background:#3fa066;box-shadow:0 0 0 0 rgba(63,160,102,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(63,160,102,0)}100%{box-shadow:0 0 0 0 rgba(63,160,102,0)}}
+.panel .sub{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:block;padding:14px;border:1px solid var(--border);background:var(--surface-2);border-radius:2px;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.tile:hover{border-color:var(--m2);transform:translateY(-2px)}
+.tile svg{width:22px;height:22px;fill:none;stroke:var(--m1);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+:root[data-theme='dark'] .tile svg{stroke:var(--m3)}
+.tile b{display:block;font-size:14.5px;line-height:1.25}
+.tile span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.panel-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.link{font-family:"IBM Plex Sans";font-weight:600;font-size:13.5px;color:var(--metal-text);text-decoration:none}
+
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero{padding-top:44px}
+}
+@media(max-width:480px){.tiles{grid-template-columns:1fr}.panel{padding:22px}}
+@media(prefers-reduced-motion:reduce){.live i{animation:none}.btn,.chip,.tile{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="mock-bar">
+  <span>MOCKUP · hero for all business types · not wired into Angular</span>
+  <button onclick="var r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light'">Toggle light / dark</button>
+</div>
+
+<div class="stub">[ site header / nav unchanged ]</div>
+
+<div class="announce">
+  <div class="wrap">
+    <span class="pulse" aria-hidden="true"></span>
+    <span><b>E-Rate FY2027 is open.</b> Schools and libraries are filing now. Get your network hardware scoped and quoted before the window closes.</span>
+    <a href="#">See how it works →</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">// Managed IT · E-Rate certified · Brooklyn, NY</span>
+      <h1>IT that just <span class="metal-text">works,</span> so you can run your business.</h1>
+      <p class="lead">Damia Technologies is your outsourced IT team: support, networks, security and hardware, handled by people who answer the phone. From a five-person office to a school district, we keep your technology quiet and reliable.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#">Book an IT review <span>→</span></a>
+        <a class="btn btn-ghost" href="#">Explore our services</a>
+      </div>
+
+      <div class="who">
+        <div class="who-label">Built for</div>
+        <div class="chips">
+          <a class="chip" href="#"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>Retail &amp; restaurants</a>
+          <a class="chip" href="#"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>Offices &amp; professional firms</a>
+          <a class="chip" href="#"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Healthcare &amp; nonprofits</a>
+          <a class="chip" href="#"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c0 1 2.2 2.5 5 2.5s5-1.5 5-2.5v-4.5"/></svg>Schools &amp; libraries</a>
+          <a class="chip" href="#"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>Startups &amp; creative teams</a>
+        </div>
+      </div>
+
+      <div class="proof">
+        <div><b>20+ yrs</b><span>Enterprise IT</span></div>
+        <div><b>72 hrs</b><span>Quote turnaround</span></div>
+        <div><b>1 team</b><span>Support to install</span></div>
+      </div>
+    </div>
+
+    <aside class="panel" aria-label="What we handle">
+      <div class="panel-head"><h2>What can we take off your plate?</h2></div>
+      <p class="sub">Pick what's bugging you. We'll start there.</p>
+      <div class="tiles">
+        <a class="tile" href="#"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg><b>Help desk &amp; managed IT</b><span>A real person when something breaks.</span></a>
+        <a class="tile" href="#"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg><b>Wi-Fi &amp; networking</b><span>Fast, stable, covered everywhere.</span></a>
+        <a class="tile" href="#"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Security &amp; backup</b><span>Protection and a plan for bad days.</span></a>
+        <a class="tile" href="#"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 17 18z"/></svg><b>Cloud &amp; Microsoft / Google</b><span>Email, files and accounts, sorted.</span></a>
+        <a class="tile" href="#"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/></svg><b>Hardware &amp; cabling</b><span>Sourced, delivered and installed.</span></a>
+        <a class="tile" href="#"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 7h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h8"/></svg><b>Funding &amp; leasing</b><span>E-Rate for schools, leasing for everyone.</span></a>
+      </div>
+      <div class="panel-foot">
+        <span>Not sure? A 20-minute call sorts it out.</span>
+        <a class="link" href="#">Talk to us →</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="stub">[ rest of homepage: E-Rate section, marketplace, etc. unchanged ]</div>
+
+</body>
+</html>

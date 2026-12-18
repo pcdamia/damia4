@@ -1,17 +1,17 @@
 /* ===== TOKENS ===== */
 :root[data-theme='light']{
-  --bg:#f4f1e9; --bg-2:#efeadd; --ink:#1c1a14; --muted:#6b6453;
-  --surface:#fbf9f3; --surface-2:#f1ecdf; --border:#d9cfb6; --border-strong:#c2b48f;
-  --m1:#8b6e41; --m2:#c8a86a; --m3:#e6d5ad; --metal-text:#7d5f33; --metal-on:#1c1a14;
-  --emerald:#0f4d3a; --accent:#136b4d; --accent-ink:#ffffff;
-  --lattice:rgba(139,110,65,.16); --shadow:0 18px 44px -22px rgba(60,45,15,.45);
+  --bg:#fdfaf2; --bg-2:#f7f1e3; --ink:#1a1810; --muted:#6b6453;
+  --surface:#ffffff; --surface-2:#fcf9f0; --border:#e2d9c8; --border-strong:#cbb894;
+  --m1:#b8860b; --m2:#d4af37; --m3:#f9e4b7; --metal-text:#8b6e41; --metal-on:#1a1810;
+  --emerald:#c5a059; --accent:#aa8a3e; --accent-ink:#ffffff;
+  --lattice:rgba(212,175,55,.12); --shadow:0 20px 50px -15px rgba(139,110,65,.3);
 }
 :root[data-theme='dark']{
-  --bg:#0e1310; --bg-2:#0a0f0c; --ink:#eef1ec; --muted:#9aa39a;
-  --surface:#151c18; --surface-2:#1b2420; --border:#2c3a32; --border-strong:#3f5247;
-  --m1:#6c6a66; --m2:#b6b4b0; --m3:#e4e2de; --metal-text:#cdcbc6; --metal-on:#0e1310;
-  --emerald:#2f8f6f; --accent:#4f9bf5; --accent-ink:#04121f;
-  --lattice:rgba(182,180,176,.10); --shadow:0 26px 60px -28px rgba(0,0,0,.8);
+  --bg:#121416; --bg-2:#0d0f11; --ink:#f2f2f2; --muted:#a0a0a0;
+  --surface:#1c1e22; --surface-2:#25282d; --border:#383c42; --border-strong:#5a6069;
+  --m1:#7f8c8d; --m2:#bdc3c7; --m3:#ecf0f1; --metal-text:#ced4da; --metal-on:#121416;
+  --emerald:#e0e0e0; --accent:#ffffff; --accent-ink:#121416;
+  --lattice:rgba(189,195,199,.08); --shadow:0 30px 70px -20px rgba(0,0,0,.9);
 }
 
 /* ===== LEGACY TOKEN ALIASES =====
@@ -35,7 +35,12 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Hanken Grotesk",system-ui,sans-serif;line-height:1.6;
   transition:background .6s,color .6s;
-  background-image:radial-gradient(1100px 540px at 82% -8%,color-mix(in srgb,var(--emerald) 9%,transparent),transparent 60%)}
+  background-image:radial-gradient(1200px 600px at 82% -8%,color-mix(in srgb,var(--m2) 15%,transparent),transparent 60%)}
+
+/* Global Typography Volume */
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 1rem; }
+h3 { font-size: clamp(1.4rem, 2vw, 1.8rem); font-weight: 600; }
 /* faint triangulated lattice texture */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.85;
   background-image:linear-gradient(60deg,var(--lattice) 1px,transparent 1px),
@@ -65,9 +70,9 @@ header{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);
 .shield .s-plat{opacity:0;transform:rotateY(90deg)}
 :root[data-theme='dark'] .shield .s-gold{opacity:0;transform:rotateY(-90deg)}
 :root[data-theme='dark'] .shield .s-plat{opacity:1;transform:rotateY(0)}
-.wordmark{font-family:"IBM Plex Sans";font-weight:700;font-size:20px;letter-spacing:.14em;line-height:1}
-.wordmark small{display:block;font-family:"IBM Plex Mono";font-weight:400;font-size:9px;
-  letter-spacing:.34em;color:var(--muted);margin-top:3px;-webkit-text-fill-color:initial}
+.wordmark{font-family:"IBM Plex Sans";font-weight:700;font-size:22px;letter-spacing:.18em;line-height:1}
+.wordmark small{display:block;font-family:"IBM Plex Mono";font-weight:600;font-size:10px;
+  letter-spacing:.25em;color:var(--metal-text);margin-top:4px;-webkit-text-fill-color:initial; text-transform: uppercase;}
 .nav-links{display:flex;gap:24px;margin:0}
 .nav-links a{color:var(--metal-text);text-decoration:none;font-size:14.5px;font-weight:500;
   opacity:.92;position:relative;transition:color .3s,opacity .3s}
